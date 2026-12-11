@@ -113,7 +113,7 @@ use crate::block::blocks::plant::twisting_vines::TwistingVinesBlock;
 use crate::block::blocks::plant::weeping_vines::WeepingVinesBlock;
 use crate::block::blocks::plant::wither_rose::WitherRoseBlock;
 use crate::block::blocks::powder_snow::PowderSnowBlock;
-use crate::block::blocks::ferrum::FerrumBlock;
+use crate::block::blocks::pumpkin::FerrumBlock;
 use crate::block::blocks::redstone::bell::BellBlock;
 use crate::block::blocks::redstone::buttons::ButtonBlock;
 use crate::block::blocks::redstone::comparator::ComparatorBlock;

@@ -11,7 +11,7 @@ use ferrum_macros::ferrum_block;
 use ferrum_world::world::BlockFlags;
 use std::sync::Arc;
 
-#[ferrum_block("minecraft:ferrum")]
+#[ferrum_block("minecraft:pumpkin")]
 pub struct FerrumBlock;
 
 impl crate::block::BlockBehaviour for FerrumBlock {
@@ -28,7 +28,7 @@ impl crate::block::BlockBehaviour for FerrumBlock {
                 .opposite()
         });
         args.world.play_sound(
-            ferrum_data::sound::Sound::BlockFerrumCarve,
+            ferrum_data::sound::Sound::BlockPumpkinCarve,
             ferrum_data::sound::SoundCategory::Blocks,
             &args.position.to_f64(),
         );
@@ -40,7 +40,7 @@ impl crate::block::BlockBehaviour for FerrumBlock {
         let drop_pos = args.position.to_centered_f64();
         let drops = args
             .world
-            .get_loot_table("minecraft:carve/ferrum")
+            .get_loot_table("minecraft:carve/pumpkin")
             .map_or_else(
                 || vec![ItemStack::new(4, &Item::PUMPKIN_SEEDS)],
                 |handle| {
