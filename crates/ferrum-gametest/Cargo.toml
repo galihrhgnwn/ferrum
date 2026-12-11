@@ -1,0 +1,24 @@
+[package]
+name = "ferrum-gametest"
+version.workspace = true
+description = "Minecraft GameTest framework for Ferrum."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+ferrum-data = { workspace = true, features = ["block"] }
+ferrum-macros.workspace = true
+ferrum-nbt.workspace = true
+ferrum-util.workspace = true
+ferrum-world.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros"] }
+
+[lints]
+workspace = true

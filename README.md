@@ -1,129 +1,79 @@
-<div align="center">
+# Ferrum
 
-# Pumpkin
+A high-performance Minecraft server built in Rust.
 
-[![CI](https://github.com/Pumpkin-MC/Pumpkin/actions/workflows/rust.yml/badge.svg)](https://github.com/Pumpkin-MC/Pumpkin/actions/workflows/rust.yml)
-[![Matrix](https://img.shields.io/matrix/pumpkin:pumpkinmc.org?server_fqdn=matrix.pumpkinmc.org&fetchMode=summary&label=Matrix&logo=matrix&logoColor=ffffff&color=0DBD8B)](https://matrix.to/#/#pumpkin:pumpkinmc.org)
-[![Discord](https://img.shields.io/discord/1268592337445978193.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/wT8XjrjKkf)
-[![License: GPL](https://img.shields.io/badge/License-GPLv3-yellow.svg)](https://opensource.org/licenses/gpl-3-0)
+Ferrum is a continuation and rebrand of [PumpkinMC](https://github.com/Pumpkin-MC/Pumpkin): the same fast, efficient, and customizable server architecture, maintained here under the Ferrum name. Like PumpkinMC, it is built entirely in Rust and runs without a JVM.
 
-[Website](https://pumpkinmc.org/) • [Download](https://pumpkinmc.org/download/) • [Docs](https://docs.pumpkinmc.org/) • [Matrix](https://matrix.to/#/#pumpkin:pumpkinmc.org) • [Discord](https://discord.gg/wT8XjrjKkf)
+## Status
 
-</div>
-
-[Pumpkin](https://pumpkinmc.org/) is a Minecraft server built entirely in Rust, offering a fast, efficient,
-and customizable experience. It prioritizes performance and player enjoyment while adhering to the core mechanics of the game.
-<div align="center">
-
-![Pumpkin Chunk Loading](./assets/pumpkin-chunk-loading.webp)
-
-</div>
-
-> [!IMPORTANT]
-> Pumpkin is currently under heavy development.
->
-> [See what needs to be done before the 1.0.0 Release](https://github.com/Pumpkin-MC/Pumpkin/issues/449)
+- **Target:** Minecraft Java Edition 26.3 (protocol 777) plus Bedrock Edition (WIP)
+- **Base:** PumpkinMC codebase, GPL-3.0, with full attribution (see License & Credits)
 
 ## Quick Start
 
-Install on Linux / macOS:
+Build from source:
 
-```sh
-curl -sSfL https://pumpkinmc.org/install.sh | sh
+```bash
+cargo build --release
+./target/release/ferrum
 ```
 
-Or grab a prebuilt binary from the [Download page](https://pumpkinmc.org/download/) (also available on [GitHub Releases](https://github.com/Pumpkin-MC/Pumpkin/releases)). See the [Quick Start guide](https://docs.pumpkinmc.org/#quick-start) and [Documentation](https://docs.pumpkinmc.org/) for setup details.
+Prebuilt Linux x86_64 binaries are attached to each [GitHub Release](https://github.com/galihrhgnwn/ferrum/releases).
 
-Prebuilt Linux binaries require glibc. Alpine Linux uses musl, so the binaries do not run on a standard Alpine installation. On an Alpine host with Docker, use the [official Pumpkin container image](https://docs.pumpkinmc.org/#docker), which includes a glibc-based userspace.
+Run from a directory that holds (or should hold) `ferrum.toml`; a default config is created on first run. Connect with Minecraft Java Edition 26.3.
 
-## Goals
+## Configuration
 
-- **Performance**: Leveraging multi-threading for maximum speed and efficiency.
-- **Compatibility**: Supports the latest Java & Bedrock Minecraft server version while adhering to vanilla game mechanics.
-- **Security**: Prioritizes security by preventing known security exploits.
-- **Flexibility**: Highly configurable, with the ability to disable unnecessary features.
-- **Extensibility**: Provides a foundation for plugin development.
+TOML file `ferrum.toml` (flat top-level keys):
+
+```toml
+server_description = "A Ferrum Server"
+max_players = 20
+server_port = 25565
+bind_address = "0.0.0.0"
+online_mode = true
+world_name = "world"
+view_distance = 10
+simulation_distance = 10
+```
+
+Note: `online_mode = true` requires clients to authenticate with Mojang. Set `online_mode = false` for local testing.
 
 ## Features
 
-- [x] Configuration (toml)
-- [Tracking: Protocol](https://github.com/Pumpkin-MC/Pumpkin/issues/1401)
-  - [x] Server Status/Ping
-  - [x] Encryption
-  - [x] Packet Compression
-  - [x] Java Edition
-  - [x] Bedrock Edition (W.I.P)
-  - ...
-- [Tracking: World](https://github.com/Pumpkin-MC/Pumpkin/issues/1403)
-  - [x] Player Tab-list
-  - [x] Scoreboard
-  - [x] World Loading
-  - [x] World Time
-  - [x] World Borders
-  - [x] World Saving
-  - [x] Lighting
-  - [x] Entity Spawning
-  - [x] Bossbar
-  - [x] Chunk Loading (Vanilla, Linear, Pump)
-  - [Chunk Generation](https://github.com/Pumpkin-MC/Pumpkin/issues/36)
-  - [x] Chunk Saving (Vanilla, Linear, Pump)
-  - [Redstone](https://github.com/Pumpkin-MC/Pumpkin/issues/1402)
-  - [x] Liquid Physics
-  - ...
-- [Tracking: Player](https://github.com/Pumpkin-MC/Pumpkin/issues/1405)
-  - [x] Skins
-  - [x] Teleport
-  - [x] Movement
-  - [x] Animation
-  - [x] Inventory
-  - [Combat](https://github.com/Pumpkin-MC/Pumpkin/issues/1404)
-  - [x] Experience
-  - [x] Hunger
-  - [X] Off Hand
-  - [X] Advancements (W.I.P)
-  - [x] Eating
-  - ...
-- Entities
-  - [x] Non-Living (Minecart, Eggs...) (W.I.P)
-  - [x] Entity Effects
-  - [x] Players
-  - [x] Mobs (W.I.P)
-  - [x] Animals (W.I.P)
-  - [Entity AI](https://github.com/Pumpkin-MC/Pumpkin/issues/1406)
-  - [x] Boss (W.I.P)
-  - [x] Villagers (W.I.P)
-  - [X] Entity Saving
-- Server
-  - [Plugins](https://github.com/Pumpkin-MC/Pumpkin/issues/1407)
-  - [x] Query
-  - [x] [Minecraft Server Management Protocol (MSMP)](https://minecraft.wiki/w/Minecraft_Server_Management_Protocol)
-  - [x] Inventories
-  - [x] Particles
-  - [x] Chat
-  - [Commands](https://github.com/Pumpkin-MC/Pumpkin/issues/15)
-  - [x] Permissions
-  - [x] Translations
-- Proxy
-  - [x] [BungeeCord](https://github.com/SpigotMC/BungeeCord)
-  - [x] [BungeeGuard](https://github.com/lucko/BungeeGuard)
-  - [x] [Velocity](https://github.com/PaperMC/Velocity)
+- Server status/ping, encryption (AES-128-CFB8), packet compression
+- Login: online mode with Mojang authentication, or offline mode
+- World loading, generation, saving, chunk streaming, lighting
+- Players: skins, teleport, movement, inventory, hunger, experience, advancements
+- Entities: mobs, animals, villagers, minecarts, bossbars
+- Commands, permissions, translations, chat
+- Plugin API (`ferrum-plugin-api`) and Wasm plugin runtime
+- Query protocol, MSMP, BungeeCord/Velocity proxy support
 
-<!-- Check out our [Github Project](https://github.com/orgs/Pumpkin-MC/projects/3) to see current progress. -->
+## Project Structure
 
-## Contributions
+```
+ferrum/
+├── crates/
+│   ├── ferrum/            # Native binary entry point
+│   ├── ferrum-core/       # Server core: networking, ticking, world
+│   ├── ferrum-protocol/   # Minecraft Java/Bedrock protocol implementation
+│   ├── ferrum-world/      # World, chunks, generation
+│   ├── ferrum-data/       # Static Minecraft data (blocks, items)
+│   ├── ferrum-config/     # TOML configuration
+│   ├── ferrum-auth/       # Authentication / HTTP client utilities
+│   ├── ferrum-nbt/        # NBT serialization
+│   ├── ferrum-codecs/     # Data codecs
+│   ├── ferrum-command/    # Command framework
+│   ├── ferrum-plugin-api/ # Plugin API
+│   ├── ferrum-scheduler/  # Tick scheduler
+│   ├── ferrum-util/       # Shared utilities
+│   └── ...                # additional support crates
+├── tools/                 # Codegen, fuzzer, headless bot
+├── assets/                # Game assets and test datapacks
+└── Cargo.toml             # Workspace manifest
+```
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md)
+## License & Credits
 
-## Communication
-
-Consider joining [our Matrix space](https://matrix.to/#/#pumpkin:pumpkinmc.org) (or alternatively [our Discord server](https://discord.gg/wT8XjrjKkf), which is bridged with Matrix) to stay up-to-date on events, updates, and connect with other members.
-
-## Funding
-
-If you want to fund me and help the project, check out the [Donation Page](https://pumpkinmc.org/donate/).
-
-## License & Attribution
-
-* **Pumpkin Server**: Licensed under the [GNU General Public License v3.0 (GPLv3)](LICENSE).
-* **Plugin API (`pumpkin-plugin-api` & `pumpkin-plugin-wit`)**: Dual-licensed under [MIT](crates/pumpkin-plugin-api/LICENSE-MIT) OR [Apache-2.0](crates/pumpkin-plugin-api/LICENSE-APACHE) for maximum flexibility when writing plugins.
-* **Third-Party Assets & Data**: Bedrock mappings, protocol conversion data, and Minecraft assets are subject to their respective licenses and attribution terms. See [assets/NOTICE.md](assets/NOTICE.md) for full details.
+Ferrum is licensed under the [GNU General Public License v3.0](LICENSE). It is a fork and rebrand of [PumpkinMC](https://github.com/Pumpkin-MC/Pumpkin), which is also GPL-3.0. Full credit to the PumpkinMC team for the original implementation. Third-party assets and data licenses are documented in [assets/NOTICE.md](assets/NOTICE.md).

@@ -1,31 +1,31 @@
 [workspace]
 resolver = "3"
 members = [
-    "crates/pumpkin",
-    "crates/pumpkin-core",
-    "crates/pumpkin-api-macros",
-    "crates/pumpkin-auth",
-    "crates/pumpkin-codecs",
-    "crates/pumpkin-command",
-    "crates/pumpkin-config",
-    "crates/pumpkin-data",
-    "crates/pumpkin-scheduler",
-    "crates/pumpkin-gametest",
-    "crates/pumpkin-inventory",
-    "crates/pumpkin-macros",
-    "crates/pumpkin-nbt",
-    "crates/pumpkin-native-wit",
-    "crates/pumpkin-native-wit-macro",
-    "crates/pumpkin-plugin-api",
-    "crates/pumpkin-plugin-runtime",
-    "crates/pumpkin-plugin-utils",
-    "crates/pumpkin-protocol",
-    "crates/pumpkin-util",
-    "crates/pumpkin-wasm-host",
-    "crates/pumpkin-world",
-    "tools/pumpkin-codegen",
-    "tools/pumpkin-fuzzer",
-    "tools/pumpkin-headless-client-bot",
+    "crates/ferrum",
+    "crates/ferrum-core",
+    "crates/ferrum-api-macros",
+    "crates/ferrum-auth",
+    "crates/ferrum-codecs",
+    "crates/ferrum-command",
+    "crates/ferrum-config",
+    "crates/ferrum-data",
+    "crates/ferrum-scheduler",
+    "crates/ferrum-gametest",
+    "crates/ferrum-inventory",
+    "crates/ferrum-macros",
+    "crates/ferrum-nbt",
+    "crates/ferrum-native-wit",
+    "crates/ferrum-native-wit-macro",
+    "crates/ferrum-plugin-api",
+    "crates/ferrum-plugin-runtime",
+    "crates/ferrum-plugin-utils",
+    "crates/ferrum-protocol",
+    "crates/ferrum-util",
+    "crates/ferrum-wasm-host",
+    "crates/ferrum-world",
+    "tools/ferrum-codegen",
+    "tools/ferrum-fuzzer",
+    "tools/ferrum-headless-client-bot",
 ]
 
 # [workspace.lints.rust]
@@ -130,19 +130,19 @@ codegen-units = 1
 
 # The big library crates are mostly LLVM work before LTO. Fat LTO re-optimizes everything at the
 # final link, so splitting their own codegen here only speeds up the build.
-[profile.release.package.pumpkin-data]
+[profile.release.package.ferrum-data]
 codegen-units = 16
 
-[profile.release.package.pumpkin-core]
+[profile.release.package.ferrum-core]
 codegen-units = 16
 
-[profile.release.package.pumpkin-world]
+[profile.release.package.ferrum-world]
 codegen-units = 16
 
-[profile.release.package.pumpkin-protocol]
+[profile.release.package.ferrum-protocol]
 codegen-units = 16
 
-[profile.release.package.pumpkin-wasm-host]
+[profile.release.package.ferrum-wasm-host]
 codegen-units = 16
 
 [profile.bench]
@@ -234,24 +234,24 @@ phf = { version = "0.14.0", default-features = false, features = ["std"] }
 proc-macro2 = { version = "1.0", default-features = false, features = [
     "proc-macro",
 ] }
-pumpkin-auth = { path = "crates/pumpkin-auth", default-features = false }
-pumpkin-codecs = { path = "crates/pumpkin-codecs", default-features = false }
-pumpkin-command = { path = "crates/pumpkin-command", default-features = false }
-pumpkin-config = { path = "crates/pumpkin-config", default-features = false }
-pumpkin-core = { path = "crates/pumpkin-core", default-features = false }
-pumpkin-data = { path = "crates/pumpkin-data", default-features = false }
-pumpkin-gametest = { path = "crates/pumpkin-gametest", default-features = false }
-pumpkin-inventory = { path = "crates/pumpkin-inventory", default-features = false }
-pumpkin-macros = { path = "crates/pumpkin-macros", default-features = false }
-pumpkin-nbt = { path = "crates/pumpkin-nbt", default-features = false }
-pumpkin-native-wit = { path = "crates/pumpkin-native-wit", default-features = false }
-pumpkin-native-wit-macro = { path = "crates/pumpkin-native-wit-macro", default-features = false }
-pumpkin-plugin-api = { path = "crates/pumpkin-plugin-api", default-features = false }
-pumpkin-plugin-runtime = { path = "crates/pumpkin-plugin-runtime", default-features = false }
-pumpkin-protocol = { path = "crates/pumpkin-protocol", default-features = false }
-pumpkin-util = { path = "crates/pumpkin-util", default-features = false }
-pumpkin-wasm-host = { path = "crates/pumpkin-wasm-host", default-features = false }
-pumpkin-world = { path = "crates/pumpkin-world", default-features = false }
+ferrum-auth = { path = "crates/ferrum-auth", default-features = false }
+ferrum-codecs = { path = "crates/ferrum-codecs", default-features = false }
+ferrum-command = { path = "crates/ferrum-command", default-features = false }
+ferrum-config = { path = "crates/ferrum-config", default-features = false }
+ferrum-core = { path = "crates/ferrum-core", default-features = false }
+ferrum-data = { path = "crates/ferrum-data", default-features = false }
+ferrum-gametest = { path = "crates/ferrum-gametest", default-features = false }
+ferrum-inventory = { path = "crates/ferrum-inventory", default-features = false }
+ferrum-macros = { path = "crates/ferrum-macros", default-features = false }
+ferrum-nbt = { path = "crates/ferrum-nbt", default-features = false }
+ferrum-native-wit = { path = "crates/ferrum-native-wit", default-features = false }
+ferrum-native-wit-macro = { path = "crates/ferrum-native-wit-macro", default-features = false }
+ferrum-plugin-api = { path = "crates/ferrum-plugin-api", default-features = false }
+ferrum-plugin-runtime = { path = "crates/ferrum-plugin-runtime", default-features = false }
+ferrum-protocol = { path = "crates/ferrum-protocol", default-features = false }
+ferrum-util = { path = "crates/ferrum-util", default-features = false }
+ferrum-wasm-host = { path = "crates/ferrum-wasm-host", default-features = false }
+ferrum-world = { path = "crates/ferrum-world", default-features = false }
 quote = { version = "1.0", default-features = false, features = ["proc-macro"] }
 rand = { version = "0.10.3", default-features = false, features = [
     "std",

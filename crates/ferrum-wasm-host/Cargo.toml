@@ -1,0 +1,58 @@
+[package]
+name = "ferrum-wasm-host"
+version.workspace = true
+description = "WebAssembly plugin host for the Ferrum server."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+ferrum-core.workspace = true
+ferrum-native-wit.workspace = true
+ferrum-plugin-runtime.workspace = true
+tokio = { workspace = true, features = [
+    "macros",
+    "rt-multi-thread",
+    "sync",
+    "time",
+] }
+tracing.workspace = true
+wasmtime = { workspace = true }
+wasmtime-wasi = { workspace = true }
+wasmtime-wasi-http = { workspace = true }
+
+ferrum-config.workspace = true
+ferrum-data = { workspace = true, features = ["default"] }
+ferrum-inventory.workspace = true
+ferrum-macros.workspace = true
+ferrum-nbt.workspace = true
+ferrum-protocol = { workspace = true, features = ["default"] }
+ferrum-util.workspace = true
+ferrum-world.workspace = true
+bytes.workspace = true
+rand.workspace = true
+serde_json.workspace = true
+sysinfo.workspace = true
+time = { workspace = true, features = ["parsing", "macros", "local-offset"] }
+uuid.workspace = true
+wasmparser.workspace = true
+ferrum-auth.workspace = true
+ed25519-dalek.workspace = true
+hex.workspace = true
+hyper = { workspace = true }
+postcard = { workspace = true }
+serde.workspace = true
+thiserror.workspace = true
+tracing-serde-structured = { workspace = true }
+wasm-encoder.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+wasm-encoder.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true
