@@ -17,29 +17,29 @@ use crate::text::{TextComponentBase, TextContent, style::Style};
 static VANILLA_EN_US_JSON: &str = include_str!("../../../assets/en_us_java.json");
 static FERRUM_EN_US_JSON: &str = include_str!("../../../assets/translations/en_us.json");
 static FERRUM_BRB_JSON: &str = include_str!("../../../assets/translations/brb.json");
-static PUMPKIN_DE_DE_JSON: &str = include_str!("../../../assets/translations/de_de.json");
-static PUMPKIN_ES_ES_JSON: &str = include_str!("../../../assets/translations/es_es.json");
-static PUMPKIN_FR_FR_JSON: &str = include_str!("../../../assets/translations/fr_fr.json");
-static PUMPKIN_HR_HR_JSON: &str = include_str!("../../../assets/translations/hr_hr.json");
+static FERRUM_DE_DE_JSON: &str = include_str!("../../../assets/translations/de_de.json");
+static FERRUM_ES_ES_JSON: &str = include_str!("../../../assets/translations/es_es.json");
+static FERRUM_FR_FR_JSON: &str = include_str!("../../../assets/translations/fr_fr.json");
+static FERRUM_HR_HR_JSON: &str = include_str!("../../../assets/translations/hr_hr.json");
 static PUMPKING_IT_IT_JSON: &str = include_str!("../../../assets/translations/it_it.json");
-static PUMPKIN_JA_JP_JSON: &str = include_str!("../../../assets/translations/ja_jp.json");
-static PUMPKIN_KA_GE_JSON: &str = include_str!("../../../assets/translations/ka_ge.json");
-static PUMPKIN_KO_KR_JSON: &str = include_str!("../../../assets/translations/ko_kr.json");
-static PUMPKIN_NDS_DE_JSON: &str = include_str!("../../../assets/translations/nds_de.json");
-static PUMPKIN_NL_BE_JSON: &str = include_str!("../../../assets/translations/nl_be.json");
-static PUMPKIN_NL_NL_JSON: &str = include_str!("../../../assets/translations/nl_nl.json");
-static PUMPKIN_RO_RO_JSON: &str = include_str!("../../../assets/translations/ro_ro.json");
-static PUMPKIN_RU_RU_JSON: &str = include_str!("../../../assets/translations/ru_ru.json");
-static PUMPKIN_SQ_AL_JSON: &str = include_str!("../../../assets/translations/sq_al.json");
-static PUMPKIN_ZH_CN_JSON: &str = include_str!("../../../assets/translations/zh_cn.json");
-static PUMPKIN_ZH_HK_JSON: &str = include_str!("../../../assets/translations/zh_hk.json");
-static PUMPKIN_ZH_TW_JSON: &str = include_str!("../../../assets/translations/zh_tw.json");
-static PUMPKIN_LZH_JSON: &str = include_str!("../../../assets/translations/lzh.json");
-static PUMPKIN_TR_TR_JSON: &str = include_str!("../../../assets/translations/tr_tr.json");
-static PUMPKIN_UK_UA_JSON: &str = include_str!("../../../assets/translations/uk_ua.json");
-static PUMPKIN_VI_VN_JSON: &str = include_str!("../../../assets/translations/vi_vn.json");
-static PUMPKIN_PT_BR_JSON: &str = include_str!("../../../assets/translations/pt_br.json");
-static PUMPKIN_PL_PL_JSON: &str = include_str!("../../../assets/translations/pl_pl.json");
+static FERRUM_JA_JP_JSON: &str = include_str!("../../../assets/translations/ja_jp.json");
+static FERRUM_KA_GE_JSON: &str = include_str!("../../../assets/translations/ka_ge.json");
+static FERRUM_KO_KR_JSON: &str = include_str!("../../../assets/translations/ko_kr.json");
+static FERRUM_NDS_DE_JSON: &str = include_str!("../../../assets/translations/nds_de.json");
+static FERRUM_NL_BE_JSON: &str = include_str!("../../../assets/translations/nl_be.json");
+static FERRUM_NL_NL_JSON: &str = include_str!("../../../assets/translations/nl_nl.json");
+static FERRUM_RO_RO_JSON: &str = include_str!("../../../assets/translations/ro_ro.json");
+static FERRUM_RU_RU_JSON: &str = include_str!("../../../assets/translations/ru_ru.json");
+static FERRUM_SQ_AL_JSON: &str = include_str!("../../../assets/translations/sq_al.json");
+static FERRUM_ZH_CN_JSON: &str = include_str!("../../../assets/translations/zh_cn.json");
+static FERRUM_ZH_HK_JSON: &str = include_str!("../../../assets/translations/zh_hk.json");
+static FERRUM_ZH_TW_JSON: &str = include_str!("../../../assets/translations/zh_tw.json");
+static FERRUM_LZH_JSON: &str = include_str!("../../../assets/translations/lzh.json");
+static FERRUM_TR_TR_JSON: &str = include_str!("../../../assets/translations/tr_tr.json");
+static FERRUM_UK_UA_JSON: &str = include_str!("../../../assets/translations/uk_ua.json");
+static FERRUM_VI_VN_JSON: &str = include_str!("../../../assets/translations/vi_vn.json");
+static FERRUM_PT_BR_JSON: &str = include_str!("../../../assets/translations/pt_br.json");
+static FERRUM_PL_PL_JSON: &str = include_str!("../../../assets/translations/pl_pl.json");
 static BEDROCK_EN_US_LANG: &str = include_str!("../../../assets/en_us_bedrock.lang");
 
 /// A character range representing a substitution placeholder within a translation string.
@@ -325,108 +325,108 @@ pub static TRANSLATIONS: LazyLock<Mutex<[HashMap<String, String>; Locale::COUNT]
             serde_json::from_str(json).unwrap_or_default()
         };
         let vanilla_en_us = parse_json(VANILLA_EN_US_JSON);
-        let pumpkin_en_us = parse_json(FERRUM_EN_US_JSON);
-        let pumpkin_brb = parse_json(FERRUM_BRB_JSON);
-        let pumpkin_de_de = parse_json(PUMPKIN_DE_DE_JSON);
-        let pumpkin_es_es = parse_json(PUMPKIN_ES_ES_JSON);
-        let pumpkin_fr_fr = parse_json(PUMPKIN_FR_FR_JSON);
-        let pumpkin_hr_hr = parse_json(PUMPKIN_HR_HR_JSON);
-        let pumpkin_it_it = parse_json(PUMPKING_IT_IT_JSON);
-        let pumpkin_ja_jp = parse_json(PUMPKIN_JA_JP_JSON);
-        let pumpkin_ka_ge = parse_json(PUMPKIN_KA_GE_JSON);
-        let pumpkin_ko_kr = parse_json(PUMPKIN_KO_KR_JSON);
-        let pumpkin_nds_de = parse_json(PUMPKIN_NDS_DE_JSON);
-        let pumpkin_nl_be = parse_json(PUMPKIN_NL_BE_JSON);
-        let pumpkin_nl_nl = parse_json(PUMPKIN_NL_NL_JSON);
-        let pumpkin_ro_ro = parse_json(PUMPKIN_RO_RO_JSON);
-        let pumpkin_ru_ru = parse_json(PUMPKIN_RU_RU_JSON);
-        let pumpkin_sq_al = parse_json(PUMPKIN_SQ_AL_JSON);
-        let pumpkin_zh_cn = parse_json(PUMPKIN_ZH_CN_JSON);
-        let pumpkin_zh_hk = parse_json(PUMPKIN_ZH_HK_JSON);
-        let pumpkin_zh_tw = parse_json(PUMPKIN_ZH_TW_JSON);
-        let pumpkin_lzh = parse_json(PUMPKIN_LZH_JSON);
-        let pumpkin_tr_tr = parse_json(PUMPKIN_TR_TR_JSON);
-        let pumpkin_uk_ua = parse_json(PUMPKIN_UK_UA_JSON);
-        let pumpkin_vi_vn = parse_json(PUMPKIN_VI_VN_JSON);
-        let pumpkin_pt_br = parse_json(PUMPKIN_PT_BR_JSON);
-        let pumpkin_pl_pl = parse_json(PUMPKIN_PL_PL_JSON);
+        let ferrum_en_us = parse_json(FERRUM_EN_US_JSON);
+        let ferrum_brb = parse_json(FERRUM_BRB_JSON);
+        let ferrum_de_de = parse_json(FERRUM_DE_DE_JSON);
+        let ferrum_es_es = parse_json(FERRUM_ES_ES_JSON);
+        let ferrum_fr_fr = parse_json(FERRUM_FR_FR_JSON);
+        let ferrum_hr_hr = parse_json(FERRUM_HR_HR_JSON);
+        let ferrum_it_it = parse_json(PUMPKING_IT_IT_JSON);
+        let ferrum_ja_jp = parse_json(FERRUM_JA_JP_JSON);
+        let ferrum_ka_ge = parse_json(FERRUM_KA_GE_JSON);
+        let ferrum_ko_kr = parse_json(FERRUM_KO_KR_JSON);
+        let ferrum_nds_de = parse_json(FERRUM_NDS_DE_JSON);
+        let ferrum_nl_be = parse_json(FERRUM_NL_BE_JSON);
+        let ferrum_nl_nl = parse_json(FERRUM_NL_NL_JSON);
+        let ferrum_ro_ro = parse_json(FERRUM_RO_RO_JSON);
+        let ferrum_ru_ru = parse_json(FERRUM_RU_RU_JSON);
+        let ferrum_sq_al = parse_json(FERRUM_SQ_AL_JSON);
+        let ferrum_zh_cn = parse_json(FERRUM_ZH_CN_JSON);
+        let ferrum_zh_hk = parse_json(FERRUM_ZH_HK_JSON);
+        let ferrum_zh_tw = parse_json(FERRUM_ZH_TW_JSON);
+        let ferrum_lzh = parse_json(FERRUM_LZH_JSON);
+        let ferrum_tr_tr = parse_json(FERRUM_TR_TR_JSON);
+        let ferrum_uk_ua = parse_json(FERRUM_UK_UA_JSON);
+        let ferrum_vi_vn = parse_json(FERRUM_VI_VN_JSON);
+        let ferrum_pt_br = parse_json(FERRUM_PT_BR_JSON);
+        let ferrum_pl_pl = parse_json(FERRUM_PL_PL_JSON);
 
         for (key, value) in vanilla_en_us {
             array[Locale::EnUs as usize].insert(format!("minecraft:{key}").to_lowercase(), value);
         }
-        for (key, value) in pumpkin_en_us {
+        for (key, value) in ferrum_en_us {
             array[Locale::EnUs as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_brb {
+        for (key, value) in ferrum_brb {
             array[Locale::Brb as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_de_de {
+        for (key, value) in ferrum_de_de {
             array[Locale::DeDe as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_es_es {
+        for (key, value) in ferrum_es_es {
             array[Locale::EsEs as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_fr_fr {
+        for (key, value) in ferrum_fr_fr {
             array[Locale::FrFr as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_hr_hr {
+        for (key, value) in ferrum_hr_hr {
             array[Locale::HrHr as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_it_it {
+        for (key, value) in ferrum_it_it {
             array[Locale::ItIt as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_ja_jp {
+        for (key, value) in ferrum_ja_jp {
             array[Locale::JaJp as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_ka_ge {
+        for (key, value) in ferrum_ka_ge {
             array[Locale::KaGe as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_ko_kr {
+        for (key, value) in ferrum_ko_kr {
             array[Locale::KoKr as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_nds_de {
+        for (key, value) in ferrum_nds_de {
             array[Locale::NdsDe as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_nl_be {
+        for (key, value) in ferrum_nl_be {
             array[Locale::NlBe as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_nl_nl {
+        for (key, value) in ferrum_nl_nl {
             array[Locale::NlNl as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_ro_ro {
+        for (key, value) in ferrum_ro_ro {
             array[Locale::RoRo as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_ru_ru {
+        for (key, value) in ferrum_ru_ru {
             array[Locale::RuRu as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_sq_al {
+        for (key, value) in ferrum_sq_al {
             array[Locale::SqAl as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_zh_cn {
+        for (key, value) in ferrum_zh_cn {
             array[Locale::ZhCn as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_zh_hk {
+        for (key, value) in ferrum_zh_hk {
             array[Locale::ZhHk as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_zh_tw {
+        for (key, value) in ferrum_zh_tw {
             array[Locale::ZhTw as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_lzh {
+        for (key, value) in ferrum_lzh {
             array[Locale::Lzh as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_tr_tr {
+        for (key, value) in ferrum_tr_tr {
             array[Locale::TrTr as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_uk_ua {
+        for (key, value) in ferrum_uk_ua {
             array[Locale::UkUa as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_vi_vn {
+        for (key, value) in ferrum_vi_vn {
             array[Locale::ViVn as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_pt_br {
+        for (key, value) in ferrum_pt_br {
             array[Locale::PtBr as usize].insert(format!("ferrum:{key}"), value);
         }
-        for (key, value) in pumpkin_pl_pl {
+        for (key, value) in ferrum_pl_pl {
             array[Locale::PlPl as usize].insert(format!("ferrum:{key}"), value);
         }
 

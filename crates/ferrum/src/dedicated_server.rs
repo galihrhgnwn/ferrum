@@ -119,7 +119,7 @@ pub async fn run(options: DedicatedServerOptions) {
     let native_wit_loader = Arc::new(wasm_loader.native_wit_loader());
     let plugin_loaders: Vec<Arc<dyn PluginLoader>> = vec![wasm_loader, native_wit_loader];
 
-    let pumpkin_server = FerrumServer::new(
+    let ferrum_server = FerrumServer::new(
         config.basic,
         config.advanced,
         config.telemetry,
@@ -132,7 +132,7 @@ pub async fn run(options: DedicatedServerOptions) {
         tracing::error!("{error}");
         exit(1);
     });
-    let plugin_wait_time = pumpkin_server.init_plugins().await;
+    let plugin_wait_time = ferrum_server.init_plugins().await;
 
     let time_elapsed = time.elapsed().saturating_sub(plugin_wait_time);
 
@@ -142,7 +142,7 @@ pub async fn run(options: DedicatedServerOptions) {
             .color_named(NamedColor::Gold)
             .to_pretty_console()
     );
-    let advanced_config = &pumpkin_server.server.advanced_config;
+    let advanced_config = &ferrum_server.server.advanced_config;
     info!(
         "Server is now running. Connect using port: {}{}{}",
         if advanced_config.networking.java.enabled {
@@ -181,7 +181,7 @@ pub async fn run(options: DedicatedServerOptions) {
         }
     );
 
-    pumpkin_server.start().await;
+    ferrum_server.start().await;
 
     info!(
         "{}",

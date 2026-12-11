@@ -201,7 +201,7 @@ impl Identifier {
     ///
     /// Panics if the provided path is invalid.
     #[must_use]
-    pub const fn pumpkin_static(path: &'static str) -> Self {
+    pub const fn ferrum_static(path: &'static str) -> Self {
         Self::from_static(FERRUM_NAMESPACE, path)
     }
 
@@ -327,7 +327,7 @@ impl Identifier {
 
     /// Returns whether this identifier is a `ferrum:` prefixed one.
     #[must_use]
-    pub fn is_pumpkin(&self) -> bool {
+    pub fn is_ferrum(&self) -> bool {
         self.namespace() == FERRUM_NAMESPACE
     }
 
@@ -343,8 +343,8 @@ impl Identifier {
     /// a [`Some`] containing the path of this identifier. Otherwise,
     /// a [`None`] is returned.
     #[must_use]
-    pub fn is_pumpkin_then(&self) -> Option<&str> {
-        self.is_pumpkin().then_some(&self.path)
+    pub fn is_ferrum_then(&self) -> Option<&str> {
+        self.is_ferrum().then_some(&self.path)
     }
 }
 
