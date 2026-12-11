@@ -6,11 +6,11 @@ use crate::block::OnEntityCollisionArgs;
 use crate::block::PlacedArgs;
 use crate::block::entities::end_portal::EndPortalBlockEntity;
 use ferrum_data::dimension::Dimension;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::boundingbox::BoundingBox;
 use ferrum_util::math::vector3::Vector3;
 
-#[pumpkin_block("minecraft:end_portal")]
+#[ferrum_block("minecraft:end_portal")]
 pub struct EndPortalBlock;
 
 impl BlockBehaviour for EndPortalBlock {

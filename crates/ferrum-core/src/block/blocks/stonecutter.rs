@@ -9,14 +9,14 @@ use ferrum_inventory::player::player_inventory::PlayerInventory;
 use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::text::TextComponent;
 use std::sync::Arc;
 use std::sync::Mutex;
 
 use ferrum_inventory::stonecutter_screen_handler::StonecutterScreenHandler;
 
-#[pumpkin_block("minecraft:stonecutter")]
+#[ferrum_block("minecraft:stonecutter")]
 pub struct StonecutterBlock;
 
 impl BlockBehaviour for StonecutterBlock {

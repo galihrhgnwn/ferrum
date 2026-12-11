@@ -513,11 +513,11 @@ impl HostItemStackWithStore<PluginHostState> for HasSelf<PluginHostState> {
         let mut result = Vec::new();
 
         if let Some(compound) = stack.custom_data_compound()
-            && let Some(pumpkin_encs) = compound
+            && let Some(ferrum_encs) = compound
                 .get("ferrum:enchantments")
                 .and_then(NbtTag::extract_compound)
         {
-            for (k, v) in &pumpkin_encs.child_tags {
+            for (k, v) in &ferrum_encs.child_tags {
                 if let Some(lvl) = v.extract_int() {
                     result.push(WitCustomEnchantmentValue {
                         enchantment_id: k.to_string(),

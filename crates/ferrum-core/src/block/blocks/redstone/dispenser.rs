@@ -73,7 +73,7 @@ use ferrum_inventory::player::player_inventory::PlayerInventory;
 use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::boundingbox::{BoundingBox, EntityDimensions};
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::math::vector3::Vector3;
@@ -105,7 +105,7 @@ impl ScreenHandlerFactory for DispenserScreenFactory {
     }
 }
 
-#[pumpkin_block("minecraft:dispenser")]
+#[ferrum_block("minecraft:dispenser")]
 pub struct DispenserBlock;
 
 type DispenserLikeProperties = ferrum_data::block_properties::DispenserLikeProperties;
@@ -1522,7 +1522,7 @@ mod tests {
         };
         let mut shears = ItemStack::new(1, &Item::SHEARS);
         DispenserBlock::dispense_shears(&ctx, &mut shears);
-        assert!(golem.has_pumpkin());
+        assert!(golem.has_ferrum());
         assert!(golem.get_entity().get_leash_holder().is_none());
         assert!(attached.get_entity().get_leash_holder().is_none());
         assert!(outside.get_entity().get_leash_holder().is_some());
@@ -1543,7 +1543,7 @@ mod tests {
             .sum();
         assert_eq!(leads, 2);
         DispenserBlock::dispense_shears(&ctx, &mut shears);
-        assert!(!golem.has_pumpkin());
+        assert!(!golem.has_ferrum());
         assert_eq!(shears.get_damage(), 2);
         world.level.shutdown().await;
         Ok(())
@@ -1682,11 +1682,11 @@ mod tests {
 
         let shears = fire_dispenser(&world, dispenser_pos, Facing::South, shears);
         assert!(!snow_golem.get_entity().is_leashed());
-        assert!(snow_golem.has_pumpkin());
+        assert!(snow_golem.has_ferrum());
         assert_eq!(shears.get_damage(), 3);
 
         let shears = fire_dispenser(&world, dispenser_pos, Facing::South, shears);
-        assert!(!snow_golem.has_pumpkin());
+        assert!(!snow_golem.has_ferrum());
         assert_eq!(shears.get_damage(), 4);
 
         world.level.shutdown().await;

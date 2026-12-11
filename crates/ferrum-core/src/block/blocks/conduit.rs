@@ -4,11 +4,11 @@ use crate::block::{
 };
 use ferrum_data::fluid::Fluid;
 use ferrum_data::{BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::tick::TickPriority;
 use std::sync::Arc;
 
-#[pumpkin_block("minecraft:conduit")]
+#[ferrum_block("minecraft:conduit")]
 pub struct ConduitBlock;
 
 impl BlockBehaviour for ConduitBlock {

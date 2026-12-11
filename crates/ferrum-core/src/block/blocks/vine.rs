@@ -13,12 +13,12 @@ use ferrum_data::{
     game_rules::{GameRule, GameRuleValue},
     tag::{self, Taggable},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 use rand::RngExt;
 
-#[pumpkin_block("minecraft:vine")]
+#[ferrum_block("minecraft:vine")]
 pub struct VineBlock;
 
 /// Checks if a neighboring block can support a vine attached to the face towards it.

@@ -552,7 +552,7 @@ impl BlockRegistry {
         position: &BlockPos,
         state_id: BlockStateId,
     ) -> bool {
-        let Some(behaviour) = self.get_pumpkin_block(block.id) else {
+        let Some(behaviour) = self.get_ferrum_block(block.id) else {
             return false;
         };
         let args = BonemealArgs {
@@ -951,9 +951,9 @@ impl BlockRegistry {
         r#type: u8,
         data: u8,
     ) -> bool {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.on_synced_block_event(OnSyncedBlockEventArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.on_synced_block_event(OnSyncedBlockEventArgs {
                 world,
                 block,
                 position,
@@ -973,9 +973,9 @@ impl BlockRegistry {
         state: &BlockState,
         server: &Server,
     ) {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            pumpkin_block.on_entity_collision(OnEntityCollisionArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            ferrum_block.on_entity_collision(OnEntityCollisionArgs {
                 server,
                 world,
                 block,
@@ -995,8 +995,8 @@ impl BlockRegistry {
         state: &BlockState,
         below_supporting_block: bool,
     ) {
-        if let Some(pumpkin_block) = self.get_pumpkin_block(block.id) {
-            pumpkin_block.on_entity_step(OnEntityStepArgs {
+        if let Some(ferrum_block) = self.get_ferrum_block(block.id) {
+            ferrum_block.on_entity_step(OnEntityStepArgs {
                 world,
                 block,
                 state,
@@ -1018,8 +1018,8 @@ impl BlockRegistry {
         hit_pos: &Vector3<f64>,
         server: &Server,
     ) {
-        if let Some(pumpkin_block) = self.get_pumpkin_block(block.id) {
-            pumpkin_block.on_projectile_hit(OnProjectileHitArgs {
+        if let Some(ferrum_block) = self.get_ferrum_block(block.id) {
+            ferrum_block.on_projectile_hit(OnProjectileHitArgs {
                 server,
                 world,
                 block,
@@ -1032,9 +1032,9 @@ impl BlockRegistry {
     }
 
     pub fn on_entity_collision_fluid(&self, fluid: &'static Fluid, entity: &dyn EntityBase) {
-        let pumpkin_fluid = self.get_pumpkin_fluid(fluid.id);
-        if let Some(pumpkin_fluid) = pumpkin_fluid {
-            pumpkin_fluid.on_entity_collision(entity);
+        let ferrum_fluid = self.get_ferrum_fluid(fluid.id);
+        if let Some(ferrum_fluid) = ferrum_fluid {
+            ferrum_fluid.on_entity_collision(entity);
         }
     }
 
@@ -1047,9 +1047,9 @@ impl BlockRegistry {
         server: &Server,
         world: &Arc<World>,
     ) -> BlockActionResult {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.normal_use(NormalUseArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.normal_use(NormalUseArgs {
                 server,
                 world,
                 block,
@@ -1069,9 +1069,9 @@ impl BlockRegistry {
         server: &Server,
         world: &Arc<World>,
     ) -> Option<Box<dyn ScreenHandlerFactory>> {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.get_screen_handler_factory(GetScreenHandlerFactoryArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.get_screen_handler_factory(GetScreenHandlerFactoryArgs {
                 server,
                 world,
                 block,
@@ -1089,9 +1089,9 @@ impl BlockRegistry {
         position: &BlockPos,
         explosion: &crate::world::Explosion<'_>,
     ) {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            pumpkin_block.explode(ExplodeArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            ferrum_block.explode(ExplodeArgs {
                 world,
                 block,
                 position,
@@ -1112,9 +1112,9 @@ impl BlockRegistry {
         server: &Server,
         world: &Arc<World>,
     ) -> BlockActionResult {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.use_with_item(UseWithItemArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.use_with_item(UseWithItemArgs {
                 server,
                 world,
                 block,
@@ -1137,9 +1137,9 @@ impl BlockRegistry {
         server: &Server,
         world: &Arc<World>,
     ) -> BlockActionResult {
-        let pumpkin_fluid = self.get_pumpkin_fluid(fluid.id);
-        if let Some(pumpkin_fluid) = pumpkin_fluid {
-            return pumpkin_fluid.use_with_item(fluid, player, position, item, server, world);
+        let ferrum_fluid = self.get_ferrum_fluid(fluid.id);
+        if let Some(ferrum_fluid) = ferrum_fluid {
+            return ferrum_fluid.use_with_item(fluid, player, position, item, server, world);
         }
         BlockActionResult::Pass
     }
@@ -1157,9 +1157,9 @@ impl BlockRegistry {
         direction: Option<BlockDirection>,
         use_item_on: Option<&SUseItemOn>,
     ) -> bool {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.can_place_at(CanPlaceAtArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.can_place_at(CanPlaceAtArgs {
                 server,
                 world,
                 block_accessor,
@@ -1185,9 +1185,9 @@ impl BlockRegistry {
         use_item_on: &SUseItemOn,
         player: &Player,
     ) -> bool {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.can_update_at(CanUpdateAtArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.can_update_at(CanUpdateAtArgs {
                 world,
                 block,
                 state_id,
@@ -1212,9 +1212,9 @@ impl BlockRegistry {
         replacing: BlockIsReplacing,
         use_item_on: &SUseItemOn,
     ) -> BlockStateId {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.on_place(OnPlaceArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.on_place(OnPlaceArgs {
                 server,
                 world,
                 block,
@@ -1237,9 +1237,9 @@ impl BlockRegistry {
         direction: BlockDirection,
         player: &Player,
     ) {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            pumpkin_block.player_placed(PlayerPlacedArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            ferrum_block.player_placed(PlayerPlacedArgs {
                 world,
                 block,
                 state_id,
@@ -1268,9 +1268,9 @@ impl BlockRegistry {
             world.add_block_entity(entity);
         }
 
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            pumpkin_block.placed(PlacedArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            ferrum_block.placed(PlacedArgs {
                 world,
                 block,
                 state_id,
@@ -1290,9 +1290,9 @@ impl BlockRegistry {
         old_state_id: BlockStateId,
         notify: bool,
     ) {
-        let pumpkin_fluid = self.get_pumpkin_fluid(fluid.id);
-        if let Some(pumpkin_fluid) = pumpkin_fluid {
-            pumpkin_fluid.placed(world, fluid, state_id, position, old_state_id, notify);
+        let ferrum_fluid = self.get_ferrum_fluid(fluid.id);
+        if let Some(ferrum_fluid) = ferrum_fluid {
+            ferrum_fluid.placed(world, fluid, state_id, position, old_state_id, notify);
         }
     }
 
@@ -1303,9 +1303,9 @@ impl BlockRegistry {
         fall_distance: f64,
         entity: &dyn EntityBase,
     ) {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            pumpkin_block.on_landed_upon(OnLandedUponArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            ferrum_block.on_landed_upon(OnLandedUponArgs {
                 world,
                 block,
                 fall_distance,
@@ -1319,8 +1319,8 @@ impl BlockRegistry {
     }
 
     pub fn update_entity_movement_after_fall_on(&self, block: &Block, entity: &dyn EntityBase) {
-        if let Some(pumpkin_block) = self.get_pumpkin_block(block.id) {
-            pumpkin_block.update_entity_movement_after_fall_on(
+        if let Some(ferrum_block) = self.get_ferrum_block(block.id) {
+            ferrum_block.update_entity_movement_after_fall_on(
                 UpdateEntityMovementAfterFallOnArgs { block, entity },
             );
         } else if block.bounce_restitution > 0.0 {
@@ -1338,9 +1338,9 @@ impl BlockRegistry {
         position: &BlockPos,
         player: &Arc<Player>,
     ) {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            pumpkin_block.attack(AttackArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            ferrum_block.attack(AttackArgs {
                 world,
                 block,
                 state,
@@ -1359,9 +1359,9 @@ impl BlockRegistry {
         server: &Server,
         state: &BlockState,
     ) {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            pumpkin_block.broken(BrokenArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            ferrum_block.broken(BrokenArgs {
                 block,
                 player,
                 position,
@@ -1381,9 +1381,9 @@ impl BlockRegistry {
         moved: bool,
         flags: BlockFlags,
     ) {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            pumpkin_block.on_state_replaced(OnStateReplacedArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            ferrum_block.on_state_replaced(OnStateReplacedArgs {
                 world,
                 block,
                 old_state_id,
@@ -1406,10 +1406,10 @@ impl BlockRegistry {
         for direction in BlockDirection::all() {
             let neighbor_pos = position.offset(direction.to_offset());
             let neighbor_state_id = world.get_block_state_id(&neighbor_pos);
-            let pumpkin_block = self.get_pumpkin_block(block.id);
-            if let Some(pumpkin_block) = pumpkin_block {
+            let ferrum_block = self.get_ferrum_block(block.id);
+            if let Some(ferrum_block) = ferrum_block {
                 let new_state =
-                    pumpkin_block.get_state_for_neighbor_update(GetStateForNeighborUpdateArgs {
+                    ferrum_block.get_state_for_neighbor_update(GetStateForNeighborUpdateArgs {
                         world,
                         block,
                         state_id,
@@ -1431,9 +1431,9 @@ impl BlockRegistry {
         state_id: BlockStateId,
         flags: BlockFlags,
     ) {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            pumpkin_block.prepare(PrepareArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            ferrum_block.prepare(PrepareArgs {
                 world,
                 block,
                 state_id,
@@ -1454,9 +1454,9 @@ impl BlockRegistry {
         neighbor_location: &BlockPos,
         neighbor_state_id: BlockStateId,
     ) -> BlockStateId {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.get_state_for_neighbor_update(GetStateForNeighborUpdateArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.get_state_for_neighbor_update(GetStateForNeighborUpdateArgs {
                 world,
                 block,
                 state_id,
@@ -1485,9 +1485,9 @@ impl BlockRegistry {
         source_block: &Block,
         notify: bool,
     ) {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            pumpkin_block.on_neighbor_update(OnNeighborUpdateArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            ferrum_block.on_neighbor_update(OnNeighborUpdateArgs {
                 world,
                 block,
                 position,
@@ -1499,7 +1499,7 @@ impl BlockRegistry {
 
     #[inline]
     #[must_use]
-    pub fn get_pumpkin_block(&self, block: BlockId) -> Option<&Arc<dyn BlockBehaviour>> {
+    pub fn get_ferrum_block(&self, block: BlockId) -> Option<&Arc<dyn BlockBehaviour>> {
         let idx = self.block_indices[block.as_u16() as usize];
         if idx == NO_BEHAVIOUR {
             None
@@ -1509,7 +1509,7 @@ impl BlockRegistry {
     }
 
     #[must_use]
-    pub fn get_pumpkin_fluid(&self, fluid_id: u16) -> Option<&Arc<dyn FluidBehaviour>> {
+    pub fn get_ferrum_fluid(&self, fluid_id: u16) -> Option<&Arc<dyn FluidBehaviour>> {
         // still fluids share their flowing behaviour
         self.fluids.get(&fluid_id).or_else(|| {
             let family = Fluid::family_id(fluid_id);
@@ -1526,9 +1526,9 @@ impl BlockRegistry {
         state: &BlockState,
         direction: BlockDirection,
     ) -> bool {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.emits_redstone_power(EmitsRedstonePowerArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.emits_redstone_power(EmitsRedstonePowerArgs {
                 block,
                 state,
                 direction,
@@ -1539,10 +1539,10 @@ impl BlockRegistry {
 
     #[must_use]
     pub fn is_signal_source(&self, block: &Block, state: &BlockState) -> bool {
-        self.get_pumpkin_block(block.id)
-            .is_some_and(|pumpkin_block| {
+        self.get_ferrum_block(block.id)
+            .is_some_and(|ferrum_block| {
                 BlockDirection::all().into_iter().any(|direction| {
-                    pumpkin_block.emits_redstone_power(EmitsRedstonePowerArgs {
+                    ferrum_block.emits_redstone_power(EmitsRedstonePowerArgs {
                         block,
                         state,
                         direction,
@@ -1559,9 +1559,9 @@ impl BlockRegistry {
         state: &BlockState,
         direction: BlockDirection,
     ) -> u8 {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.get_weak_redstone_power(GetRedstonePowerArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.get_weak_redstone_power(GetRedstonePowerArgs {
                 world,
                 block,
                 state,
@@ -1580,9 +1580,9 @@ impl BlockRegistry {
         state: &BlockState,
         direction: BlockDirection,
     ) -> u8 {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.get_strong_redstone_power(GetRedstonePowerArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.get_strong_redstone_power(GetRedstonePowerArgs {
                 world,
                 block,
                 state,
@@ -1600,9 +1600,9 @@ impl BlockRegistry {
         state: &BlockState,
         position: &BlockPos,
     ) -> BoundingBox {
-        let pumpkin_block = self.get_pumpkin_block(block.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.get_inside_collision_shape(GetInsideCollisionShapeArgs {
+        let ferrum_block = self.get_ferrum_block(block.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.get_inside_collision_shape(GetInsideCollisionShapeArgs {
                 world,
                 block,
                 state,
@@ -1619,9 +1619,9 @@ impl BlockRegistry {
         state_id: BlockStateId,
         mirror: Mirror,
     ) -> &'static BlockState {
-        self.get_pumpkin_block(block.id).map_or_else(
+        self.get_ferrum_block(block.id).map_or_else(
             || block.mirror(state_id, mirror),
-            |pumpkin_block| pumpkin_block.mirror(block, state_id, mirror),
+            |ferrum_block| ferrum_block.mirror(block, state_id, mirror),
         )
     }
 
@@ -1632,9 +1632,9 @@ impl BlockRegistry {
         state_id: BlockStateId,
         rotation: Rotation,
     ) -> &'static BlockState {
-        self.get_pumpkin_block(block.id).map_or_else(
+        self.get_ferrum_block(block.id).map_or_else(
             || block.rotate(state_id, rotation),
-            |pumpkin_block| pumpkin_block.rotate(block, state_id, rotation),
+            |ferrum_block| ferrum_block.rotate(block, state_id, rotation),
         )
     }
 
@@ -1645,13 +1645,13 @@ impl BlockRegistry {
         state: &BlockState,
         computation_type: PathComputationType,
     ) -> bool {
-        self.get_pumpkin_block(block.id).map_or_else(
+        self.get_ferrum_block(block.id).map_or_else(
             || match computation_type {
                 PathComputationType::Water => ferrum_data::fluid::Fluid::of_block_state(state.id)
                     .has_tag(&tag::Fluid::MINECRAFT_WATER),
                 PathComputationType::Land | PathComputationType::Air => !state.is_full_cube(),
             },
-            |pumpkin_block| pumpkin_block.is_pathfindable(state, computation_type),
+            |ferrum_block| ferrum_block.is_pathfindable(state, computation_type),
         )
     }
 }

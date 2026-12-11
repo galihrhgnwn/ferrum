@@ -6,7 +6,7 @@ use ferrum_data::{
     dimension::Dimension,
     entity::EntityType,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::{Difficulty, GameMode, math::vector3::Vector3};
 use rand::RngExt;
 use uuid::Uuid;
@@ -20,7 +20,7 @@ use crate::{
     world::{World, portal::nether::NetherPortal},
 };
 
-#[pumpkin_block("minecraft:nether_portal")]
+#[ferrum_block("minecraft:nether_portal")]
 pub struct NetherPortalBlock;
 
 impl NetherPortalBlock {

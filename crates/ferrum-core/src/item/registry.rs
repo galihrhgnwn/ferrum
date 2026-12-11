@@ -56,8 +56,8 @@ impl ItemRegistry {
             return;
         }
 
-        if let Some(pumpkin_item) = self.get_pumpkin_item(item.id) {
-            pumpkin_item.normal_use_with_hand(item, player, yaw, pitch, hand);
+        if let Some(ferrum_item) = self.get_ferrum_item(item.id) {
+            ferrum_item.normal_use_with_hand(item, player, yaw, pitch, hand);
         } else if stack
             .get_data_component::<ferrum_data::data_component_impl::KineticWeaponImpl>()
             .is_some()
@@ -87,13 +87,13 @@ impl ItemRegistry {
     }
 
     pub fn on_stopped_using(&self, stack: &ItemStack, player: &Player) {
-        if let Some(behaviour) = self.get_pumpkin_item(stack.item.id) {
+        if let Some(behaviour) = self.get_ferrum_item(stack.item.id) {
             behaviour.on_stopped_using(stack, player);
         }
     }
 
     pub fn on_spear_jab(&self, stack: &ItemStack, player: &Player) {
-        if let Some(behaviour) = self.get_pumpkin_item(stack.item.id) {
+        if let Some(behaviour) = self.get_ferrum_item(stack.item.id) {
             behaviour.on_spear_jab(stack, player);
         } else if stack
             .get_data_component::<ferrum_data::data_component_impl::PiercingWeaponImpl>()
@@ -109,7 +109,7 @@ impl ItemRegistry {
         user: &dyn crate::entity::EntityBase,
         remaining_use_ticks: i32,
     ) {
-        if let Some(behaviour) = self.get_pumpkin_item(stack.item.id) {
+        if let Some(behaviour) = self.get_ferrum_item(stack.item.id) {
             behaviour.on_use_tick(stack, user, remaining_use_ticks);
         } else if stack
             .get_data_component::<ferrum_data::data_component_impl::KineticWeaponImpl>()
@@ -123,7 +123,7 @@ impl ItemRegistry {
     /// Returns `None` if the item has no registered behaviour or its duration is 0.
     #[must_use]
     pub fn get_use_duration(&self, item_id: u16) -> Option<i32> {
-        self.get_pumpkin_item(item_id)
+        self.get_ferrum_item(item_id)
             .map(|b| b.get_use_duration())
             .filter(|&d| d > 0)
     }
@@ -149,9 +149,9 @@ impl ItemRegistry {
             return BlockActionResult::Pass;
         }
 
-        let pumpkin_item = self.get_pumpkin_item(stack.item.id);
-        let result = if let Some(pumpkin_item) = pumpkin_item {
-            pumpkin_item.use_on_block(stack, player, location, face, cursor_pos, block, server)
+        let ferrum_item = self.get_ferrum_item(stack.item.id);
+        let result = if let Some(ferrum_item) = ferrum_item {
+            ferrum_item.use_on_block(stack, player, location, face, cursor_pos, block, server)
         } else if let Some(bt) = stack
             .get_data_component::<ferrum_data::data_component_impl::BlockTransformerImpl>()
             .map(|b| b.transformer.clone())
@@ -192,23 +192,23 @@ impl ItemRegistry {
             return true;
         }
 
-        let pumpkin_item = self.get_pumpkin_item(stack.item.id);
-        if let Some(pumpkin_item) = pumpkin_item {
-            return pumpkin_item.use_on_entity(stack, player, entity);
+        let ferrum_item = self.get_ferrum_item(stack.item.id);
+        if let Some(ferrum_item) = ferrum_item {
+            return ferrum_item.use_on_entity(stack, player, entity);
         }
         false
     }
 
     pub fn can_mine(&self, item: &Item, player: &Player) -> bool {
-        let pumpkin_block = self.get_pumpkin_item(item.id);
-        if let Some(pumpkin_block) = pumpkin_block {
-            return pumpkin_block.can_mine(player);
+        let ferrum_block = self.get_ferrum_item(item.id);
+        if let Some(ferrum_block) = ferrum_block {
+            return ferrum_block.can_mine(player);
         }
         true
     }
 
     #[must_use]
-    pub fn get_pumpkin_item(&self, item: u16) -> Option<&Arc<dyn ItemBehaviour>> {
+    pub fn get_ferrum_item(&self, item: u16) -> Option<&Arc<dyn ItemBehaviour>> {
         self.items.get(&item)
     }
 }

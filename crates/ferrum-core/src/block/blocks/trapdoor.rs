@@ -14,7 +14,7 @@ use ferrum_data::fluid::Fluid;
 use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockState, BlockStateId, tag};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockFlags;
@@ -101,7 +101,7 @@ fn trapdoor_placement(
     }
 }
 
-#[pumpkin_block_from_tag("minecraft:trapdoors")]
+#[ferrum_block_from_tag("minecraft:trapdoors")]
 pub struct TrapDoorBlock;
 
 impl BlockBehaviour for TrapDoorBlock {

@@ -1,11 +1,11 @@
 use std::sync::Arc;
 
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::block::entities::trial_spawner::TrialSpawnerBlockEntity;
 use crate::block::{BlockBehaviour, BrokenArgs, PlacedArgs};
 
-#[pumpkin_block("minecraft:trial_spawner")]
+#[ferrum_block("minecraft:trial_spawner")]
 pub struct TrialSpawnerBlock;
 
 impl BlockBehaviour for TrialSpawnerBlock {

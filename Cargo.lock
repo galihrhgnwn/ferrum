@@ -1459,6 +1459,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "ferrum-api-macros"
+version = "0.2.2+26.3-26.70"
+dependencies = [
+ "proc-macro-error2",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "ferrum-auth"
 version = "0.2.2+26.3-26.70"
 dependencies = [
@@ -3477,16 +3487,6 @@ version = "51.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7856bc0bfba6621c0419f482e87be915201b8d14cedd5d5ec8c793c266c43251"
 dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.10",
-]
-
-[[package]]
-name = "pumpkin-api-macros"
-version = "0.2.2+26.3-26.70"
-dependencies = [
- "proc-macro-error2",
  "proc-macro2",
  "quote",
  "syn 3.0.10",

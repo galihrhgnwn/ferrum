@@ -3,7 +3,7 @@ use ferrum_data::{
     block_properties::BrownMushroomBlockLikeProperties,
     tag::{self, Taggable},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::{
     tick::TickPriority,
@@ -15,7 +15,7 @@ use crate::block::{
     OnScheduledTickArgs, PathComputationType,
 };
 
-#[pumpkin_block("minecraft:chorus_plant")]
+#[ferrum_block("minecraft:chorus_plant")]
 pub struct ChorusPlantBlock;
 
 impl BlockBehaviour for ChorusPlantBlock {

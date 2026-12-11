@@ -1,6 +1,6 @@
 use crate::block::{OnNeighborUpdateArgs, OnPlaceArgs, OnScheduledTickArgs};
 use ferrum_data::BlockStateId;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::{tick::TickPriority, world::BlockFlags};
 
 use crate::block::BlockBehaviour;
@@ -9,7 +9,7 @@ use super::block_receives_redstone_power;
 
 type RedstoneLampProperties = ferrum_data::block_properties::RedstoneOreLikeProperties;
 
-#[pumpkin_block("minecraft:redstone_lamp")]
+#[ferrum_block("minecraft:redstone_lamp")]
 pub struct RedstoneLamp;
 
 impl BlockBehaviour for RedstoneLamp {

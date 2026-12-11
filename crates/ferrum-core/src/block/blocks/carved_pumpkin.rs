@@ -165,11 +165,11 @@ fn try_spawn_golem(world: &Arc<World>, top_pos: &BlockPos) {
         &EntityType::COPPER_GOLEM,
         &COPPER_GOLEM_FULL,
     ) {
-        let pumpkin_pos = pattern.block_pos(0, 0);
+        let ferrum_pos = pattern.block_pos(0, 0);
         let copper_pos = pattern.block_pos(0, 1);
-        let pumpkin_state_id = world.get_block_state_id(&pumpkin_pos);
+        let ferrum_state_id = world.get_block_state_id(&ferrum_pos);
         let copper_block = world.get_block(&copper_pos);
-        let facing = WallTorchLikeProperties::from_state_id(pumpkin_state_id).facing;
+        let facing = WallTorchLikeProperties::from_state_id(ferrum_state_id).facing;
         let weather_state = weather_state_from_copper_block(copper_block);
 
         let golem = CopperGolemEntity::new(Entity::new(
@@ -178,7 +178,7 @@ fn try_spawn_golem(world: &Arc<World>, top_pos: &BlockPos) {
             &EntityType::COPPER_GOLEM,
         ));
         let golem_entity: Arc<dyn EntityBase> = golem.clone();
-        if spawn_golem_in_world(world, &pattern, &golem_entity, pumpkin_pos) {
+        if spawn_golem_in_world(world, &pattern, &golem_entity, ferrum_pos) {
             CopperChestBlock::place_from_copper_block(world, &copper_pos, copper_block, facing);
             golem.spawn(weather_state);
         }

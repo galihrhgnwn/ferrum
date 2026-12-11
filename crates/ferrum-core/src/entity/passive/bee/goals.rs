@@ -730,7 +730,7 @@ fn grow_crop(world: &std::sync::Arc<World>, pos: &BlockPos) -> Option<BlockState
         return None;
     }
     if block == &Block::CAVE_VINES || block == &Block::CAVE_VINES_PLANT {
-        let behaviour = world.block_registry.get_pumpkin_block(block.id)?;
+        let behaviour = world.block_registry.get_ferrum_block(block.id)?;
         let args = || BonemealArgs {
             world,
             block,

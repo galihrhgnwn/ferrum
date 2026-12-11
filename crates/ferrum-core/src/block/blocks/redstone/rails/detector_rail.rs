@@ -3,7 +3,7 @@ use std::sync::Arc;
 use ferrum_data::block_properties::RailShapeStraight;
 use ferrum_data::fluid::Fluid;
 use ferrum_data::{Block, BlockDirection, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::boundingbox::BoundingBox;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
@@ -33,7 +33,7 @@ use super::common::{
 use crate::entity::vehicle::minecart::{AbstractMinecart, is_minecart};
 use ferrum_data::block_properties::DetectorRailProperties;
 
-#[pumpkin_block("minecraft:detector_rail")]
+#[ferrum_block("minecraft:detector_rail")]
 pub struct DetectorRailBlock;
 
 /// Vanilla `updatePowerToConnected`: only the rails' two connections hear the change, in

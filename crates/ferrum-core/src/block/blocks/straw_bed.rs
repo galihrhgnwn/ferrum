@@ -5,7 +5,7 @@ use ferrum_data::block_properties::BedPart;
 use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::translation;
 use ferrum_data::{Block, BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::GameMode;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::text::TextComponent;
@@ -60,7 +60,7 @@ const NO_SLEEP_IDS: &[u16] = &[
     ferrum_data::entity::EntityType::ZOMBIFIED_PIGLIN.id,
 ];
 
-#[pumpkin_block("minecraft:straw_bed")]
+#[ferrum_block("minecraft:straw_bed")]
 pub struct StrawBedBlock;
 
 impl BlockBehaviour for StrawBedBlock {

@@ -7,7 +7,7 @@ use ferrum_data::{
     sound::{Sound, SoundCategory},
     tag::{self, Taggable},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 
 use crate::{
@@ -18,7 +18,7 @@ use crate::{
     world::World,
 };
 
-#[pumpkin_block("minecraft:potent_sulfur")]
+#[ferrum_block("minecraft:potent_sulfur")]
 pub struct PotentSulfurBlock;
 
 impl PotentSulfurBlock {

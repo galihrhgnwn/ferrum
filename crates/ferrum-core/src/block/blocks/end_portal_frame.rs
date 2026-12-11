@@ -1,5 +1,5 @@
 use ferrum_data::{BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::{
     block::{BlockBehaviour, GetComparatorOutputArgs, OnPlaceArgs, PathComputationType},
@@ -8,7 +8,7 @@ use crate::{
 
 type EndPortalFrameProperties = ferrum_data::block_properties::EndPortalFrameLikeProperties;
 
-#[pumpkin_block("minecraft:end_portal_frame")]
+#[ferrum_block("minecraft:end_portal_frame")]
 pub struct EndPortalFrameBlock;
 
 impl BlockBehaviour for EndPortalFrameBlock {

@@ -6,13 +6,13 @@ use ferrum_data::{
     Block, BlockDirection, BlockState, BlockStateId,
     tag::{self, Taggable},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockAccessor;
 use ferrum_world::world::BlockFlags;
 
-#[pumpkin_block("minecraft:dirt_path")]
+#[ferrum_block("minecraft:dirt_path")]
 pub struct DirtPathBlock;
 
 impl BlockBehaviour for DirtPathBlock {

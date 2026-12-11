@@ -10,7 +10,7 @@ use ferrum_data::{
     game_event::GameEvent,
     sound::{Sound, SoundCategory},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockFlags;
 
@@ -32,7 +32,7 @@ fn play_lever_sound(world: &Arc<World>, block_pos: &BlockPos, powered: bool) {
     );
 }
 
-#[pumpkin_block("minecraft:lever")]
+#[ferrum_block("minecraft:lever")]
 pub struct LeverBlock;
 
 impl BlockBehaviour for LeverBlock {

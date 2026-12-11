@@ -7,12 +7,12 @@ use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
 use ferrum_inventory::smithing_table_screen_handler::SmithingTableScreenHandler;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::text::TextComponent;
 use std::sync::Arc;
 use std::sync::Mutex;
 
-#[pumpkin_block("minecraft:smithing_table")]
+#[ferrum_block("minecraft:smithing_table")]
 pub struct SmithingTableBlock;
 
 impl BlockBehaviour for SmithingTableBlock {

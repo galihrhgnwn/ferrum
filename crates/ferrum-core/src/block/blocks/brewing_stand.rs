@@ -17,7 +17,7 @@ use ferrum_inventory::player::player_inventory::PlayerInventory;
 use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::text::TextComponent;
 
 struct BrewingScreenFactory(
@@ -45,7 +45,7 @@ impl ScreenHandlerFactory for BrewingScreenFactory {
     }
 }
 
-#[pumpkin_block("minecraft:brewing_stand")]
+#[ferrum_block("minecraft:brewing_stand")]
 pub struct BrewingStandBlock;
 
 impl BlockBehaviour for BrewingStandBlock {

@@ -6,7 +6,7 @@ use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockFlags;
 use rand::random;
 
-#[pumpkin_block("minecraft:netherrack")]
+#[ferrum_block("minecraft:netherrack")]
 pub struct NetherrackBlock;
 
 impl BlockBehaviour for NetherrackBlock {

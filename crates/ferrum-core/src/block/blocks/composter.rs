@@ -26,12 +26,12 @@ use ferrum_data::{
     world::WorldEvent,
 };
 use ferrum_inventory::{Clearable, Inventory, screen_handler::InventoryPlayer};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::{tick::TickPriority, world::BlockFlags};
 use rand::RngExt;
 
-#[pumpkin_block("minecraft:composter")]
+#[ferrum_block("minecraft:composter")]
 pub struct ComposterBlock;
 
 impl BlockBehaviour for ComposterBlock {

@@ -1,7 +1,7 @@
 use ferrum_data::block_properties::{Axis, DoubleBlockHalf, PitcherCropLikeProperties};
 use ferrum_data::entity::EntityType;
 use ferrum_data::{Block, BlockDirection, BlockStateId, tag, tag::Taggable};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 use rand::RngExt;
@@ -15,7 +15,7 @@ use crate::world::World;
 
 pub const MAX_AGE: u8 = 4;
 
-#[pumpkin_block("minecraft:pitcher_crop")]
+#[ferrum_block("minecraft:pitcher_crop")]
 pub struct PitcherCropBlock;
 
 impl PitcherCropBlock {

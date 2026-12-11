@@ -5,7 +5,7 @@ use ferrum_data::block_properties::StairsShape;
 use ferrum_data::fluid::Fluid;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockDirection, BlockState, BlockStateId, Mirror, Rotation, tag};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 
@@ -16,7 +16,7 @@ use crate::world::World;
 
 type StairsProperties = ferrum_data::block_properties::WhiteWoolStairsLikeProperties;
 
-#[pumpkin_block_from_tag("minecraft:stairs")]
+#[ferrum_block_from_tag("minecraft:stairs")]
 pub struct StairBlock;
 
 impl BlockBehaviour for StairBlock {

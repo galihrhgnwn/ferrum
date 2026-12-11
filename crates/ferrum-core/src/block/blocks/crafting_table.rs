@@ -7,12 +7,12 @@ use ferrum_inventory::player::player_inventory::PlayerInventory;
 use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::text::TextComponent;
 use std::sync::Arc;
 use std::sync::Mutex;
 
-#[pumpkin_block("minecraft:crafting_table")]
+#[ferrum_block("minecraft:crafting_table")]
 pub struct CraftingTableBlock;
 
 impl BlockBehaviour for CraftingTableBlock {

@@ -12,7 +12,7 @@ use ferrum_data::item::Item;
 use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::tag::{self, Taggable};
 use ferrum_data::{Block, BlockId, BlockState, BlockStateId, Mirror, Rotation};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::GameMode;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::math::vector3::Vector3;
@@ -836,7 +836,7 @@ impl BlockBehaviour for WeatheringCopperGrateBlock {
 }
 
 /// Copper golem statue blocks (unwaxed and waxed).
-#[pumpkin_block_from_tag("minecraft:copper_golem_statues")]
+#[ferrum_block_from_tag("minecraft:copper_golem_statues")]
 pub struct CopperGolemStatueBlock;
 
 impl ChangeOverTimeBlock<WeatherState> for CopperGolemStatueBlock {

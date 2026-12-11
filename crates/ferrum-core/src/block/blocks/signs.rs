@@ -14,7 +14,7 @@ use ferrum_data::fluid::Fluid;
 use ferrum_data::tag::Taggable;
 use ferrum_data::translation;
 use ferrum_inventory::screen_handler::InventoryPlayer;
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_nbt::serializer::{NbtWriteHelper, NbtWriteHelperJava};
 use ferrum_nbt::tag::NbtTag;
 use ferrum_protocol::IdOr;
@@ -48,7 +48,7 @@ use crate::item::items::ink_sac::InkSacItem;
 use crate::world::World;
 use ferrum_protocol::java::client::play::{COpenSignEditor, CPlayShowDialog};
 
-#[pumpkin_block_from_tag("minecraft:all_signs")]
+#[ferrum_block_from_tag("minecraft:all_signs")]
 pub struct SignBlock;
 
 /// Helper struct to hold support detection results
@@ -595,18 +595,18 @@ impl BlockBehaviour for SignBlock {
             return BlockActionResult::Pass;
         };
 
-        let Some(pumpkin_item) = args
+        let Some(ferrum_item) = args
             .server
             .item_registry
-            .get_pumpkin_item(args.item_stack.item.id)
+            .get_ferrum_item(args.item_stack.item.id)
         else {
             return BlockActionResult::PassToDefaultBlockAction;
         };
 
-        let is_applicator = pumpkin_item.as_any().is::<HoneyCombItem>()
-            || pumpkin_item.as_any().is::<GlowingInkSacItem>()
-            || pumpkin_item.as_any().is::<InkSacItem>()
-            || pumpkin_item.as_any().is::<DyeItem>();
+        let is_applicator = ferrum_item.as_any().is::<HoneyCombItem>()
+            || ferrum_item.as_any().is::<GlowingInkSacItem>()
+            || ferrum_item.as_any().is::<InkSacItem>()
+            || ferrum_item.as_any().is::<DyeItem>();
 
         let has_applicator_to_use = is_applicator && args.player.may_build();
 
@@ -623,7 +623,7 @@ impl BlockBehaviour for SignBlock {
                 is_facing_front_text(args.world, args.position, args.block, args.player);
             let text = sign_entity.get_text(is_front_text);
 
-            let any_item = pumpkin_item.as_any();
+            let any_item = ferrum_item.as_any();
             let mut result = BlockActionResult::PassToDefaultBlockAction;
             if let Some(honeycomb_item) = any_item.downcast_ref::<HoneyCombItem>() {
                 result = honeycomb_item.apply_to_sign(&args, &block_entity, &sign_entity);
@@ -643,7 +643,7 @@ impl BlockBehaviour for SignBlock {
                     text,
                     sign_entity.allow_op_features(),
                 );
-                if pumpkin_item.as_any().is::<GlowingInkSacItem>() {
+                if ferrum_item.as_any().is::<GlowingInkSacItem>() {
                     args.player.trigger_advancement(
                         crate::entity::player::advancement::trigger::AdvancementTrigger::GlowedSign,
                     );

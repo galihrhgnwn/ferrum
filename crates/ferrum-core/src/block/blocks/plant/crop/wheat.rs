@@ -1,5 +1,5 @@
 use ferrum_data::BlockStateId;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockAccessor;
 
@@ -10,7 +10,7 @@ use crate::block::{
     RandomTickArgs,
 };
 
-#[pumpkin_block("minecraft:wheat")]
+#[ferrum_block("minecraft:wheat")]
 pub struct WheatBlock;
 
 impl BlockBehaviour for WheatBlock {

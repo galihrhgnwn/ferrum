@@ -4,7 +4,7 @@ use ferrum_data::{
     Block, BlockDirection, BlockState, BlockStateId, HorizontalFacingExt,
     block_properties::HorizontalFacing,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockFlags;
@@ -23,7 +23,7 @@ use super::abstract_redstone_gate::{RedstoneGateBlock, RedstoneGateBlockProperti
 
 type RepeaterProperties = ferrum_data::block_properties::RepeaterLikeProperties;
 
-#[pumpkin_block("minecraft:repeater")]
+#[ferrum_block("minecraft:repeater")]
 pub struct RepeaterBlock;
 
 impl BlockBehaviour for RepeaterBlock {

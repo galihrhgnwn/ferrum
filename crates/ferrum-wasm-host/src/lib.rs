@@ -344,7 +344,7 @@ impl Plugin {
         let metadata = match self {
             Self::Wasm(plugin) => {
                 guest
-                    .call(plugin.pumpkin_plugin_metadata().func_get_metadata(), ())
+                    .call(plugin.ferrum_plugin_metadata().func_get_metadata(), ())
                     .await?
                     .0
             }
@@ -1135,7 +1135,7 @@ pub async fn init_plugin(
     let metadata = store
         .run_concurrent(async |accessor| {
             legacy_sync_reentry
-                .scope_bootstrap(plugin.pumpkin_plugin_metadata().call_get_metadata(accessor))
+                .scope_bootstrap(plugin.ferrum_plugin_metadata().call_get_metadata(accessor))
                 .await
         })
         .await

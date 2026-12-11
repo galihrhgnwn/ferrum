@@ -1,11 +1,11 @@
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::block::{
     BlockBehaviour, OnLandedUponArgs, PathComputationType, UpdateEntityMovementAfterFallOnArgs,
     stop_vertical_movement_after_fall,
 };
 
-#[pumpkin_block("minecraft:honey_block")]
+#[ferrum_block("minecraft:honey_block")]
 pub struct HoneyBlock;
 
 impl BlockBehaviour for HoneyBlock {

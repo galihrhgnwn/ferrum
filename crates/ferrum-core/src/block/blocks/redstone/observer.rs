@@ -6,13 +6,13 @@ use crate::block::{
 };
 use crate::entity::EntityBase;
 use ferrum_data::{Block, BlockStateId, FacingExt, block_properties::ObserverLikeProperties};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::{tick::TickPriority, world::BlockFlags};
 
 use crate::{block::BlockBehaviour, world::World};
 
-#[pumpkin_block("minecraft:observer")]
+#[ferrum_block("minecraft:observer")]
 pub struct ObserverBlock;
 
 impl BlockBehaviour for ObserverBlock {

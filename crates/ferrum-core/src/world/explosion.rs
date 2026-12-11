@@ -973,8 +973,8 @@ impl<'a> Explosion<'a> {
                 for pos in &blocks {
                     // Vanilla `interactWithBlocks` reads the live state.
                     let block = world.get_block(pos);
-                    if let Some(pumpkin_block) = world.block_registry.get_pumpkin_block(block.id) {
-                        pumpkin_block.explode(ExplodeArgs {
+                    if let Some(ferrum_block) = world.block_registry.get_ferrum_block(block.id) {
+                        ferrum_block.explode(ExplodeArgs {
                             world,
                             block,
                             position: pos,
@@ -1003,10 +1003,10 @@ impl<'a> Explosion<'a> {
                     if state.is_air() {
                         continue;
                     }
-                    let pumpkin_block = world.block_registry.get_pumpkin_block(block.id);
+                    let ferrum_block = world.block_registry.get_ferrum_block(block.id);
 
                     // TODO vanilla `onExplosionHit`: blocks drop XP (`spawnAfterBreak`) when the indirect source is a player.
-                    if pumpkin_block.is_none_or(|s| s.should_drop_items_on_explosion()) {
+                    if ferrum_block.is_none_or(|s| s.should_drop_items_on_explosion()) {
                         let params = LootContextParameters {
                             block_state: Some(state),
                             // Vanilla `ORIGIN` is `Vec3.atCenterOf(pos)`.
@@ -1021,8 +1021,8 @@ impl<'a> Explosion<'a> {
                     world.set_block_state(pos, BlockStateId::AIR, BlockFlags::NOTIFY_ALL);
                     world.close_container_screens_at(pos);
 
-                    if let Some(pumpkin_block) = pumpkin_block {
-                        pumpkin_block.explode(ExplodeArgs {
+                    if let Some(ferrum_block) = ferrum_block {
+                        ferrum_block.explode(ExplodeArgs {
                             world,
                             block,
                             position: pos,

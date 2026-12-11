@@ -9,7 +9,7 @@ use ferrum_data::block_properties::FarmlandLikeProperties;
 use ferrum_data::tag;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockDirection, BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::math::vector3::Vector3;
 use ferrum_world::tick::TickPriority;
@@ -19,7 +19,7 @@ use rand::RngExt;
 
 type FarmlandProperties = FarmlandLikeProperties;
 
-#[pumpkin_block("minecraft:farmland")]
+#[ferrum_block("minecraft:farmland")]
 pub struct FarmlandBlock;
 
 impl BlockBehaviour for FarmlandBlock {

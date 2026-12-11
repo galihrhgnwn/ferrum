@@ -1,11 +1,11 @@
 use std::sync::Arc;
 
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::block::entities::end_gateway::EndGatewayBlockEntity;
 use crate::block::{BlockBehaviour, OnEntityCollisionArgs, OnSyncedBlockEventArgs, PlacedArgs};
 
-#[pumpkin_block("minecraft:end_gateway")]
+#[ferrum_block("minecraft:end_gateway")]
 pub struct EndGatewayBlock;
 
 impl BlockBehaviour for EndGatewayBlock {

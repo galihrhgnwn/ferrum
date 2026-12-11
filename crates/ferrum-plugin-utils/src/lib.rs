@@ -144,7 +144,7 @@ pub fn init(
         };
         set_runtime_environment(RuntimeEnvironment {
             server_type: "ferrum".to_string(),
-            server_version: sys_info.pumpkin_version,
+            server_version: sys_info.ferrum_version,
             minecraft_version: None,
             os: os_str,
             arch: Some("x86_64".to_string()),

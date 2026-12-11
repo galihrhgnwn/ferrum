@@ -4,7 +4,7 @@ use ferrum_data::damage::DamageType;
 use ferrum_data::item::Item;
 use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::{BlockState, translation};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::world::BlockFlags;
 
 use crate::block::registry::BlockActionResult;
@@ -15,7 +15,7 @@ use crate::block::{
 /// Vanilla `RespawnAnchorBlock.MAX_CHARGES`.
 const MAX_CHARGES: u8 = 4;
 
-#[pumpkin_block("minecraft:respawn_anchor")]
+#[ferrum_block("minecraft:respawn_anchor")]
 pub struct RespawnAnchorBlock;
 
 impl BlockBehaviour for RespawnAnchorBlock {

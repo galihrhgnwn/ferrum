@@ -5,7 +5,7 @@ use ferrum_data::{
     Block, BlockDirection, BlockStateId, HorizontalFacingExt,
     sound::{Sound, SoundCategory},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::{
     tick::TickPriority,
@@ -25,7 +25,7 @@ use crate::{
 type TripwireProperties = ferrum_data::block_properties::TripwireLikeProperties;
 type TripwireHookProperties = ferrum_data::block_properties::TripwireHookLikeProperties;
 
-#[pumpkin_block("minecraft:tripwire_hook")]
+#[ferrum_block("minecraft:tripwire_hook")]
 pub struct TripwireHookBlock;
 
 impl BlockBehaviour for TripwireHookBlock {

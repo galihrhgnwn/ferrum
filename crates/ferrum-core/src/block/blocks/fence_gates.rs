@@ -14,7 +14,7 @@ use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::tag;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockFlags;
 
@@ -82,7 +82,7 @@ pub fn toggle_fence_gate(
     fence_gate_props.to_state_id(block)
 }
 
-#[pumpkin_block_from_tag("minecraft:fence_gates")]
+#[ferrum_block_from_tag("minecraft:fence_gates")]
 pub struct FenceGateBlock;
 
 impl BlockBehaviour for FenceGateBlock {

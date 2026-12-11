@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use crate::block::entities::daylight_detector::DaylightDetectorBlockEntity;
 use ferrum_data::game_event::GameEvent;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::{cos, position::BlockPos};
 use ferrum_world::world::BlockFlags;
 
@@ -14,7 +14,7 @@ use crate::world::World;
 
 type DaylightDetectorProperties = ferrum_data::block_properties::DaylightDetectorLikeProperties;
 
-#[pumpkin_block("minecraft:daylight_detector")]
+#[ferrum_block("minecraft:daylight_detector")]
 pub struct DaylightDetectorBlock;
 
 impl BlockBehaviour for DaylightDetectorBlock {

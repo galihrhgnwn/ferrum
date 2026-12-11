@@ -3,7 +3,7 @@ use ferrum_data::entity::EntityType;
 use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::tag::{self, Taggable};
 use ferrum_data::{BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockFlags;
 use uuid::Uuid;
@@ -13,7 +13,7 @@ use crate::block::{
 };
 use crate::entity::r#type::from_type;
 
-#[pumpkin_block("minecraft:sniffer_egg")]
+#[ferrum_block("minecraft:sniffer_egg")]
 pub struct SnifferEggBlock;
 
 impl SnifferEggBlock {

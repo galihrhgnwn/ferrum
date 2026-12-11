@@ -2,10 +2,10 @@ use crate::block::{BlockBehaviour, GetStateForNeighborUpdateArgs, OnPlaceArgs};
 use ferrum_data::BlockStateId;
 use ferrum_data::block_properties::MangroveRootsLikeProperties as BarrierLikeProperties;
 use ferrum_data::fluid::Fluid;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::tick::TickPriority;
 
-#[pumpkin_block("minecraft:barrier")]
+#[ferrum_block("minecraft:barrier")]
 pub struct BarrierBlock;
 
 impl BlockBehaviour for BarrierBlock {

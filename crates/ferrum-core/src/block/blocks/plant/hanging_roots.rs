@@ -1,14 +1,14 @@
 use ferrum_data::block_properties::MangroveRootsLikeProperties as HangingRootsLikeProperties;
 use ferrum_data::fluid::Fluid;
 use ferrum_data::{Block, BlockDirection, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockAccessor;
 
 use crate::block::{BlockBehaviour, CanPlaceAtArgs, GetStateForNeighborUpdateArgs, OnPlaceArgs};
 
-#[pumpkin_block("minecraft:hanging_roots")]
+#[ferrum_block("minecraft:hanging_roots")]
 pub struct HangingRootsBlock;
 
 impl HangingRootsBlock {

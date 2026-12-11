@@ -1,5 +1,5 @@
 use ferrum_data::{Block, BlockState, FacingExt};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::world::BlockFlags;
 
 use crate::block::{BlockBehaviour, BrokenArgs, PathComputationType};
@@ -8,7 +8,7 @@ use super::piston::PistonProps;
 
 pub(crate) type MovingPistonProps = ferrum_data::block_properties::MovingPistonLikeProperties;
 
-#[pumpkin_block("minecraft:moving_piston")]
+#[ferrum_block("minecraft:moving_piston")]
 pub struct PistonExtensionBlock;
 
 impl BlockBehaviour for PistonExtensionBlock {

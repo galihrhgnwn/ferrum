@@ -40,7 +40,7 @@ const SHEAR_SNOW_GOLEM_LOOT_TABLE: &str = "minecraft:shearing/snow_golem";
 
 pub struct SnowGolemEntity {
     pub mob_entity: MobEntity,
-    pub has_pumpkin: AtomicBool,
+    pub has_ferrum: AtomicBool,
 }
 
 impl SnowGolemEntity {
@@ -48,7 +48,7 @@ impl SnowGolemEntity {
         let mob_entity = MobEntity::new(entity);
         let snow_golem = Self {
             mob_entity,
-            has_pumpkin: AtomicBool::new(DEFAULT_PUMPKIN),
+            has_ferrum: AtomicBool::new(DEFAULT_PUMPKIN),
         };
         let mob_arc = Arc::new(snow_golem);
         let mob_weak: Weak<dyn Mob> = {
@@ -88,14 +88,14 @@ impl SnowGolemEntity {
     }
 
     #[must_use]
-    pub fn has_pumpkin(&self) -> bool {
-        self.has_pumpkin.load(Ordering::Relaxed)
+    pub fn has_ferrum(&self) -> bool {
+        self.has_ferrum.load(Ordering::Relaxed)
     }
 
-    pub fn set_has_pumpkin(&self, has_pumpkin: bool) {
-        self.has_pumpkin.store(has_pumpkin, Ordering::Relaxed);
+    pub fn set_has_ferrum(&self, has_ferrum: bool) {
+        self.has_ferrum.store(has_ferrum, Ordering::Relaxed);
         let entity = self.get_entity();
-        let flags = if has_pumpkin { PUMPKIN_FLAG } else { 0 };
+        let flags = if has_ferrum { PUMPKIN_FLAG } else { 0 };
         entity.set_synced_data(
             ferrum_data::tracked_data::snow_golem::DATA_PUMPKIN_ID,
             flags,
@@ -151,7 +151,7 @@ impl SnowGolemEntity {
 
 impl Shearable for SnowGolemEntity {
     fn shear(&self, sound_category: SoundCategory, tool: &ItemStack) -> bool {
-        if !self.has_pumpkin.swap(false, Ordering::Relaxed) {
+        if !self.has_ferrum.swap(false, Ordering::Relaxed) {
             return false;
         }
 
@@ -159,7 +159,7 @@ impl Shearable for SnowGolemEntity {
         let world = entity.world.load();
         let pos = entity.pos.load();
         world.play_sound(Sound::EntitySnowGolemShear, sound_category, &pos);
-        self.set_has_pumpkin(false);
+        self.set_has_ferrum(false);
 
         for stack in shearing_loot(self, SHEAR_SNOW_GOLEM_LOOT_TABLE, tool) {
             entity.spawn_at_location_with_offset(
@@ -171,7 +171,7 @@ impl Shearable for SnowGolemEntity {
     }
 
     fn ready_for_shearing(&self) -> bool {
-        self.has_pumpkin()
+        self.has_ferrum()
     }
 }
 
@@ -181,11 +181,11 @@ impl Mob for SnowGolemEntity {
     }
 
     fn mob_write_nbt(&self, nbt: &mut NbtCompound) {
-        nbt.put_bool("Ferrum", self.has_pumpkin());
+        nbt.put_bool("Ferrum", self.has_ferrum());
     }
 
     fn mob_read_nbt(&self, nbt: &NbtCompound) {
-        self.set_has_pumpkin(nbt.get_bool("Ferrum").unwrap_or(DEFAULT_PUMPKIN));
+        self.set_has_ferrum(nbt.get_bool("Ferrum").unwrap_or(DEFAULT_PUMPKIN));
     }
 
     fn get_mob_entity(&self) -> &MobEntity {
@@ -273,7 +273,7 @@ impl Mob for SnowGolemEntity {
 
     fn mob_init_data_tracker(&self) {
         let entity = self.get_entity();
-        let flags = if self.has_pumpkin() { PUMPKIN_FLAG } else { 0 };
+        let flags = if self.has_ferrum() { PUMPKIN_FLAG } else { 0 };
         entity.set_synced_data(
             ferrum_data::tracked_data::snow_golem::DATA_PUMPKIN_ID,
             flags,

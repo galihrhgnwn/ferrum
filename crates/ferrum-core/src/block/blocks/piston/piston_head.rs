@@ -1,6 +1,6 @@
 use ferrum_data::block_properties::{MovingPistonLikeProperties, PistonType};
 use ferrum_data::{Block, BlockState, BlockStateId, FacingExt};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::GameMode;
 use ferrum_world::world::BlockFlags;
 
@@ -13,7 +13,7 @@ use super::piston::PistonProps;
 
 pub(crate) type PistonHeadProperties = ferrum_data::block_properties::PistonHeadLikeProperties;
 
-#[pumpkin_block("minecraft:piston_head")]
+#[ferrum_block("minecraft:piston_head")]
 pub struct PistonHeadBlock;
 
 impl PistonHeadBlock {

@@ -5,14 +5,14 @@ use crate::block::{
 use crate::entity::EntityBase;
 use ferrum_data::block_properties::{Facing, WallTorchLikeProperties, WhiteBannerLikeProperties};
 use ferrum_data::{Block, BlockDirection, BlockStateId, FacingExt, HorizontalFacingExt};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockAccessor;
 
 use crate::block::entities::banner::BannerBlockEntity;
 use std::sync::Arc;
 
-#[pumpkin_block_from_tag("minecraft:banners")]
+#[ferrum_block_from_tag("minecraft:banners")]
 pub struct BannerBlock;
 
 fn is_wall_banner(block: &Block) -> bool {

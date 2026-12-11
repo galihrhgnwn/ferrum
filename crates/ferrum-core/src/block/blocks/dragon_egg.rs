@@ -7,12 +7,12 @@ use crate::block::{
 use crate::world::World;
 use ferrum_data::world::WorldEvent;
 use ferrum_data::{BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use rand::{RngExt, rng};
 use std::sync::Arc;
 
-#[pumpkin_block("minecraft:dragon_egg")]
+#[ferrum_block("minecraft:dragon_egg")]
 pub struct DragonEggBlock;
 
 impl DragonEggBlock {

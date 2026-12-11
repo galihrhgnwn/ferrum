@@ -18,7 +18,7 @@ use ferrum_inventory::player::player_inventory::PlayerInventory;
 use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::text::TextComponent;
 
 struct BarrelScreenFactory(Arc<dyn Inventory>);
@@ -44,7 +44,7 @@ impl ScreenHandlerFactory for BarrelScreenFactory {
     }
 }
 
-#[pumpkin_block("minecraft:barrel")]
+#[ferrum_block("minecraft:barrel")]
 pub struct BarrelBlock;
 
 impl BlockBehaviour for BarrelBlock {

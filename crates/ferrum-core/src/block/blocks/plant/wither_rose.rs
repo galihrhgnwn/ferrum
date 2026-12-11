@@ -6,11 +6,11 @@ use ferrum_data::{
     entity::EntityType,
     tag::{self, Taggable},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::Difficulty;
 
 use crate::block::{BlockBehaviour, CanPlaceAtArgs, OnEntityCollisionArgs};
-#[pumpkin_block("minecraft:wither_rose")]
+#[ferrum_block("minecraft:wither_rose")]
 pub struct WitherRoseBlock;
 
 impl WitherRoseBlock {

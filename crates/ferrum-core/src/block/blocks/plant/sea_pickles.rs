@@ -9,7 +9,7 @@ use ferrum_data::entity::EntityPose;
 use ferrum_data::fluid::Fluid;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockDirection, BlockState, BlockStateId, tag};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::{
     math::position::BlockPos,
     random::{RandomImpl, get_seed, legacy_rand::LegacyRand},
@@ -21,7 +21,7 @@ use ferrum_world::{
 
 type SeaPickleProperties = ferrum_data::block_properties::SeaPickleLikeProperties;
 
-#[pumpkin_block("minecraft:sea_pickle")]
+#[ferrum_block("minecraft:sea_pickle")]
 pub struct SeaPickleBlock;
 
 impl SeaPickleBlock {

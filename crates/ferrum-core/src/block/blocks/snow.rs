@@ -2,7 +2,7 @@ use ferrum_data::tag::Taggable;
 use ferrum_data::{
     Block, BlockDirection, BlockState, BlockStateId, block_properties::SnowLikeProperties, tag,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 
@@ -11,7 +11,7 @@ use crate::block::{
     GetStateForNeighborUpdateArgs, OnPlaceArgs, PathComputationType, RandomTickArgs,
 };
 
-#[pumpkin_block("minecraft:snow")]
+#[ferrum_block("minecraft:snow")]
 pub struct LayeredSnowBlock;
 
 impl BlockBehaviour for LayeredSnowBlock {

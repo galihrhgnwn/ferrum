@@ -1,7 +1,7 @@
 use ferrum_data::Block;
 use ferrum_data::BlockStateId;
 use ferrum_data::block_properties::TorchflowerCropLikeProperties;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockAccessor;
 use rand::RngExt;
@@ -15,7 +15,7 @@ use crate::block::{
 
 type TorchFlowerProperties = TorchflowerCropLikeProperties;
 
-#[pumpkin_block("minecraft:torchflower_crop")]
+#[ferrum_block("minecraft:torchflower_crop")]
 pub struct TorchFlowerBlock;
 
 impl BlockBehaviour for TorchFlowerBlock {

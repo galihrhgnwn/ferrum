@@ -1,6 +1,6 @@
 use ferrum_data::Block;
 use ferrum_data::block_properties::TargetProperties;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::vector3::Vector3;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockFlags;
@@ -31,7 +31,7 @@ fn get_redstone_strength(hit_pos: &Vector3<f64>) -> u8 {
     power.max(1)
 }
 
-#[pumpkin_block("minecraft:target")]
+#[ferrum_block("minecraft:target")]
 pub struct TargetBlock;
 
 impl BlockBehaviour for TargetBlock {

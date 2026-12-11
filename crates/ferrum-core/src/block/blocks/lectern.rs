@@ -22,7 +22,7 @@ use ferrum_inventory::player::player_inventory::PlayerInventory;
 use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::text::TextComponent;
 use ferrum_world::tick::TickPriority;
@@ -120,7 +120,7 @@ impl ScreenHandlerFactory for LecternScreenFactory {
     }
 }
 
-#[pumpkin_block("minecraft:lectern")]
+#[ferrum_block("minecraft:lectern")]
 pub struct LecternBlock;
 
 impl LecternBlock {

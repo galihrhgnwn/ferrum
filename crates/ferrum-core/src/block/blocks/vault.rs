@@ -4,7 +4,7 @@ use ferrum_data::BlockStateId;
 use ferrum_data::block_properties::{VaultLikeProperties, VaultState};
 use ferrum_data::item::Item;
 use ferrum_data::sound::{Sound, SoundCategory};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::world::BlockFlags;
 
 use crate::block::entities::vault::VaultBlockEntity;
@@ -13,7 +13,7 @@ use crate::block::{BlockBehaviour, OnPlaceArgs, PlacedArgs, UseWithItemArgs};
 use crate::entity::EntityBase;
 use crate::world::loot::{LootContextParameters, generate_loot_from_handle};
 
-#[pumpkin_block("minecraft:vault")]
+#[ferrum_block("minecraft:vault")]
 pub struct VaultBlock;
 
 impl BlockBehaviour for VaultBlock {

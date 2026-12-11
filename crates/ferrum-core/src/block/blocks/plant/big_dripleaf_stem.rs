@@ -10,12 +10,12 @@ use ferrum_data::block_properties::{HorizontalFacing, LadderLikeProperties};
 use ferrum_data::fluid::Fluid;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockDirection, BlockStateId, tag};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 
-#[pumpkin_block("minecraft:big_dripleaf_stem")]
+#[ferrum_block("minecraft:big_dripleaf_stem")]
 pub struct BigDripleafStemBlock;
 
 pub type BigDripleafStemLikeProperties = LadderLikeProperties;

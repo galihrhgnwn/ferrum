@@ -7,7 +7,7 @@ use ferrum_data::HorizontalFacingExt;
 use ferrum_data::block_properties::AttachFace;
 use ferrum_data::game_event::GameEvent;
 use ferrum_data::sound::{Sound, SoundCategory};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::boundingbox::BoundingBox;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
@@ -44,7 +44,7 @@ fn get_sound(block: &Block, on: bool) -> Sound {
     }
 }
 
-#[pumpkin_block_from_tag("minecraft:buttons")]
+#[ferrum_block_from_tag("minecraft:buttons")]
 pub struct ButtonBlock;
 
 impl BlockBehaviour for ButtonBlock {

@@ -46,7 +46,7 @@ pub fn canonical_metadata_bytes(meta: &FerrumMetadata) -> Vec<u8> {
         .next()
         .unwrap_or(meta.issued_at.as_str());
     format!(
-        "pumpkin_meta_v1|url={}|plugin_id={}|name={}|ver={}|dev_id={}|dev_name={}|paid={}|user_id={}|lic={}|issued={}",
+        "ferrum_meta_v1|url={}|plugin_id={}|name={}|ver={}|dev_id={}|dev_name={}|paid={}|user_id={}|lic={}|issued={}",
         meta.marketplace_url,
         meta.plugin_id,
         meta.plugin_name,
@@ -116,7 +116,7 @@ fn read_leb128(bytes: &[u8]) -> Option<(u64, usize)> {
 }
 
 /// Strips any existing `ferrum.metadata` and `wasm_signature` sections from a WASM binary.
-pub fn strip_pumpkin_sections(wasm_bytes: &[u8]) -> Result<Vec<u8>, String> {
+pub fn strip_ferrum_sections(wasm_bytes: &[u8]) -> Result<Vec<u8>, String> {
     let mut last_valid_end = wasm_bytes.len();
     let parser = Parser::new(0);
 
@@ -150,12 +150,12 @@ pub fn strip_pumpkin_sections(wasm_bytes: &[u8]) -> Result<Vec<u8>, String> {
 }
 
 /// Injects `ferrum.metadata` and official `wasm_signature` into a WASM binary using `wasmsign2` standard section structure.
-pub fn inject_pumpkin_sections(
+pub fn inject_ferrum_sections(
     wasm_bytes: &[u8],
     meta: &FerrumMetadata,
     key_manager: &KeyManager,
 ) -> Result<Vec<u8>, String> {
-    let clean_wasm = strip_pumpkin_sections(wasm_bytes)?;
+    let clean_wasm = strip_ferrum_sections(wasm_bytes)?;
 
     let meta_json = serde_json::to_vec(meta).map_err(|e| e.to_string())?;
 
@@ -266,8 +266,8 @@ pub fn fetch_market_public_key() -> Result<String, String> {
 /// Verifies a WASM binary's ferrum custom sections against a public key using `wasmsign2`.
 #[must_use]
 #[allow(clippy::too_many_lines)]
-pub fn verify_pumpkin_wasm(wasm_bytes: &[u8], public_key_hex: &str) -> VerificationResult {
-    let clean_wasm = match strip_pumpkin_sections(wasm_bytes) {
+pub fn verify_ferrum_wasm(wasm_bytes: &[u8], public_key_hex: &str) -> VerificationResult {
+    let clean_wasm = match strip_ferrum_sections(wasm_bytes) {
         Ok(w) => w,
         Err(e) => {
             return VerificationResult {
@@ -296,7 +296,7 @@ pub fn verify_pumpkin_wasm(wasm_bytes: &[u8], public_key_hex: &str) -> Verificat
     }
 
     if metadata_raw.is_none() || signature_raw.is_none() {
-        let clean_wasm = strip_pumpkin_sections(wasm_bytes).unwrap_or_default();
+        let clean_wasm = strip_ferrum_sections(wasm_bytes).unwrap_or_default();
         if clean_wasm.len() < wasm_bytes.len() {
             let trailing = &wasm_bytes[clean_wasm.len()..];
 
@@ -515,10 +515,10 @@ pub fn is_wasm_signed(wasm_bytes: &[u8]) -> bool {
 
 /// Verifies a WASM binary, fetching the market key only for signed plugins.
 fn verify_with_market_key(wasm_bytes: &[u8]) -> VerificationResult {
-    let result = verify_pumpkin_wasm(wasm_bytes, "");
+    let result = verify_ferrum_wasm(wasm_bytes, "");
     if result.is_signed {
         let public_key = fetch_market_public_key().unwrap_or_default();
-        return verify_pumpkin_wasm(wasm_bytes, &public_key);
+        return verify_ferrum_wasm(wasm_bytes, &public_key);
     }
     result
 }
@@ -567,10 +567,10 @@ mod tests {
         let attacker = KeyManager::new(&hex::encode([2u8; 32]));
 
         let empty_module = b"\0asm\x01\0\0\0";
-        let plugin = inject_pumpkin_sections(empty_module, &test_metadata(), &attacker)
+        let plugin = inject_ferrum_sections(empty_module, &test_metadata(), &attacker)
             .expect("injecting sections should succeed");
 
-        let result = verify_pumpkin_wasm(&plugin, &trusted.public_key_hex());
+        let result = verify_ferrum_wasm(&plugin, &trusted.public_key_hex());
 
         assert!(result.is_signed, "the plugin does carry a signature");
         assert!(
@@ -584,10 +584,10 @@ mod tests {
         let trusted = KeyManager::new(&hex::encode([1u8; 32]));
 
         let empty_module = b"\0asm\x01\0\0\0";
-        let plugin = inject_pumpkin_sections(empty_module, &test_metadata(), &trusted)
+        let plugin = inject_ferrum_sections(empty_module, &test_metadata(), &trusted)
             .expect("injecting sections should succeed");
 
-        let result = verify_pumpkin_wasm(&plugin, &trusted.public_key_hex());
+        let result = verify_ferrum_wasm(&plugin, &trusted.public_key_hex());
 
         assert!(result.is_valid, "{:?}", result.error);
     }

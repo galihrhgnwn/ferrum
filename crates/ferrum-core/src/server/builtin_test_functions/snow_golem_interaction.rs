@@ -161,7 +161,7 @@ fn check_shearing(
 
     player.interact_with(golem, Hand::Left)?;
     test.assert_true(
-        snow_golem.has_pumpkin()
+        snow_golem.has_ferrum()
             && player.held_item(Hand::Left).get_damage() == last_damage
             && events.hand.load(Ordering::Relaxed) == 1,
         "Cancelled offhand shearing changed the golem or tool, or reported the wrong hand",
@@ -169,7 +169,7 @@ fn check_shearing(
     events.cancel_shear_or_form.store(false, Ordering::Relaxed);
     player.interact_with(golem, Hand::Left)?;
     test.assert_true(
-        !snow_golem.has_pumpkin()
+        !snow_golem.has_ferrum()
             && player.held_item(Hand::Left).is_empty()
             && player.held_item(Hand::Right).item == &Item::DIAMOND
             && shears_stat(real_player, StatisticCategory::Broken) == broken_before + 1
@@ -195,7 +195,7 @@ fn check_leash(
     world: &World,
     events: &SnowGolemEvents,
 ) -> GameTestResult<()> {
-    snow_golem.set_has_pumpkin(true);
+    snow_golem.set_has_ferrum(true);
     let holder: Arc<dyn EntityBase> = real_player.clone();
     let entity = snow_golem.get_entity();
     entity.attach_leash(&holder);
@@ -203,7 +203,7 @@ fn check_leash(
     player.interact_with(golem, Hand::Left)?;
     test.assert_true(
         entity.is_leashed()
-            && snow_golem.has_pumpkin()
+            && snow_golem.has_ferrum()
             && player.held_item(Hand::Left).get_damage() == 0,
         "Cancelled leash cutting changed the leash, ferrum or shears",
     )?;
@@ -231,7 +231,7 @@ fn check_leash(
     player.interact_with(golem, Hand::Left)?;
     test.assert_true(
         !entity.is_leashed()
-            && snow_golem.has_pumpkin()
+            && snow_golem.has_ferrum()
             && player.held_item(Hand::Left).get_damage() == 1,
         "Shearing must cut the leash before removing the ferrum",
     )

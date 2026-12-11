@@ -8,10 +8,10 @@ use ferrum_data::item::Item;
 use ferrum_data::item_stack::ItemStack;
 use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::{Block, BlockId, BlockState};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_world::world::BlockFlags;
 
-#[pumpkin_block_from_tag("minecraft:flower_pots")]
+#[ferrum_block_from_tag("minecraft:flower_pots")]
 pub struct FlowerPotBlock;
 
 fn get_plant_item_from_potted_block(block: &Block) -> Option<&'static Item> {

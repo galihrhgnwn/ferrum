@@ -17,11 +17,11 @@ use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
 use ferrum_inventory::{Inventory, SimpleInventory};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::text::TextComponent;
 
-#[pumpkin_block("minecraft:enchanting_table")]
+#[ferrum_block("minecraft:enchanting_table")]
 pub struct EnchantingTableBlock;
 
 impl BlockBehaviour for EnchantingTableBlock {

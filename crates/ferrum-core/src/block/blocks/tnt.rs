@@ -5,7 +5,7 @@ use ferrum_data::game_event::GameEvent;
 use ferrum_data::item::Item;
 use ferrum_data::sound::SoundCategory;
 use ferrum_data::translation;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::GameMode;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::text::TextComponent;
@@ -23,7 +23,7 @@ use crate::entity::tnt::TNTEntity;
 use crate::entity::{Entity, EntityBase};
 use crate::world::World;
 
-#[pumpkin_block("minecraft:tnt")]
+#[ferrum_block("minecraft:tnt")]
 pub struct TNTBlock;
 
 impl TNTBlock {

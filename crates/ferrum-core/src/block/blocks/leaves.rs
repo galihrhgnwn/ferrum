@@ -2,7 +2,7 @@ use ferrum_data::{
     Block, BlockDirection, BlockState, BlockStateId, block_properties::OakLeavesLikeProperties,
     tag, tag::Taggable,
 };
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::{
     tick::TickPriority,
@@ -18,7 +18,7 @@ use crate::world::loot::LootContextParameters;
 
 pub const DECAY_DISTANCE: u8 = 7;
 
-#[pumpkin_block_from_tag("minecraft:leaves")]
+#[ferrum_block_from_tag("minecraft:leaves")]
 pub struct LeavesBlock;
 
 #[must_use]

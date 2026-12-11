@@ -6,7 +6,7 @@ use ferrum_data::{
     tag::{self, Taggable},
     world::WorldEvent,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::{position::BlockPos, vector3::Vector3};
 use ferrum_world::{
     tick::TickPriority,
@@ -33,7 +33,7 @@ const HORIZONTAL_DIRECTIONS: [BlockDirection; 4] = [
     BlockDirection::East,
 ];
 
-#[pumpkin_block("minecraft:chorus_flower")]
+#[ferrum_block("minecraft:chorus_flower")]
 pub struct ChorusFlowerBlock;
 
 impl BlockBehaviour for ChorusFlowerBlock {

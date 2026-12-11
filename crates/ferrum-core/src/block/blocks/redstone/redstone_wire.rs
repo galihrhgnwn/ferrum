@@ -8,7 +8,7 @@ use ferrum_data::block_properties::{
 use ferrum_data::block_rotation::{Mirror, Rotation};
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockDirection, BlockState, HorizontalFacingExt};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 
@@ -24,7 +24,7 @@ use super::get_redstone_power_no_dust;
 
 type RedstoneWireProperties = RedstoneWireLikeProperties;
 
-#[pumpkin_block("minecraft:redstone_wire")]
+#[ferrum_block("minecraft:redstone_wire")]
 pub struct RedstoneWireBlock;
 
 impl BlockBehaviour for RedstoneWireBlock {

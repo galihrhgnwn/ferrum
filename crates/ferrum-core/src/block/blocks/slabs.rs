@@ -1,7 +1,7 @@
 use ferrum_data::block_properties::SlabType;
 use ferrum_data::fluid::Fluid;
 use ferrum_data::{BlockDirection, BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_world::tick::TickPriority;
 
 use crate::block::{
@@ -11,7 +11,7 @@ use crate::block::{
 
 type SlabProperties = ferrum_data::block_properties::WhiteWoolSlabLikeProperties;
 
-#[pumpkin_block_from_tag("minecraft:slabs")]
+#[ferrum_block_from_tag("minecraft:slabs")]
 pub struct SlabBlock;
 
 impl BlockBehaviour for SlabBlock {

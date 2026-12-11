@@ -6,13 +6,13 @@ use ferrum_data::BlockStateId;
 use ferrum_data::block_properties::{Facing, LadderLikeProperties};
 use ferrum_data::fluid::Fluid;
 use ferrum_data::{Block, BlockDirection, FacingExt, HorizontalFacingExt};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::math::vector3::Vector3;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockAccessor;
 
-#[pumpkin_block("minecraft:ladder")]
+#[ferrum_block("minecraft:ladder")]
 pub struct LadderBlock;
 
 impl BlockBehaviour for LadderBlock {

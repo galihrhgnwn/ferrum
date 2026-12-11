@@ -12,7 +12,7 @@ use ferrum_inventory::player::player_inventory::PlayerInventory;
 use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::text::TextComponent;
 use ferrum_world::world::BlockAccessor;
@@ -26,7 +26,7 @@ use ferrum_data::BlockState;
 
 use super::abstract_wall_mounting::WallMountedBlock;
 
-#[pumpkin_block("minecraft:grindstone")]
+#[ferrum_block("minecraft:grindstone")]
 pub struct GrindstoneBlock;
 
 impl BlockBehaviour for GrindstoneBlock {

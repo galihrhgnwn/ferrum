@@ -4,7 +4,7 @@ use ferrum_data::{
     Block, BlockStateId,
     block_properties::{BlockProperties, OakSaplingLikeProperties},
 };
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::{position::BlockPos, vector3::Vector3};
 use ferrum_util::random::{RandomGenerator, xoroshiro128::Xoroshiro};
 use ferrum_world::world::BlockFlags;
@@ -17,7 +17,7 @@ use crate::block::{
 use crate::plugin::api::events::world::structure_grow::{StructureGrowEvent, TreeType};
 use crate::world::World;
 
-#[pumpkin_block_from_tag("minecraft:saplings")]
+#[ferrum_block_from_tag("minecraft:saplings")]
 pub struct SaplingBlock;
 
 impl SaplingBlock {

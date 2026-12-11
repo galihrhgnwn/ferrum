@@ -42,35 +42,35 @@ macro_rules! plugin_log {
         match $level {
             tracing::Level::TRACE => {
                 tracing::trace!(
-                    target: "pumpkin_plugin",
+                    target: "ferrum_plugin",
                     plugin = plugin_name,
                     $($arg)*
                 )
             },
             tracing::Level::DEBUG => {
                 tracing::debug!(
-                    target: "pumpkin_plugin",
+                    target: "ferrum_plugin",
                     plugin = plugin_name,
                     $($arg)*
                 )
             },
             tracing::Level::INFO => {
                 tracing::info!(
-                    target: "pumpkin_plugin",
+                    target: "ferrum_plugin",
                     plugin = plugin_name,
                     $($arg)*
                 )
             },
             tracing::Level::WARN => {
                 tracing::warn!(
-                    target: "pumpkin_plugin",
+                    target: "ferrum_plugin",
                     plugin = plugin_name,
                     $($arg)*
                 )
             },
             tracing::Level::ERROR => {
                 tracing::error!(
-                    target: "pumpkin_plugin",
+                    target: "ferrum_plugin",
                     plugin = plugin_name,
                     $($arg)*
                 )

@@ -2,7 +2,7 @@ use ferrum_data::{
     Block, BlockDirection, BlockId, BlockStateId, FacingExt,
     block_properties::AmethystClusterLikeProperties, fluid::Fluid,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::{tick::TickPriority, world::BlockFlags};
 use rand::RngExt;
 
@@ -75,7 +75,7 @@ impl WallMountedBlock for AmethystBlock {
     }
 }
 
-#[pumpkin_block("minecraft:budding_amethyst")]
+#[ferrum_block("minecraft:budding_amethyst")]
 pub struct BuddingAmethystBlock;
 
 impl BlockBehaviour for BuddingAmethystBlock {

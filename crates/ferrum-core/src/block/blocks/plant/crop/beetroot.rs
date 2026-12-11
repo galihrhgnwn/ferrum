@@ -1,7 +1,7 @@
 use ferrum_data::Block;
 use ferrum_data::BlockStateId;
 use ferrum_data::block_properties::NetherWartLikeProperties;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockAccessor;
 use rand::RngExt;
@@ -15,7 +15,7 @@ use crate::block::{
 
 type BeetrootProperties = NetherWartLikeProperties;
 
-#[pumpkin_block("minecraft:beetroots")]
+#[ferrum_block("minecraft:beetroots")]
 pub struct BeetrootBlock;
 
 impl BlockBehaviour for BeetrootBlock {

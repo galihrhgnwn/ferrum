@@ -8,7 +8,7 @@ use ferrum_data::block_properties::{Axis, NoteblockInstrument};
 use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::tag::{self, Taggable};
 use ferrum_data::{Block, BlockDirection, block_properties::NoteBlockLikeProperties};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockFlags;
 
@@ -20,7 +20,7 @@ use crate::{
 
 use super::redstone::block_receives_redstone_power;
 
-#[pumpkin_block("minecraft:note_block")]
+#[ferrum_block("minecraft:note_block")]
 pub struct NoteBlock;
 
 impl NoteBlock {

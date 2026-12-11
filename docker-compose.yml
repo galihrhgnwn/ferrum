@@ -1,8 +1,8 @@
 services:
   ferrum:
     # Make sure to change the tag to the ferrum version you want to use.
-    # https://github.com/galihrhgnwn/ferrum/pkgs/container/pumpkin/versions?filters%5Bversion_type%5D=tagged
-    #image: ghcr.io/pumpkin-mc/pumpkin:master
+    # https://github.com/galihrhgnwn/ferrum/pkgs/container/ferrum/versions?filters%5Bversion_type%5D=tagged
+    #image: ghcr.io/ferrum-mc/ferrum:master
     build: .
     ports:
       - "25565:25565"

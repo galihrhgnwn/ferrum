@@ -1,5 +1,5 @@
 use ferrum_data::BlockStateId;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockAccessor;
 
@@ -10,7 +10,7 @@ use crate::block::{
     RandomTickArgs,
 };
 
-#[pumpkin_block("minecraft:potatoes")]
+#[ferrum_block("minecraft:potatoes")]
 pub struct PotatoBlock;
 
 impl BlockBehaviour for PotatoBlock {

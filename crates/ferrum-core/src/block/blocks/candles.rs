@@ -6,7 +6,7 @@ use ferrum_data::{
     game_event::GameEvent,
     sound::{Sound, SoundCategory},
 };
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockAccessor;
@@ -21,7 +21,7 @@ use crate::{
     entity::EntityBase,
 };
 
-#[pumpkin_block_from_tag("minecraft:candles")]
+#[ferrum_block_from_tag("minecraft:candles")]
 pub struct CandleBlock;
 
 impl BlockBehaviour for CandleBlock {

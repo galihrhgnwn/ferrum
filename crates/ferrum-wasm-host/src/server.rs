@@ -76,7 +76,7 @@ impl ferrum::plugin::server::HostServer for PluginHostState {
             used_memory,
             os_name,
             os_version,
-            pumpkin_version: env!("CARGO_PKG_VERSION").to_string(),
+            ferrum_version: env!("CARGO_PKG_VERSION").to_string(),
         })
     }
 

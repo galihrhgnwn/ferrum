@@ -10,7 +10,7 @@ use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::tag::{self, Taggable};
 use ferrum_data::{Block, BlockState, BlockStateId};
 use ferrum_inventory::Inventory;
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_protocol::codec::item_stack_seralizer::ItemStackSerializer;
 use ferrum_protocol::java::client::play::CSetPlayerInventory;
 use ferrum_util::GameMode;
@@ -28,7 +28,7 @@ use crate::block::{
 use crate::entity::EntityBase;
 use crate::world::World;
 
-#[pumpkin_block_from_tag("minecraft:wooden_shelves")]
+#[ferrum_block_from_tag("minecraft:wooden_shelves")]
 pub struct ShelfBlock;
 
 impl ShelfBlock {

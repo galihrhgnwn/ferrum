@@ -14,12 +14,12 @@ use ferrum_inventory::player::player_inventory::PlayerInventory;
 use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::text::TextComponent;
 use std::sync::Arc;
 use std::sync::Mutex;
 
-#[pumpkin_block_from_tag("minecraft:anvil")]
+#[ferrum_block_from_tag("minecraft:anvil")]
 pub struct AnvilBlock;
 
 impl AnvilBlock {

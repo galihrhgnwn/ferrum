@@ -9,14 +9,14 @@ use ferrum_data::block_properties::HorizontalFacing;
 use ferrum_data::fluid::Fluid;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockDirection, BlockState, BlockStateId, HorizontalFacingExt, tag};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 
 type FenceGateProperties = ferrum_data::block_properties::OakFenceGateLikeProperties;
 type FenceProperties = ferrum_data::block_properties::OakFenceLikeProperties;
 
-#[pumpkin_block_from_tag("minecraft:fences")]
+#[ferrum_block_from_tag("minecraft:fences")]
 pub struct FenceBlock;
 
 impl BlockBehaviour for FenceBlock {

@@ -197,7 +197,7 @@ impl CrashReport {
         writeln_output!(
             &mut output,
             "Ferrum Version: {}",
-            Self::get_pumpkin_version()
+            Self::get_ferrum_version()
         );
         writeln_output!(&mut output, "Minecraft Version: {}", CURRENT_MC_VERSION);
         writeln_output!(
@@ -279,7 +279,7 @@ impl CrashReport {
     }
 
     #[must_use]
-    pub fn get_pumpkin_version() -> String {
+    pub fn get_ferrum_version() -> String {
         let profile = if cfg!(debug_assertions) {
             "debug"
         } else {

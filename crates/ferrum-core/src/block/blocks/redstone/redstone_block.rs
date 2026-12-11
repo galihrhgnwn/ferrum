@@ -1,8 +1,8 @@
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::block::{BlockBehaviour, EmitsRedstonePowerArgs, GetRedstonePowerArgs};
 
-#[pumpkin_block("minecraft:redstone_block")]
+#[ferrum_block("minecraft:redstone_block")]
 pub struct RedstoneBlock;
 
 impl BlockBehaviour for RedstoneBlock {

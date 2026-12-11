@@ -18,7 +18,7 @@ use ferrum_inventory::{
     player::player_inventory::PlayerInventory,
     screen_handler::{InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::text::TextComponent;
 use ferrum_world::tick::TickPriority;
@@ -54,7 +54,7 @@ impl ScreenHandlerFactory for EnderChestScreenFactory {
     }
 }
 
-#[pumpkin_block("minecraft:ender_chest")]
+#[ferrum_block("minecraft:ender_chest")]
 pub struct EnderChestBlock;
 
 impl BlockBehaviour for EnderChestBlock {

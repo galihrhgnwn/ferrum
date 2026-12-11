@@ -1,10 +1,10 @@
 use ferrum_data::Block;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::world::BlockFlags;
 
 use crate::block::{BlockBehaviour, BonemealArgs};
 
-#[pumpkin_block("minecraft:rooted_dirt")]
+#[ferrum_block("minecraft:rooted_dirt")]
 pub struct RootedDirtBlock;
 
 impl BlockBehaviour for RootedDirtBlock {

@@ -1,8 +1,8 @@
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::block::{BlockBehaviour, PathComputationType};
 
-#[pumpkin_block("minecraft:mud")]
+#[ferrum_block("minecraft:mud")]
 pub struct MudBlock;
 
 impl BlockBehaviour for MudBlock {

@@ -1,7 +1,7 @@
 use ferrum_data::{
     Block, BlockDirection, BlockStateId, block_properties::PaleHangingMossLikeProperties,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::{
     tick::TickPriority,
@@ -13,7 +13,7 @@ use crate::block::{
     OnScheduledTickArgs,
 };
 
-#[pumpkin_block("minecraft:pale_hanging_moss")]
+#[ferrum_block("minecraft:pale_hanging_moss")]
 pub struct PaleHangingMossBlock;
 
 impl PaleHangingMossBlock {

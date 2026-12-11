@@ -225,7 +225,7 @@ impl CrashReporter {
         // Derive a stable installation seed from the plugin data folder + issued metadata
         // mixed with system time if creating a brand-new persisted key file.
         let mut hasher = Sha256::new();
-        hasher.update(b"pumpkin_crashlytics_identity_v1:");
+        hasher.update(b"ferrum_crashlytics_identity_v1:");
         hasher.update(self.data_folder.to_string_lossy().as_bytes());
         hasher.update(b":");
         hasher.update(metadata.plugin_id.to_string().as_bytes());

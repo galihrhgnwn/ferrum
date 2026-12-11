@@ -1,9 +1,9 @@
 use crate::block::{BlockBehaviour, OnPlaceArgs, PathComputationType};
 use ferrum_data::block_properties::EndRodLikeProperties;
 use ferrum_data::{Block, BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
-#[pumpkin_block("minecraft:end_rod")]
+#[ferrum_block("minecraft:end_rod")]
 pub struct EndRodBlock;
 
 impl BlockBehaviour for EndRodBlock {

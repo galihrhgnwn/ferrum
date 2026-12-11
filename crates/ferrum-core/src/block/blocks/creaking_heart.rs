@@ -7,13 +7,13 @@ use ferrum_data::block_properties::{
 use ferrum_data::environment_attribute::EnvironmentAttribute;
 use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::tag::{self, Taggable};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::world::BlockFlags;
 
 use crate::block::entities::creaking_heart::CreakingHeartBlockEntity;
 use crate::block::{BlockBehaviour, BrokenArgs, OnNeighborUpdateArgs, OnPlaceArgs, PlacedArgs};
 
-#[pumpkin_block("minecraft:creaking_heart")]
+#[ferrum_block("minecraft:creaking_heart")]
 pub struct CreakingHeartBlock;
 
 impl CreakingHeartBlock {

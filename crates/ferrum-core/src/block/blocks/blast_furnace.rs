@@ -14,7 +14,7 @@ use ferrum_inventory::{
     player::player_inventory::PlayerInventory,
     screen_handler::{InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::{
     block::{
@@ -73,7 +73,7 @@ impl ScreenHandlerFactory for BlastingFurnaceScreenFactory {
     }
 }
 
-#[pumpkin_block("minecraft:blast_furnace")]
+#[ferrum_block("minecraft:blast_furnace")]
 pub struct BlastFurnaceBlock;
 
 impl BlockBehaviour for BlastFurnaceBlock {

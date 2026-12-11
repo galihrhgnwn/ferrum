@@ -1,6 +1,6 @@
 use ferrum_data::BlockStateId;
 use ferrum_data::{Block, BlockDirection};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::block::{
     BlockBehaviour, CanPlaceAtArgs, CanUpdateAtArgs, GetStateForNeighborUpdateArgs, OnPlaceArgs,
@@ -10,7 +10,7 @@ use super::segmented::Segmented;
 
 type LeafLitterProperties = ferrum_data::block_properties::LeafLitterLikeProperties;
 
-#[pumpkin_block("minecraft:leaf_litter")]
+#[ferrum_block("minecraft:leaf_litter")]
 pub struct LeafLitterBlock;
 
 impl BlockBehaviour for LeafLitterBlock {

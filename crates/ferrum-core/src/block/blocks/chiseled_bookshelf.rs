@@ -1,6 +1,6 @@
 use std::sync::{Arc, atomic::Ordering};
 
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::block::entities::chiseled_bookshelf::ChiseledBookshelfBlockEntity;
 use crate::{
@@ -25,7 +25,7 @@ use ferrum_data::{
 use ferrum_inventory::screen_handler::InventoryPlayer;
 use ferrum_util::math::position::BlockPos;
 
-#[pumpkin_block("minecraft:chiseled_bookshelf")]
+#[ferrum_block("minecraft:chiseled_bookshelf")]
 pub struct ChiseledBookshelfBlock;
 
 impl ChiseledBookshelfBlock {

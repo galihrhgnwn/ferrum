@@ -17,7 +17,7 @@ use ferrum_data::game_event::GameEvent;
 use ferrum_data::sound::Sound;
 use ferrum_data::sound::SoundCategory;
 use ferrum_data::{Block, BlockDirection, BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 
@@ -93,7 +93,7 @@ fn is_point_on_bell(
     }
 }
 
-#[pumpkin_block("minecraft:bell")]
+#[ferrum_block("minecraft:bell")]
 pub struct BellBlock;
 
 impl BellBlock {

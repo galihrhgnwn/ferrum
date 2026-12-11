@@ -7,12 +7,12 @@ use crate::entity::EntityBase;
 use ferrum_data::block_properties::{HorizontalFacing, JigsawLikeProperties, Orientation};
 use ferrum_data::block_rotation::{Mirror, Rotation};
 use ferrum_data::{BlockDirection, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::{GameMode, PermissionLvl};
 
 use ferrum_world::generation::structure::structures::jigsaw::JigsawJointType;
 
-#[pumpkin_block("minecraft:jigsaw")]
+#[ferrum_block("minecraft:jigsaw")]
 pub struct JigsawBlock;
 
 impl JigsawBlock {

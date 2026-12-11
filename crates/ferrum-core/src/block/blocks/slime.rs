@@ -1,9 +1,9 @@
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::vector3::Vector3;
 
 use crate::block::{BlockBehaviour, OnEntityStepArgs, OnLandedUponArgs};
 
-#[pumpkin_block("minecraft:slime_block")]
+#[ferrum_block("minecraft:slime_block")]
 pub struct SlimeBlock;
 
 impl BlockBehaviour for SlimeBlock {

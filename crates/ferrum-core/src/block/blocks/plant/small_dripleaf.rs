@@ -9,12 +9,12 @@ use ferrum_data::block_properties::{Axis, DoubleBlockHalf, SmallDripleafLikeProp
 use ferrum_data::fluid::Fluid;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockDirection, tag};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 
-#[pumpkin_block("minecraft:small_dripleaf")]
+#[ferrum_block("minecraft:small_dripleaf")]
 pub struct SmallDripleafBlock;
 
 impl SmallDripleafBlock {

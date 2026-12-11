@@ -5,7 +5,7 @@ use ferrum_data::environment_attribute::EnvironmentAttribute;
 use ferrum_data::fluid::Fluid;
 use ferrum_data::tag::{self, Taggable};
 use ferrum_data::{Block, BlockDirection};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::math::vector3::Vector3;
 use ferrum_world::tick::TickPriority;
@@ -25,7 +25,7 @@ type FireProperties = ferrum_data::block_properties::FireLikeProperties;
 
 use super::FireBlockBase;
 
-#[pumpkin_block("minecraft:fire")]
+#[ferrum_block("minecraft:fire")]
 pub struct FireBlock;
 
 impl FireBlock {

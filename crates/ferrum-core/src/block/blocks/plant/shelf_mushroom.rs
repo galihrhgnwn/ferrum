@@ -5,7 +5,7 @@ use ferrum_data::{
     Block, BlockDirection, BlockState, BlockStateId, FacingExt, HorizontalFacingExt, Mirror,
     Rotation,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 
@@ -20,7 +20,7 @@ const MAX_AGE: u8 = 1;
 
 type ShelfMushroomProperties = ShelfMushroomLikeProperties;
 
-#[pumpkin_block("minecraft:shelf_mushroom")]
+#[ferrum_block("minecraft:shelf_mushroom")]
 pub struct ShelfMushroomBlock;
 
 impl ShelfMushroomBlock {

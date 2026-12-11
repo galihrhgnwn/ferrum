@@ -2,11 +2,11 @@ use crate::block::{BlockBehaviour, CanPlaceAtArgs};
 use crate::block::{GetStateForNeighborUpdateArgs, blocks::plant::PlantBlockBase};
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockDirection, BlockStateId, tag};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockAccessor;
 
-#[pumpkin_block("minecraft:spore_blossom")]
+#[ferrum_block("minecraft:spore_blossom")]
 pub struct SporeBlossomBlock;
 
 impl BlockBehaviour for SporeBlossomBlock {

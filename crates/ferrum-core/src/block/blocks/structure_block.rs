@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use ferrum_data::BlockStateId;
 use ferrum_data::block_properties::{StructureBlockLikeProperties, StructureblockMode};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::{GameMode, PermissionLvl};
 
 use crate::block::blocks::redstone::block_receives_redstone_power;
@@ -12,7 +12,7 @@ use crate::block::{
     BlockBehaviour, NormalUseArgs, OnNeighborUpdateArgs, OnPlaceArgs, PlacedArgs, PlayerPlacedArgs,
 };
 
-#[pumpkin_block("minecraft:structure_block")]
+#[ferrum_block("minecraft:structure_block")]
 pub struct StructureBlock;
 
 impl BlockBehaviour for StructureBlock {

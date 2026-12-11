@@ -8,7 +8,7 @@ use ferrum_data::{
     item_stack::ItemStack,
     sound::{Sound, SoundCategory},
 };
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 
@@ -58,7 +58,7 @@ pub fn candle_from_cake(block: &Block) -> &'static Item {
         .map_or(&Item::CANDLE, |index| CANDLE_MAP[index].0)
 }
 
-#[pumpkin_block_from_tag("minecraft:candle_cakes")]
+#[ferrum_block_from_tag("minecraft:candle_cakes")]
 pub struct CandleCakeBlock;
 
 impl CandleCakeBlock {

@@ -3,7 +3,7 @@ use ferrum_data::{
     block_properties::{Axis, DoubleBlockHalf, TallSeagrassLikeProperties, WaterLikeProperties},
     fluid::Fluid,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::{
     tick::TickPriority,
@@ -14,7 +14,7 @@ use crate::block::{
     BlockBehaviour, BrokenArgs, CanPlaceAtArgs, GetStateForNeighborUpdateArgs, PlacedArgs,
     blocks::plant::{PlantBlockBase, seagrass::supports_seagrass},
 };
-#[pumpkin_block("minecraft:tall_seagrass")]
+#[ferrum_block("minecraft:tall_seagrass")]
 pub struct TallSeaGrassBlock;
 
 impl TallSeaGrassBlock {

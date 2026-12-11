@@ -1,7 +1,7 @@
 use ferrum_data::BlockStateId;
 use ferrum_data::block_properties::LightLikeProperties;
 use ferrum_data::fluid::Fluid;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::{GameMode, PermissionLvl};
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockFlags;
@@ -9,7 +9,7 @@ use ferrum_world::world::BlockFlags;
 use crate::block::registry::BlockActionResult;
 use crate::block::{BlockBehaviour, GetStateForNeighborUpdateArgs, NormalUseArgs, OnPlaceArgs};
 
-#[pumpkin_block("minecraft:light")]
+#[ferrum_block("minecraft:light")]
 pub struct LightBlock;
 
 impl BlockBehaviour for LightBlock {

@@ -1,8 +1,8 @@
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::block::{BlockBehaviour, PathComputationType};
 
-#[pumpkin_block("minecraft:soul_sand")]
+#[ferrum_block("minecraft:soul_sand")]
 pub struct SoulSandBlock;
 
 impl BlockBehaviour for SoulSandBlock {

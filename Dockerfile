@@ -21,19 +21,19 @@ RUN apt-get -o Acquire::Retries=3 update && \
         *) echo "Unsupported architecture: ${TARGETARCH}" && exit 1 ;; \
     esac && \
     if [ "${PUMPKIN_TAG}" = "latest" ]; then \
-        DOWNLOAD_URL="https://github.com/galihrhgnwn/ferrum/releases/latest/download/pumpkin-${BIN_ARCH}-Linux"; \
+        DOWNLOAD_URL="https://github.com/galihrhgnwn/ferrum/releases/latest/download/ferrum-${BIN_ARCH}-Linux"; \
     else \
-        DOWNLOAD_URL="https://github.com/galihrhgnwn/ferrum/releases/download/${PUMPKIN_TAG}/pumpkin-${BIN_ARCH}-Linux"; \
+        DOWNLOAD_URL="https://github.com/galihrhgnwn/ferrum/releases/download/${PUMPKIN_TAG}/ferrum-${BIN_ARCH}-Linux"; \
     fi && \
-    curl -fsSL --retry 3 "${DOWNLOAD_URL}" -o /usr/local/bin/pumpkin && \
-    chmod +x /usr/local/bin/pumpkin && \
+    curl -fsSL --retry 3 "${DOWNLOAD_URL}" -o /usr/local/bin/ferrum && \
+    chmod +x /usr/local/bin/ferrum && \
     apt-get purge -y --auto-remove curl && \
     rm -rf /var/lib/apt/lists/* && \
     groupadd -g 2613 pumpkin && \
-    useradd -u 2613 -g pumpkin -m -d /pumpkin pumpkin && \
-    chown -R pumpkin:pumpkin /pumpkin
+    useradd -u 2613 -g pumpkin -m -d /ferrum pumpkin && \
+    chown -R pumpkin:pumpkin /ferrum
 
-WORKDIR /pumpkin
+WORKDIR /ferrum
 USER pumpkin:pumpkin
 
 ENV RUST_BACKTRACE=1

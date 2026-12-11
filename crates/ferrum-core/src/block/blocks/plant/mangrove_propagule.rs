@@ -4,7 +4,7 @@ use ferrum_data::{
     Block, BlockStateId, block_properties::MangrovePropaguleLikeProperties, fluid::Fluid, tag,
     tag::Taggable,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::random::{RandomGenerator, xoroshiro128::Xoroshiro};
 use ferrum_world::{
@@ -21,7 +21,7 @@ use crate::world::World;
 
 pub const MAX_AGE: u8 = 4;
 
-#[pumpkin_block("mangrove_propagule")]
+#[ferrum_block("mangrove_propagule")]
 pub struct MangrovePropaguleBlock;
 
 impl MangrovePropaguleBlock {

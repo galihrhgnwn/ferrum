@@ -2,11 +2,11 @@ use ferrum_data::{
     Block, BlockState, BlockStateId, Rotation,
     block_properties::{Axis, PaleOakWoodLikeProperties},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::block::{BlockBehaviour, OnLandedUponArgs, OnPlaceArgs};
 
-#[pumpkin_block("minecraft:hay_block")]
+#[ferrum_block("minecraft:hay_block")]
 pub struct HayBlock;
 
 impl BlockBehaviour for HayBlock {

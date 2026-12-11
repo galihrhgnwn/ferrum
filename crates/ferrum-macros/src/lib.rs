@@ -349,7 +349,7 @@ fn block_expr_to_id(expr: &Expr) -> proc_macro2::TokenStream {
 /// - `args` – One or more block names (e.g. `"stone"`, `"minecraft:stone"`), constants (e.g. `Block::STONE`, `BlockId::STONE`, `STONE`), or expressions.
 /// - `item` – The input `TokenStream` representing the struct to implement `BlockMetadata` for.
 #[proc_macro_attribute]
-pub fn pumpkin_block(args: TokenStream, item: TokenStream) -> TokenStream {
+pub fn ferrum_block(args: TokenStream, item: TokenStream) -> TokenStream {
     let input_item = item.clone();
 
     let args = parse_macro_input!(args with Punctuated<Expr, Token![,]>::parse_terminated);
@@ -383,7 +383,7 @@ pub fn pumpkin_block(args: TokenStream, item: TokenStream) -> TokenStream {
 /// - `args` – The `TokenStream` representing the block tag literal or expression.
 /// - `item` – The input `TokenStream` representing the struct to implement `BlockMetadata` for.
 #[proc_macro_attribute]
-pub fn pumpkin_block_from_tag(args: TokenStream, item: TokenStream) -> TokenStream {
+pub fn ferrum_block_from_tag(args: TokenStream, item: TokenStream) -> TokenStream {
     let original_item = item.clone();
 
     let arg_expr = parse_macro_input!(args as Expr);

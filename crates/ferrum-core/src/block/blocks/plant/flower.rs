@@ -1,10 +1,10 @@
 use ferrum_data::BlockStateId;
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 
 use crate::block::blocks::plant::PlantBlockBase;
 use crate::block::{BlockBehaviour, CanPlaceAtArgs, GetStateForNeighborUpdateArgs};
 
-#[pumpkin_block_from_tag("minecraft:small_flowers")]
+#[ferrum_block_from_tag("minecraft:small_flowers")]
 pub struct FlowerBlock;
 
 impl BlockBehaviour for FlowerBlock {

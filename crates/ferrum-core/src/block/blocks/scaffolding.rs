@@ -1,7 +1,7 @@
 use ferrum_data::block_properties::ScaffoldingLikeProperties;
 use ferrum_data::fluid::Fluid;
 use ferrum_data::{Block, BlockDirection, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
@@ -12,7 +12,7 @@ use crate::block::{
 };
 use crate::entity::falling::FallingEntity;
 
-#[pumpkin_block("minecraft:scaffolding")]
+#[ferrum_block("minecraft:scaffolding")]
 pub struct ScaffoldingBlock;
 
 impl ScaffoldingBlock {

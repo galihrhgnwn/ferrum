@@ -133,7 +133,7 @@ impl PluginRuntime {
         )
         .flatten();
 
-        let wasm_bytes = signature::strip_pumpkin_sections(&wasm_bytes).unwrap_or(wasm_bytes);
+        let wasm_bytes = signature::strip_ferrum_sections(&wasm_bytes).unwrap_or(wasm_bytes);
 
         let (api_version, binding_language) = inspect_plugin(&wasm_bytes)?;
         let engine = &self.engine;

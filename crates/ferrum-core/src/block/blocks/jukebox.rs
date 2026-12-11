@@ -16,7 +16,7 @@ use ferrum_data::game_event::GameEvent;
 use ferrum_data::jukebox_song::JukeboxSong;
 use ferrum_data::world::WorldEvent;
 use ferrum_data::{Block, BlockStateId, block_properties::JukeboxLikeProperties};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::math::vector3::Vector3;
 use ferrum_world::world::BlockFlags;
@@ -24,7 +24,7 @@ use rand::{RngExt, rng};
 
 use tracing::error;
 
-#[pumpkin_block("minecraft:jukebox")]
+#[ferrum_block("minecraft:jukebox")]
 pub struct JukeboxBlock;
 
 impl JukeboxBlock {

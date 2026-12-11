@@ -8,7 +8,7 @@ use ferrum_data::sound::Sound;
 use ferrum_data::sound::SoundCategory;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockState, tag};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockAccessor;
 use ferrum_world::world::BlockFlags;
@@ -153,7 +153,7 @@ fn get_hinge(
     }
 }
 
-#[pumpkin_block_from_tag("minecraft:doors")]
+#[ferrum_block_from_tag("minecraft:doors")]
 pub struct DoorBlock;
 
 impl DoorBlock {

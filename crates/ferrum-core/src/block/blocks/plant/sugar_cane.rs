@@ -2,7 +2,7 @@ use ferrum_data::BlockStateId;
 use ferrum_data::block_properties::HorizontalFacing;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, block_properties::CactusLikeProperties, tag};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
@@ -12,7 +12,7 @@ use crate::block::{
     RandomTickArgs,
 };
 
-#[pumpkin_block("minecraft:sugar_cane")]
+#[ferrum_block("minecraft:sugar_cane")]
 pub struct SugarCaneBlock;
 
 impl BlockBehaviour for SugarCaneBlock {

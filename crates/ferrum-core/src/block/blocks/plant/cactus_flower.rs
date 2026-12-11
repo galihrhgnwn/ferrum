@@ -3,11 +3,11 @@ use crate::block::{BlockBehaviour, CanPlaceAtArgs, GetStateForNeighborUpdateArgs
 use ferrum_data::BlockStateId;
 use ferrum_data::tag::{self, Taggable};
 use ferrum_data::{Block, BlockDirection, BlockState};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockAccessor;
 
-#[pumpkin_block("minecraft:cactus_flower")]
+#[ferrum_block("minecraft:cactus_flower")]
 pub struct CactusFlowerBlock;
 
 impl BlockBehaviour for CactusFlowerBlock {

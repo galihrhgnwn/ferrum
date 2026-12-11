@@ -1,4 +1,4 @@
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::vector3::Vector3;
 use std::collections::{HashSet, VecDeque};
 use std::sync::Arc;
@@ -10,7 +10,7 @@ use ferrum_data::{Block, BlockStateId};
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockFlags;
 
-#[pumpkin_block("minecraft:sponge")]
+#[ferrum_block("minecraft:sponge")]
 pub struct SpongeBlock;
 
 impl SpongeBlock {
@@ -105,7 +105,7 @@ impl BlockBehaviour for SpongeBlock {
     }
 }
 
-#[pumpkin_block("minecraft:wet_sponge")]
+#[ferrum_block("minecraft:wet_sponge")]
 pub struct WetSpongeBlock;
 
 impl BlockBehaviour for WetSpongeBlock {

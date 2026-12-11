@@ -7,11 +7,11 @@ use ferrum_data::block_properties::WallTorchLikeProperties;
 use ferrum_data::entity::EntityType;
 use ferrum_data::item::Item;
 use ferrum_data::item_stack::ItemStack;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::world::BlockFlags;
 use std::sync::Arc;
 
-#[pumpkin_block("minecraft:ferrum")]
+#[ferrum_block("minecraft:ferrum")]
 pub struct FerrumBlock;
 
 impl crate::block::BlockBehaviour for FerrumBlock {

@@ -2,8 +2,8 @@ use crate::block::{BlockBehaviour, CanPlaceAtArgs};
 use crate::block::{GetStateForNeighborUpdateArgs, blocks::plant::PlantBlockBase};
 use ferrum_data::BlockStateId;
 use ferrum_data::tag::{self, Taggable};
-use ferrum_macros::pumpkin_block;
-#[pumpkin_block("minecraft:nether_sprouts")]
+use ferrum_macros::ferrum_block;
+#[ferrum_block("minecraft:nether_sprouts")]
 pub struct NetherSproutsBlock;
 
 impl BlockBehaviour for NetherSproutsBlock {

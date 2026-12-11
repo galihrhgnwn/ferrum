@@ -1,6 +1,6 @@
 use ferrum_data::BlockStateId;
 use ferrum_data::fluid::Fluid;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockFlags;
 use std::sync::Arc;
@@ -24,7 +24,7 @@ use super::common::{
     update_flanking_rails_shape,
 };
 
-#[pumpkin_block("minecraft:powered_rail")]
+#[ferrum_block("minecraft:powered_rail")]
 pub struct PoweredRailBlock;
 
 impl BlockBehaviour for PoweredRailBlock {

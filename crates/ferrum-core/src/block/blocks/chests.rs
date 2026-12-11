@@ -19,7 +19,7 @@ use ferrum_inventory::player::player_inventory::PlayerInventory;
 use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
-use ferrum_macros::{pumpkin_block, pumpkin_block_from_tag};
+use ferrum_macros::{ferrum_block, ferrum_block_from_tag};
 use ferrum_util::GameMode;
 use ferrum_util::math::boundingbox::BoundingBox;
 use ferrum_util::math::position::BlockPos;
@@ -428,7 +428,7 @@ fn broken_chest_impl(args: &BrokenArgs<'_>) {
     }
 }
 
-#[pumpkin_block_from_tag("c:chests/wooden")]
+#[ferrum_block_from_tag("c:chests/wooden")]
 pub struct ChestBlock;
 
 impl BlockBehaviour for ChestBlock {
@@ -469,7 +469,7 @@ impl BlockBehaviour for ChestBlock {
 }
 
 /// Copper chests have the same behavior as wooden chests but also oxidize over time.
-#[pumpkin_block_from_tag("minecraft:copper_chests")]
+#[ferrum_block_from_tag("minecraft:copper_chests")]
 pub struct CopperChestBlock;
 
 impl CopperChestBlock {
@@ -728,7 +728,7 @@ impl BlockBehaviour for CopperChestBlock {
 }
 
 /// Trapped chests have the same behavior as wooden chests but also emit redstone power based on viewer count.
-#[pumpkin_block("minecraft:trapped_chest")]
+#[ferrum_block("minecraft:trapped_chest")]
 pub struct TrappedChestBlock;
 
 impl BlockBehaviour for TrappedChestBlock {

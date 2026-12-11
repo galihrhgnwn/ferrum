@@ -3,7 +3,7 @@ use ferrum_data::{
     block_properties::{BambooLeaves, BambooLikeProperties},
     tag::Taggable,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 use rand::RngExt;
@@ -12,7 +12,7 @@ use crate::block::{
     BlockBehaviour, CanPlaceAtArgs, GetStateForNeighborUpdateArgs, blocks::plant::PlantBlockBase,
 };
 
-#[pumpkin_block("minecraft:bamboo_sapling")]
+#[ferrum_block("minecraft:bamboo_sapling")]
 pub struct BambooSaplingBlock;
 
 impl BlockBehaviour for BambooSaplingBlock {

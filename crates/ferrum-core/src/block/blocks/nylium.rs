@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockDirection, BlockState, tag};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::lighting::LightEngine;
 use ferrum_world::world::BlockFlags;
@@ -11,7 +11,7 @@ use rand::RngExt;
 use crate::block::{BlockBehaviour, BonemealArgs, RandomTickArgs};
 use crate::world::World;
 
-#[pumpkin_block_from_tag("minecraft:nylium")]
+#[ferrum_block_from_tag("minecraft:nylium")]
 pub struct NyliumBlock;
 
 impl NyliumBlock {

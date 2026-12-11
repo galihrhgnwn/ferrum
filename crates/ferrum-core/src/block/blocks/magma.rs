@@ -1,11 +1,11 @@
 use ferrum_data::{
     Enchantment, damage::DamageType, data_component_impl::EquipmentSlot, effect::StatusEffect,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
 use crate::block::{BlockBehaviour, OnEntityStepArgs};
 
-#[pumpkin_block("minecraft:magma_block")]
+#[ferrum_block("minecraft:magma_block")]
 pub struct MagmaBlock;
 
 impl BlockBehaviour for MagmaBlock {

@@ -5,7 +5,7 @@ use ferrum_data::{
     fluid::Fluid,
     sound::{Sound, SoundCategory},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::vector3::Vector3;
 use ferrum_world::{tick::TickPriority, world::BlockFlags};
 use uuid::Uuid;
@@ -22,7 +22,7 @@ const MAX_HYDRATION_LEVEL: u8 = 3;
 /// Clamped to `u8::MAX` due to Ferrum's block tick delay representation.
 const HYDRATION_TICK_DELAY: u8 = u8::MAX;
 
-#[pumpkin_block("minecraft:dried_ghast")]
+#[ferrum_block("minecraft:dried_ghast")]
 pub struct DriedGhastBlock;
 
 const fn horizontal_facing_to_yaw(facing: HorizontalFacing) -> f32 {

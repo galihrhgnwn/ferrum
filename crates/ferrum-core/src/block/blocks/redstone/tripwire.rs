@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use ferrum_data::item::Item;
 use ferrum_data::{Block, BlockDirection, BlockStateId, block_properties::HorizontalFacing};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::{boundingbox::BoundingBox, position::BlockPos, vector3::Vector3};
 use ferrum_world::{tick::TickPriority, world::BlockFlags};
 
@@ -20,7 +20,7 @@ use super::tripwire_hook::TripwireHookBlock;
 type TripwireProperties = ferrum_data::block_properties::TripwireLikeProperties;
 type TripwireHookProperties = ferrum_data::block_properties::TripwireHookLikeProperties;
 
-#[pumpkin_block("minecraft:tripwire")]
+#[ferrum_block("minecraft:tripwire")]
 pub struct TripwireBlock;
 
 impl BlockBehaviour for TripwireBlock {

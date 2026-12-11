@@ -58,7 +58,7 @@ Maintainers may close a PR without a full review if any of these apply:
 
 ### Docs
 
-The Documentation of Ferrum can be found at <https://pumpkinmc.org/>
+The Documentation of Ferrum can be found at <https://ferrummc.org/>
 
 **Tip: [typos](https://github.com/crate-ci/typos) is a great Project to detect and automatically fix typos**
 
@@ -76,7 +76,7 @@ Note: Ferrum's clippy settings are relatively strict, this can be frustrating bu
 - What is the impact of this change?
 - Are there any known issues or limitations?
 - Include any relevant context, such as related issues or discussions.
-- **No Hardcoded Vanilla Values:** Block and item properties, entity dimensions, tags, recipes, loot tables, sounds and other game data come from `pumpkin-data`, which is generated from the extracted vanilla data in `assets/`. Don't copy these values into the code. They change between Minecraft versions, and a hardcoded copy silently goes stale on the next update. If a value isn't generated yet, extend `tools/pumpkin-codegen`. If it isn't in `assets/` at all, it has to be added to the [Extractor](https://github.com/Ferrum-MC/Extractor) first. The only exception is a value vanilla itself hardcodes as a `static final` constant in Java code and that stays the same across versions. Keep those as named Rust constants with the Java name, never as bare numbers.
+- **No Hardcoded Vanilla Values:** Block and item properties, entity dimensions, tags, recipes, loot tables, sounds and other game data come from `ferrum-data`, which is generated from the extracted vanilla data in `assets/`. Don't copy these values into the code. They change between Minecraft versions, and a hardcoded copy silently goes stale on the next update. If a value isn't generated yet, extend `tools/ferrum-codegen`. If it isn't in `assets/` at all, it has to be added to the [Extractor](https://github.com/Ferrum-MC/Extractor) first. The only exception is a value vanilla itself hardcodes as a `static final` constant in Java code and that stays the same across versions. Keep those as named Rust constants with the Java name, never as bare numbers.
 - **Screenshot or Recording:** Any change a player can see or feel in-game (blocks, items, mobs, combat, movement, particles, sounds, GUIs, world generation) needs a screenshot or screen recording attached to the PR. Use a recording for anything that moves or happens over time. Capture it from a real client, not a bot. If the change has no in-game effect (tooling, codecs, config, refactors), say so in the description.
 - **No Clippy Warnings:** Address all warnings reported by the Clippy linter. You can check for warnings using `cargo clippy --all-targets`.
 - **Passing Unit Tests:** All existing unit tests must pass successfully. You can run the tests with `cargo test`.

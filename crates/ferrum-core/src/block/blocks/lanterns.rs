@@ -7,12 +7,12 @@ use crate::entity::EntityBase;
 use ferrum_data::block_properties::{Facing, LanternLikeProperties};
 use ferrum_data::fluid::Fluid;
 use ferrum_data::{Block, BlockDirection, BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockAccessor;
 
-#[pumpkin_block_from_tag("minecraft:lanterns")]
+#[ferrum_block_from_tag("minecraft:lanterns")]
 pub struct LanternBlock;
 
 impl BlockBehaviour for LanternBlock {

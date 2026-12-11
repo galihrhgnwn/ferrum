@@ -5,7 +5,7 @@ use ferrum_data::{
     block_properties::NetherWartLikeProperties,
     tag::{self, Taggable},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 use rand::RngExt;
@@ -18,7 +18,7 @@ use crate::{
     world::World,
 };
 
-#[pumpkin_block("minecraft:nether_wart")]
+#[ferrum_block("minecraft:nether_wart")]
 pub struct NetherWartBlock;
 
 impl BlockBehaviour for NetherWartBlock {

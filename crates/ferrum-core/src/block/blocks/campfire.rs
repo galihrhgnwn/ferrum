@@ -10,7 +10,7 @@ use ferrum_data::{
     tag::{self, Taggable},
     world::WorldEvent,
 };
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::{boundingbox::BoundingBox, position::BlockPos, vector3::Vector3};
 use ferrum_world::tick::TickPriority;
 
@@ -28,7 +28,7 @@ use crate::{
 use ferrum_world::world::BlockFlags;
 use std::sync::Arc;
 
-#[pumpkin_block_from_tag("minecraft:campfires")]
+#[ferrum_block_from_tag("minecraft:campfires")]
 pub struct CampfireBlock;
 
 impl CampfireBlock {

@@ -3,7 +3,7 @@ use ferrum_data::tag::Taggable;
 use ferrum_data::{
     Block, BlockState, BlockStateId, FacingExt, HorizontalFacingExt, Mirror, Rotation, tag,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 
@@ -17,7 +17,7 @@ pub const MAX_AGE: u8 = 2;
 
 type CocoaProperties = CocoaLikeProperties;
 
-#[pumpkin_block("minecraft:cocoa")]
+#[ferrum_block("minecraft:cocoa")]
 pub struct CocoaBlock;
 
 impl CocoaBlock {

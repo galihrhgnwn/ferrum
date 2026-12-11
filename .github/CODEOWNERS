@@ -5,24 +5,24 @@
 # A path-specific rule replaces the owners of earlier rules, it does not add to them.
 
 # --- Core server & runtime ---
-/crates/pumpkin-core/src/server/                                            @Pumpkin-MC/core
+/crates/ferrum-core/src/server/                                            @Pumpkin-MC/core
 
 # --- Networking (Java) ---
-/crates/pumpkin-protocol/                                                   @Pumpkin-MC/networking
-/crates/pumpkin-core/src/net/                                               @Pumpkin-MC/networking
+/crates/ferrum-protocol/                                                   @Pumpkin-MC/networking
+/crates/ferrum-core/src/net/                                               @Pumpkin-MC/networking
 
 # --- Commands ---
-/crates/pumpkin-command/                                                    @Pumpkin-MC/commands
-/crates/pumpkin-core/src/command/                                           @Pumpkin-MC/commands
+/crates/ferrum-command/                                                    @Pumpkin-MC/commands
+/crates/ferrum-core/src/command/                                           @Pumpkin-MC/commands
 
 # --- Plugins & Scheduler ---
-/crates/pumpkin-plugin-api/                                                 @Pumpkin-MC/plugins
-/crates/pumpkin-api-macros/                                                 @Pumpkin-MC/plugins
-/crates/pumpkin-plugin-runtime/                                             @Pumpkin-MC/plugins
-/crates/pumpkin-plugin-wit/                                                 @Pumpkin-MC/plugins
-/crates/pumpkin-core/src/plugin/                                            @Pumpkin-MC/plugins
-/crates/pumpkin-wasm-host/                                                  @Pumpkin-MC/plugins
-/crates/pumpkin-scheduler/                                                  @Pumpkin-MC/plugins
+/crates/ferrum-plugin-api/                                                 @Pumpkin-MC/plugins
+/crates/ferrum-api-macros/                                                 @Pumpkin-MC/plugins
+/crates/ferrum-plugin-runtime/                                             @Pumpkin-MC/plugins
+/crates/ferrum-plugin-wit/                                                 @Pumpkin-MC/plugins
+/crates/ferrum-core/src/plugin/                                            @Pumpkin-MC/plugins
+/crates/ferrum-wasm-host/                                                  @Pumpkin-MC/plugins
+/crates/ferrum-scheduler/                                                  @Pumpkin-MC/plugins
 
 # --- Documentation ---
 *.md                                                                        @Pumpkin-MC/docs
@@ -30,38 +30,38 @@
 /README.md                                                                  @Snowiiii
 
 # --- Gameplay, Entities & Mobs ---
-/crates/pumpkin-core/src/block/                                             @Pumpkin-MC/gameplay
-/crates/pumpkin-core/src/item/                                              @Pumpkin-MC/gameplay
-/crates/pumpkin-core/src/entity/                                            @Pumpkin-MC/gameplay
+/crates/ferrum-core/src/block/                                             @Pumpkin-MC/gameplay
+/crates/ferrum-core/src/item/                                              @Pumpkin-MC/gameplay
+/crates/ferrum-core/src/entity/                                            @Pumpkin-MC/gameplay
 
 # --- Redstone & block automation (keep below the block/ rule) ---
-/crates/pumpkin-core/src/block/blocks/redstone/                             @Pumpkin-MC/redstone
-/crates/pumpkin-core/src/block/blocks/piston/                               @Pumpkin-MC/redstone
-/crates/pumpkin-core/src/block/blocks/hopper.rs                             @Pumpkin-MC/redstone
-/crates/pumpkin-core/src/block/entities/hopper.rs                           @Pumpkin-MC/redstone
-/crates/pumpkin-core/src/block/entities/dispenser.rs                        @Pumpkin-MC/redstone
-/crates/pumpkin-core/src/block/entities/dropper.rs                          @Pumpkin-MC/redstone
-/crates/pumpkin-core/src/block/entities/crafter.rs                          @Pumpkin-MC/redstone
-/crates/pumpkin-core/src/block/entities/comparator.rs                       @Pumpkin-MC/redstone
-/crates/pumpkin-core/src/block/entities/daylight_detector.rs                @Pumpkin-MC/redstone
-/crates/pumpkin-core/src/block/entities/piston.rs                           @Pumpkin-MC/redstone
-/crates/pumpkin-inventory/src/crafter_screen_handler.rs                     @Pumpkin-MC/redstone
+/crates/ferrum-core/src/block/blocks/redstone/                             @Pumpkin-MC/redstone
+/crates/ferrum-core/src/block/blocks/piston/                               @Pumpkin-MC/redstone
+/crates/ferrum-core/src/block/blocks/hopper.rs                             @Pumpkin-MC/redstone
+/crates/ferrum-core/src/block/entities/hopper.rs                           @Pumpkin-MC/redstone
+/crates/ferrum-core/src/block/entities/dispenser.rs                        @Pumpkin-MC/redstone
+/crates/ferrum-core/src/block/entities/dropper.rs                          @Pumpkin-MC/redstone
+/crates/ferrum-core/src/block/entities/crafter.rs                          @Pumpkin-MC/redstone
+/crates/ferrum-core/src/block/entities/comparator.rs                       @Pumpkin-MC/redstone
+/crates/ferrum-core/src/block/entities/daylight_detector.rs                @Pumpkin-MC/redstone
+/crates/ferrum-core/src/block/entities/piston.rs                           @Pumpkin-MC/redstone
+/crates/ferrum-inventory/src/crafter_screen_handler.rs                     @Pumpkin-MC/redstone
 
 # --- World & generation ---
-/crates/pumpkin-world/                                                      @Pumpkin-MC/world
-/crates/pumpkin-core/src/world/                                             @Pumpkin-MC/world
-/crates/pumpkin-core/src/world/natural_spawner.rs                           @Pumpkin-MC/gameplay
+/crates/ferrum-world/                                                      @Pumpkin-MC/world
+/crates/ferrum-core/src/world/                                             @Pumpkin-MC/world
+/crates/ferrum-core/src/world/natural_spawner.rs                           @Pumpkin-MC/gameplay
 
 # --- Data, codegen & testing ---
-/crates/pumpkin-data/                                                       @Pumpkin-MC/data
-/crates/pumpkin-core/src/data/datapack/                                     @Pumpkin-MC/data
-/tools/pumpkin-codegen/                                                     @Pumpkin-MC/data
-/crates/pumpkin-gametest/                                                   @Pumpkin-MC/data
-/tools/pumpkin-headless-client-bot/                                         @Pumpkin-MC/data
-/crates/pumpkin-core/src/server/server_test_manager.rs                      @Pumpkin-MC/data
-/crates/pumpkin-core/src/server/structure_editor.rs                         @Pumpkin-MC/data
-/crates/pumpkin-core/src/server/test_environment.rs                         @Pumpkin-MC/data
-/crates/pumpkin/src/game_test_server.rs                                     @Pumpkin-MC/data
+/crates/ferrum-data/                                                       @Pumpkin-MC/data
+/crates/ferrum-core/src/data/datapack/                                     @Pumpkin-MC/data
+/tools/ferrum-codegen/                                                     @Pumpkin-MC/data
+/crates/ferrum-gametest/                                                   @Pumpkin-MC/data
+/tools/ferrum-headless-client-bot/                                         @Pumpkin-MC/data
+/crates/ferrum-core/src/server/server_test_manager.rs                      @Pumpkin-MC/data
+/crates/ferrum-core/src/server/structure_editor.rs                         @Pumpkin-MC/data
+/crates/ferrum-core/src/server/test_environment.rs                         @Pumpkin-MC/data
+/crates/ferrum/src/game_test_server.rs                                     @Pumpkin-MC/data
 /crates/*/tests/                                                            @Pumpkin-MC/data
 /assets/tests/                                                              @Pumpkin-MC/data
 
@@ -75,9 +75,9 @@
 # --- Bedrock (keep below Networking and Plugins rules it refines) ---
 /assets/bedrock/                                                            @Pumpkin-MC/bedrock
 /assets/en_us_bedrock.lang                                                  @Pumpkin-MC/bedrock
-/crates/pumpkin-config/src/networking/bedrock.rs                            @Pumpkin-MC/bedrock
-/crates/pumpkin-protocol/src/bedrock/                                       @Pumpkin-MC/bedrock
-/crates/pumpkin-core/src/net/bedrock/                                       @Pumpkin-MC/bedrock
-/crates/pumpkin-protocol/fuzz/fuzz_targets/*_bedrock.rs                     @Pumpkin-MC/bedrock
-/crates/pumpkin-nbt/fuzz/fuzz_targets/deserialize_bedrock.rs                @Pumpkin-MC/bedrock
-/crates/pumpkin-core/src/plugin/api/events/player/bedrock_form_response.rs  @Pumpkin-MC/plugins @Pumpkin-MC/bedrock
+/crates/ferrum-config/src/networking/bedrock.rs                            @Pumpkin-MC/bedrock
+/crates/ferrum-protocol/src/bedrock/                                       @Pumpkin-MC/bedrock
+/crates/ferrum-core/src/net/bedrock/                                       @Pumpkin-MC/bedrock
+/crates/ferrum-protocol/fuzz/fuzz_targets/*_bedrock.rs                     @Pumpkin-MC/bedrock
+/crates/ferrum-nbt/fuzz/fuzz_targets/deserialize_bedrock.rs                @Pumpkin-MC/bedrock
+/crates/ferrum-core/src/plugin/api/events/player/bedrock_form_response.rs  @Pumpkin-MC/plugins @Pumpkin-MC/bedrock

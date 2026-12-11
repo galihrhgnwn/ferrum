@@ -51,14 +51,14 @@ If you couldn't check part of a port against vanilla, say which part in the PR.
 
 ## Game data and constants
 
-Block and item properties, entity dimensions, tags, recipes, loot tables, sounds and similar values come from `pumpkin-data`, which is generated from the JSON in `assets/`. That JSON is produced by the [Extractor](https://github.com/Ferrum-MC/Extractor), a Fabric mod that dumps data from the running game. Hardcoded copies go stale on the next Minecraft update, which is why reviewers reject them.
+Block and item properties, entity dimensions, tags, recipes, loot tables, sounds and similar values come from `ferrum-data`, which is generated from the JSON in `assets/`. That JSON is produced by the [Extractor](https://github.com/Ferrum-MC/Extractor), a Fabric mod that dumps data from the running game. Hardcoded copies go stale on the next Minecraft update, which is why reviewers reject them.
 
 - If the value is in `assets/` but not generated yet, extend `tools/ferrum-codegen` and regenerate.
 - If the value isn't in `assets/` at all, it belongs in the Extractor, so prepare a change there as well. The same pull request rules apply to it.
 - Values that vanilla hardcodes as `static final` constants in Java code stay as named Rust constants, using the Java name. Don't try to extract those.
 - Don't guess engine values either, like a world height or a dimension's limits. Datapacks can change them, so read them from where the game defines them.
 
-Regenerate with `cargo run --locked -p pumpkin-codegen` and never edit `crates/ferrum-data/src/generated/` by hand.
+Regenerate with `cargo run --locked -p ferrum-codegen` and never edit `crates/ferrum-data/src/generated/` by hand.
 
 ## Where things get wired up
 
@@ -76,7 +76,7 @@ Paths are under `crates/ferrum-core/src/`. Forgetting to register a new implemen
 Things that aren't obvious from the code:
 
 - `BlockBehaviour`, `ItemBehaviour` and `Goal` methods are synchronous.
-- `#[pumpkin_block(...)]` generates `BlockMetadata`. Mobs get `EntityBase` and `NBTStorage` through blanket impls, so mob NBT goes in `mob_write_nbt` / `mob_read_nbt`.
+- `#[ferrum_block(...)]` generates `BlockMetadata`. Mobs get `EntityBase` and `NBTStorage` through blanket impls, so mob NBT goes in `mob_write_nbt` / `mob_read_nbt`.
 - A block entity's `write_internal()` already writes `id`, `x`, `y` and `z`. `write_nbt()` only writes its own fields.
 
 ## Mob AI and entity islands
@@ -96,9 +96,9 @@ Read [Mob AI in CONTRIBUTING.md](CONTRIBUTING.md#mob-ai) before changing goals, 
 
 This section covers changes to the plugin API inside this repo. How to write a plugin is documented in `ferrum-plugin-api`, not here.
 
-- **Mind the licenses.** The server is GPL-3.0, but `ferrum-plugin-api`, `pumpkin-plugin-wit` and `ferrum-plugin-utils` are MIT OR Apache-2.0. Don't move or copy server code into those crates. Plugin authors depend on them under the permissive license.
+- **Mind the licenses.** The server is GPL-3.0, but `ferrum-plugin-api`, `ferrum-plugin-wit` and `ferrum-plugin-utils` are MIT OR Apache-2.0. Don't move or copy server code into those crates. Plugin authors depend on them under the permissive license.
 - **The WIT is public.** `crates/ferrum-plugin-wit` is mirrored to its own repository on every push to `master`, and bindings for other languages are generated from it. A breaking change there breaks SDKs outside this repo too. Prefer additive changes, and call out anything breaking in the PR.
-- **Change the layers together.** A WIT change also needs the host implementation for that API version (`crates/ferrum-wasm-host/`, which generates its own bindings), the SDK (`ferrum-plugin-api`) and sometimes the runtime (`ferrum-plugin-runtime`). Run `cargo run --locked -p pumpkin-codegen -- wit` afterwards, because WIT data and packet mappings are generated. Breaking changes to the native plugin API bump `PLUGIN_API_VERSION` in `plugin/mod.rs`.
+- **Change the layers together.** A WIT change also needs the host implementation for that API version (`crates/ferrum-wasm-host/`, which generates its own bindings), the SDK (`ferrum-plugin-api`) and sometimes the runtime (`ferrum-plugin-runtime`). Run `cargo run --locked -p ferrum-codegen -- wit` afterwards, because WIT data and packet mappings are generated. Breaking changes to the native plugin API bump `PLUGIN_API_VERSION` in `plugin/mod.rs`.
 - **Keep events working.** When you port gameplay that a plugin could want to observe or cancel, check whether an event for it already exists in `plugin/api/events/`. If it does, keep its contract: fire it at the same point existing callers do, fill in the same payload, and if it's cancellable, skip the effect when `cancelled()` returns true. Look at how the event is fired elsewhere before wiring it up. A port that skips an existing event silently breaks every plugin that relied on it.
 
 ## Code quality

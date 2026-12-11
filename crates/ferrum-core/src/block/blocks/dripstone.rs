@@ -21,7 +21,7 @@ use ferrum_data::{
     tag::{self, Taggable},
     world::WorldEvent,
 };
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::{boundingbox::BoundingBox, position::BlockPos};
 use ferrum_world::{
     tick::TickPriority,
@@ -47,7 +47,7 @@ pub(crate) enum CauldronDripFluid {
 }
 
 // TODO: randomTick, maybeTransferFluid (mud to clay, cauldron fill) and growth
-#[pumpkin_block_from_tag("minecraft:speleothems")]
+#[ferrum_block_from_tag("minecraft:speleothems")]
 pub struct DripstoneBlock;
 
 impl BlockBehaviour for DripstoneBlock {

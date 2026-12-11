@@ -16,7 +16,7 @@ use ferrum_data::{
     sound::{Sound, SoundCategory},
     tag::{self, Taggable},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 
@@ -29,7 +29,7 @@ pub const fn cake_output_signal(bites: u8) -> u8 {
 /// Vanilla `CakeBlock.FULL_CAKE_SIGNAL`.
 pub const FULL_CAKE_SIGNAL: u8 = cake_output_signal(0);
 
-#[pumpkin_block("minecraft:cake")]
+#[ferrum_block("minecraft:cake")]
 pub struct CakeBlock;
 
 impl CakeBlock {

@@ -10,12 +10,12 @@ use ferrum_inventory::player::player_inventory::PlayerInventory;
 use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::text::TextComponent;
 use std::sync::Arc;
 use std::sync::Mutex;
 
-#[pumpkin_block("minecraft:loom")]
+#[ferrum_block("minecraft:loom")]
 pub struct LoomBlock;
 
 impl BlockBehaviour for LoomBlock {

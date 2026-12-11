@@ -5,7 +5,7 @@ use ferrum_data::entity::{EntityPose, EntityType};
 use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockStateId, tag};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::math::vector3::Vector3;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
@@ -23,7 +23,7 @@ use crate::world::World;
 
 type TurtleEggProperties = TurtleEggLikeProperties;
 
-#[pumpkin_block("minecraft:turtle_egg")]
+#[ferrum_block("minecraft:turtle_egg")]
 pub struct TurtleEggBlock;
 
 impl TurtleEggBlock {

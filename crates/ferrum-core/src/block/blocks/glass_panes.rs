@@ -7,13 +7,13 @@ use ferrum_data::block_properties::HorizontalFacing;
 use ferrum_data::fluid::Fluid;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockDirection, BlockState, BlockStateId, HorizontalFacingExt, tag};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 
 type GlassPaneProperties = ferrum_data::block_properties::OakFenceLikeProperties;
 
-#[pumpkin_block_from_tag("c:glass_panes")]
+#[ferrum_block_from_tag("c:glass_panes")]
 pub struct GlassPaneBlock;
 
 impl BlockBehaviour for GlassPaneBlock {

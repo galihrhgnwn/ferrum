@@ -2117,17 +2117,17 @@ impl GameTestWorld for ServerGameTestWorld {
     async fn random_tick(&self, position: &BlockPos) -> GameTestResult<()> {
         self.ensure_chunk_loaded(position).await;
         let (block, state_id) = self.world.get_block_and_state_id(position);
-        if let Some(pumpkin_block) = self.world.block_registry.get_pumpkin_block(block.id) {
-            pumpkin_block.random_tick(crate::block::RandomTickArgs {
+        if let Some(ferrum_block) = self.world.block_registry.get_ferrum_block(block.id) {
+            ferrum_block.random_tick(crate::block::RandomTickArgs {
                 world: &self.world,
                 block,
                 position,
             });
         }
         if let Some(fluid) = ferrum_data::fluid::Fluid::from_state_id(state_id)
-            && let Some(pumpkin_fluid) = self.world.block_registry.get_pumpkin_fluid(fluid.id)
+            && let Some(ferrum_fluid) = self.world.block_registry.get_ferrum_fluid(fluid.id)
         {
-            pumpkin_fluid.random_tick(fluid, &self.world, position);
+            ferrum_fluid.random_tick(fluid, &self.world, position);
         }
         Ok(())
     }

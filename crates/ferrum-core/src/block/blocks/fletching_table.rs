@@ -1,9 +1,9 @@
 use crate::block::registry::BlockActionResult;
 use crate::block::{BlockBehaviour, NormalUseArgs};
 
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 
-#[pumpkin_block("minecraft:fletching_table")]
+#[ferrum_block("minecraft:fletching_table")]
 pub struct FletchingTableBlock;
 
 impl BlockBehaviour for FletchingTableBlock {

@@ -21,13 +21,13 @@ use ferrum_data::{
     item_stack::ItemStack,
     sound::{Sound, SoundCategory},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::math::vector3::Vector3;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 use rand::RngExt;
 
-#[pumpkin_block("minecraft:sweet_berry_bush")]
+#[ferrum_block("minecraft:sweet_berry_bush")]
 pub struct SweetBerryBushBlock;
 
 impl BlockBehaviour for SweetBerryBushBlock {

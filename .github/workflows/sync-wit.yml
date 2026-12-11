@@ -7,7 +7,7 @@ on:
       - master
     paths:
       - ".github/workflows/sync-wit.yml"
-      - "crates/pumpkin-plugin-wit/**"
+      - "crates/ferrum-plugin-wit/**"
 
 concurrency:
   group: sync-wit-to-mirror
@@ -31,11 +31,11 @@ jobs:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
           owner: Pumpkin-MC
-          repositories: pumpkin-plugin-wit
+          repositories: ferrum-plugin-wit
 
       - name: Push changes to mirror
         run: |
           git subtree push \
-            --prefix=crates/pumpkin-plugin-wit \
-            https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/Pumpkin-MC/pumpkin-plugin-wit.git \
+            --prefix=crates/ferrum-plugin-wit \
+            https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/Pumpkin-MC/ferrum-plugin-wit.git \
             master

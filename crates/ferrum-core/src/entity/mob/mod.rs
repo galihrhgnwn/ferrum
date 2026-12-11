@@ -3574,7 +3574,7 @@ impl<T: Mob + Send + 'static> EntityBase for T {
             let target = world.get_entity_by_id(entity.entity_id)?;
             server
                 .item_registry
-                .get_pumpkin_item(item_stack.item.id)?
+                .get_ferrum_item(item_stack.item.id)?
                 .use_on_entity(item_stack, player, target);
             emit_entity_interact(entity, player);
             return Some(true);

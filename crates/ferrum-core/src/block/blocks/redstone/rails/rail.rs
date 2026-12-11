@@ -2,7 +2,7 @@ use ferrum_data::BlockStateId;
 use ferrum_data::block_properties::HorizontalFacing;
 use ferrum_data::block_properties::RailShape;
 use ferrum_data::fluid::Fluid;
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockFlags;
@@ -21,7 +21,7 @@ use super::StraightRailShapeExt;
 use super::common::{can_place_rail_at, rail_placement_is_valid, update_flanking_rails_shape};
 use super::{HorizontalFacingRailExt, Rail, RailElevation, RailProperties};
 
-#[pumpkin_block("minecraft:rail")]
+#[ferrum_block("minecraft:rail")]
 pub struct RailBlock;
 
 fn compute_curved_rail_shape(

@@ -1,7 +1,7 @@
 use ferrum_data::BlockStateId;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockDirection, tag};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::BlockAccessor;
 
@@ -10,7 +10,7 @@ use crate::block::{BlockBehaviour, BrokenArgs, CanPlaceAtArgs, GetStateForNeighb
 use super::FireBlockBase;
 use crate::block::OnEntityCollisionArgs;
 
-#[pumpkin_block("minecraft:soul_fire")]
+#[ferrum_block("minecraft:soul_fire")]
 pub struct SoulFireBlock;
 
 impl SoulFireBlock {

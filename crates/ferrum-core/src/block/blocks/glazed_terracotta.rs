@@ -1,9 +1,9 @@
 use crate::block::{BlockBehaviour, OnPlaceArgs};
 use ferrum_data::BlockStateId;
 use ferrum_data::block_properties::WallTorchLikeProperties;
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 
-#[pumpkin_block_from_tag("minecraft:glazed_terracotta")]
+#[ferrum_block_from_tag("minecraft:glazed_terracotta")]
 pub struct GlazedTerracottaBlock;
 
 impl BlockBehaviour for GlazedTerracottaBlock {

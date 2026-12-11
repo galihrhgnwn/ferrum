@@ -9,7 +9,7 @@ use ferrum_data::entity::EntityType;
 use ferrum_data::tag::{Block as BlockTag, Taggable};
 use ferrum_data::translation;
 use ferrum_data::{Block, BlockDirection, BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::GameMode;
 use ferrum_util::math::boundingbox::BoundingBox;
 use ferrum_util::math::position::BlockPos;
@@ -66,7 +66,7 @@ const NO_SLEEP_IDS: &[u16] = &[
     EntityType::ZOMBIFIED_PIGLIN.id,
 ];
 
-#[pumpkin_block_from_tag("minecraft:beds")]
+#[ferrum_block_from_tag("minecraft:beds")]
 pub struct BedBlock;
 
 impl BlockBehaviour for BedBlock {

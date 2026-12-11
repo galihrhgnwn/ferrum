@@ -8,7 +8,7 @@ use ferrum_data::sound::{Sound, SoundCategory};
 use ferrum_data::statistic::StatisticCategory;
 use ferrum_data::tag::Taggable;
 use ferrum_data::{Block, BlockState, BlockStateId};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::math::vector3::Vector3;
 use ferrum_world::tick::TickPriority;
@@ -29,7 +29,7 @@ const EVENT_POT_WOBBLES: u8 = 1;
 const WOBBLE_POSITIVE: u8 = 0;
 const WOBBLE_NEGATIVE: u8 = 1;
 
-#[pumpkin_block("minecraft:decorated_pot")]
+#[ferrum_block("minecraft:decorated_pot")]
 pub struct DecoratedPotBlock;
 
 impl DecoratedPotBlock {

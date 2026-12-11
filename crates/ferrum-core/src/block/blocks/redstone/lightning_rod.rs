@@ -14,12 +14,12 @@ use ferrum_data::block_properties::LightningRodLikeProperties;
 use ferrum_data::fluid::Fluid;
 use ferrum_data::world::WorldEvent;
 use ferrum_data::{Block, BlockState, BlockStateId, FacingExt};
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::tick::TickPriority;
 use ferrum_world::world::BlockFlags;
 
-#[pumpkin_block_from_tag("minecraft:lightning_rods")]
+#[ferrum_block_from_tag("minecraft:lightning_rods")]
 pub struct LightningRodBlock;
 
 impl ChangeOverTimeBlock<WeatherState> for LightningRodBlock {

@@ -483,7 +483,7 @@ impl World {
         let custom_data_path = level
             .level_folder
             .root_folder
-            .join("pumpkin_custom_data.nbt");
+            .join("ferrum_custom_data.nbt");
         let custom_data = if custom_data_path.exists()
             && let Ok(bytes) = std::fs::read(&custom_data_path)
             && let Ok(nbt) = ferrum_nbt::Nbt::read_unnamed(
@@ -2670,8 +2670,8 @@ impl World {
                 for scheduled_tick in batch {
                     let pos = scheduled_tick.position;
                     let block = world.get_block(&pos);
-                    if let Some(pumpkin_block) = world.block_registry.get_pumpkin_block(block.id) {
-                        pumpkin_block.on_scheduled_tick(OnScheduledTickArgs {
+                    if let Some(ferrum_block) = world.block_registry.get_ferrum_block(block.id) {
+                        ferrum_block.on_scheduled_tick(OnScheduledTickArgs {
                             world: &world,
                             block,
                             position: &pos,
@@ -2690,8 +2690,8 @@ impl World {
                 for scheduled_tick in batch {
                     let pos = scheduled_tick.position;
                     let fluid = world.get_fluid(&pos);
-                    if let Some(pumpkin_fluid) = world.block_registry.get_pumpkin_fluid(fluid.id) {
-                        pumpkin_fluid.on_scheduled_tick(&world, fluid, &pos);
+                    if let Some(ferrum_fluid) = world.block_registry.get_ferrum_fluid(fluid.id) {
+                        ferrum_fluid.on_scheduled_tick(&world, fluid, &pos);
                     }
                 }
             });
@@ -2717,10 +2717,10 @@ impl World {
                         };
 
                     if let Some(block) = block
-                        && let Some(pumpkin_block) =
-                            world.block_registry.get_pumpkin_block(block.id)
+                        && let Some(ferrum_block) =
+                            world.block_registry.get_ferrum_block(block.id)
                     {
-                        pumpkin_block.random_tick(RandomTickArgs {
+                        ferrum_block.random_tick(RandomTickArgs {
                             world: &world,
                             block,
                             position: &pos,
@@ -2728,10 +2728,10 @@ impl World {
                     }
 
                     if let Some(fluid) = fluid
-                        && let Some(pumpkin_fluid) =
-                            world.block_registry.get_pumpkin_fluid(fluid.id)
+                        && let Some(ferrum_fluid) =
+                            world.block_registry.get_ferrum_fluid(fluid.id)
                     {
-                        pumpkin_fluid.random_tick(fluid, &world, &pos);
+                        ferrum_fluid.random_tick(fluid, &world, &pos);
                     }
                 }
             });
@@ -7635,8 +7635,8 @@ impl World {
             return;
         }
 
-        if let Some(pumpkin_block) = self.block_registry.get_pumpkin_block(block.id) {
-            pumpkin_block.on_neighbor_update(OnNeighborUpdateArgs {
+        if let Some(ferrum_block) = self.block_registry.get_ferrum_block(block.id) {
+            ferrum_block.on_neighbor_update(OnNeighborUpdateArgs {
                 world: self,
                 block,
                 position,
@@ -7646,9 +7646,9 @@ impl World {
         }
 
         if let Some(fluid) = fluid
-            && let Some(pumpkin_fluid) = self.block_registry.get_pumpkin_fluid(fluid.id)
+            && let Some(ferrum_fluid) = self.block_registry.get_ferrum_fluid(fluid.id)
         {
-            pumpkin_fluid.on_neighbor_update(self, fluid, position, false);
+            ferrum_fluid.on_neighbor_update(self, fluid, position, false);
         }
     }
 
@@ -8880,7 +8880,7 @@ impl World {
                     .level
                     .level_folder
                     .root_folder
-                    .join("pumpkin_custom_data.nbt");
+                    .join("ferrum_custom_data.nbt");
                 let nbt = ferrum_nbt::Nbt::from(custom_data.clone());
                 let _ = std::fs::write(custom_data_path, nbt.write());
             }

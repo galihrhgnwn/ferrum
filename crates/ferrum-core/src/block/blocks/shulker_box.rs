@@ -22,7 +22,7 @@ use ferrum_inventory::player::player_inventory::PlayerInventory;
 use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
-use ferrum_macros::pumpkin_block_from_tag;
+use ferrum_macros::ferrum_block_from_tag;
 use ferrum_util::math::boundingbox::BoundingBox;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::text::TextComponent;
@@ -50,7 +50,7 @@ impl ScreenHandlerFactory for ShulkerBoxScreenFactory {
     }
 }
 
-#[pumpkin_block_from_tag("minecraft:shulker_boxes")]
+#[ferrum_block_from_tag("minecraft:shulker_boxes")]
 pub struct ShulkerBoxBlock;
 
 type EndRodLikeProperties = ferrum_data::block_properties::EndRodLikeProperties;

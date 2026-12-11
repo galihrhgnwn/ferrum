@@ -4,7 +4,7 @@ use ferrum_data::{
     fluid::Fluid,
     tag::{self, Taggable},
 };
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::{
     tick::TickPriority,
@@ -15,7 +15,7 @@ use crate::block::{
     BlockBehaviour, BonemealArgs, CanPlaceAtArgs, GetStateForNeighborUpdateArgs,
     blocks::plant::PlantBlockBase,
 };
-#[pumpkin_block("minecraft:seagrass")]
+#[ferrum_block("minecraft:seagrass")]
 pub struct SeaGrassBlock;
 impl BlockBehaviour for SeaGrassBlock {
     fn can_place_at(&self, args: CanPlaceAtArgs<'_>) -> bool {

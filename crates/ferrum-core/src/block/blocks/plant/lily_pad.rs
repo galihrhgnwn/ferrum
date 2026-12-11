@@ -1,6 +1,6 @@
 use ferrum_data::tag::{self, Taggable};
 use ferrum_data::{Block, BlockId, BlockStateId, fluid::Fluid};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 
@@ -8,7 +8,7 @@ use crate::block::{GetStateForNeighborUpdateArgs, blocks::plant::PlantBlockBase}
 
 use crate::block::{BlockBehaviour, CanPlaceAtArgs, OnEntityCollisionArgs};
 
-#[pumpkin_block("minecraft:lily_pad")]
+#[ferrum_block("minecraft:lily_pad")]
 pub struct LilyPadBlock;
 
 impl BlockBehaviour for LilyPadBlock {

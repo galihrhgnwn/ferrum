@@ -29,7 +29,7 @@ use ferrum_inventory::screen_handler::{
     InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
 };
 use ferrum_inventory::{Inventory, PropertyDelegate};
-use ferrum_macros::pumpkin_block;
+use ferrum_macros::ferrum_block;
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::math::vector3::Vector3;
 use ferrum_util::text::TextComponent;
@@ -114,7 +114,7 @@ const fn to_data3d(direction: BlockDirection) -> i32 {
     }
 }
 
-#[pumpkin_block("minecraft:crafter")]
+#[ferrum_block("minecraft:crafter")]
 pub struct CrafterBlock;
 
 impl CrafterBlock {

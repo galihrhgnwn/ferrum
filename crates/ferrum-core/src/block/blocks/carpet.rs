@@ -7,12 +7,12 @@ use ferrum_data::block_properties::{
     is_air,
 };
 use ferrum_data::{Block, BlockDirection, BlockStateId, HorizontalFacingExt, Mirror, Rotation};
-use ferrum_macros::{pumpkin_block, pumpkin_block_from_tag};
+use ferrum_macros::{ferrum_block, ferrum_block_from_tag};
 use ferrum_util::math::position::BlockPos;
 use ferrum_world::world::{BlockAccessor, BlockFlags};
 use rand::RngExt;
 
-#[pumpkin_block_from_tag("minecraft:wool_carpets")]
+#[ferrum_block_from_tag("minecraft:wool_carpets")]
 pub struct CarpetBlock;
 
 impl BlockBehaviour for CarpetBlock {
@@ -31,7 +31,7 @@ impl BlockBehaviour for CarpetBlock {
     }
 }
 
-#[pumpkin_block("minecraft:moss_carpet")]
+#[ferrum_block("minecraft:moss_carpet")]
 pub struct MossCarpetBlock;
 
 impl BlockBehaviour for MossCarpetBlock {
@@ -50,7 +50,7 @@ impl BlockBehaviour for MossCarpetBlock {
     }
 }
 
-#[pumpkin_block("minecraft:pale_moss_carpet")]
+#[ferrum_block("minecraft:pale_moss_carpet")]
 pub struct PaleMossCarpetBlock;
 
 impl PaleMossCarpetBlock {
