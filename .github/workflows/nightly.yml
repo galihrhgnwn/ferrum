@@ -16,12 +16,12 @@ env:
 jobs:
   check:
     name: Check for new commits
-    if: github.repository == 'Pumpkin-MC/Pumpkin'
+    if: github.repository == 'galihrhgnwn/ferrum'
     runs-on: ubuntu-slim
     outputs:
       changed: ${{ steps.check.outputs.changed }}
     steps:
-      - name: Compare master with the nightly tag
+      - name: Compare main with the nightly tag
         id: check
         run: |
           LAST=$(git ls-remote "https://github.com/${{ github.repository }}" refs/tags/nightly | cut -f1)

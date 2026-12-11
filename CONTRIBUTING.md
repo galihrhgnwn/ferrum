@@ -4,7 +4,7 @@ We appreciate your interest in contributing to Ferrum! This document outlines th
 
 ## Getting Started
 
-The easiest way to get started is by asking for help in [our Matrix space](https://matrix.to/#/#pumpkin:pumpkinmc.org) (or alternatively [our Discord server](https://discord.gg/wT8XjrjKkf)).
+The easiest way to get started is by asking for help in [our GitHub Issues](https://github.com/galihrhgnwn/ferrum/issues) (or alternatively [our Discord server](https://discord.gg/wT8XjrjKkf)).
 
 ### How to Contribute
 

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - master
+      - main
     paths:
       - ".github/workflows/sync-wit.yml"
       - "crates/ferrum-plugin-wit/**"
@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          ref: master
+          ref: main
           persist-credentials: false
 
       - name: Create bot app token
@@ -30,12 +30,12 @@ jobs:
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
-          owner: Pumpkin-MC
+          owner: galihrhgnwn
           repositories: ferrum-plugin-wit
 
       - name: Push changes to mirror
         run: |
           git subtree push \
             --prefix=crates/ferrum-plugin-wit \
-            https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/Pumpkin-MC/ferrum-plugin-wit.git \
+            https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/galihrhgnwn/ferrum-plugin-wit.git \
             master

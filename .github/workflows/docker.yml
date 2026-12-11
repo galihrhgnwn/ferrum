@@ -35,7 +35,7 @@ concurrency:
 jobs:
   docker-build-deploy:
     if: >-
-      github.repository == 'Pumpkin-MC/Pumpkin' &&
+      github.repository == 'galihrhgnwn/ferrum' &&
       (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     permissions:
       contents: read
@@ -73,18 +73,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.ferrum_tag }}" ]; then
-            PUMPKIN_TAG="${{ inputs.ferrum_tag }}"
+            FERRUM_TAG="${{ inputs.ferrum_tag }}"
           elif [ "${{ github.event_name }}" = "workflow_run" ] && [ "${{ github.event.workflow_run.name }}" = "Release" ]; then
             if [ "${{ github.event.workflow_run.event }}" = "push" ] && [ -n "${{ github.event.workflow_run.head_branch }}" ]; then
-              PUMPKIN_TAG="${{ github.event.workflow_run.head_branch }}"
+              FERRUM_TAG="${{ github.event.workflow_run.head_branch }}"
             else
-              PUMPKIN_TAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)
+              FERRUM_TAG=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)
             fi
           else
-            PUMPKIN_TAG="nightly"
+            FERRUM_TAG="nightly"
           fi
-          echo "PUMPKIN_TAG=${PUMPKIN_TAG}" >> "$GITHUB_ENV"
-          echo "ferrum_tag=${PUMPKIN_TAG}" >> "$GITHUB_OUTPUT"
+          echo "FERRUM_TAG=${FERRUM_TAG}" >> "$GITHUB_ENV"
+          echo "ferrum_tag=${FERRUM_TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
         uses: actions/checkout@v7
@@ -114,7 +114,7 @@ jobs:
           context: .
           platforms: ${{ matrix.platform }}
           build-args: |
-            PUMPKIN_TAG=${{ env.PUMPKIN_TAG }}
+            FERRUM_TAG=${{ env.FERRUM_TAG }}
           labels: ${{ steps.meta.outputs.labels }}
           tags: ${{ env.REGISTRY }}/${{ env.REGISTRY_IMAGE }}
           outputs: type=image,push-by-digest=true,name-canonical=true,push=true
@@ -135,7 +135,7 @@ jobs:
 
   merge:
     if: >-
-      github.repository == 'Pumpkin-MC/Pumpkin' &&
+      github.repository == 'galihrhgnwn/ferrum' &&
       (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     permissions:
       contents: read
@@ -152,10 +152,10 @@ jobs:
 
       - name: Set release tag
         env:
-          PUMPKIN_TAG: ${{ needs.docker-build-deploy.outputs.ferrum_tag }}
+          FERRUM_TAG: ${{ needs.docker-build-deploy.outputs.ferrum_tag }}
         run: |
-          echo "PUMPKIN_TAG=${PUMPKIN_TAG}" >> "$GITHUB_ENV"
-          echo "DOCKER_RELEASE_TAG=${PUMPKIN_TAG//+/_}" >> "$GITHUB_ENV"
+          echo "FERRUM_TAG=${FERRUM_TAG}" >> "$GITHUB_ENV"
+          echo "DOCKER_RELEASE_TAG=${FERRUM_TAG//+/_}" >> "$GITHUB_ENV"
 
       - name: Checkout
         uses: actions/checkout@v7
@@ -174,7 +174,7 @@ jobs:
         id: versions
         run: |
           VERSION=$(awk -F '"' '/^version/ {print $2}' Cargo.toml)
-          echo "PUMPKIN_VERSION=$(echo $VERSION | cut -d '+' -f 1)" >> $GITHUB_ENV
+          echo "FERRUM_VERSION=$(echo $VERSION | cut -d '+' -f 1)" >> $GITHUB_ENV
           echo "MC_VERSION=$(echo $VERSION | cut -d '+' -f 2)" >> $GITHUB_ENV
 
       - name: Login to GitHub CR
@@ -191,18 +191,18 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         env:
-          IS_RELEASE: ${{ !startsWith(env.PUMPKIN_TAG, 'nightly') && !startsWith(env.PUMPKIN_TAG, 'canary') }}
+          IS_RELEASE: ${{ !startsWith(env.FERRUM_TAG, 'nightly') && !startsWith(env.FERRUM_TAG, 'canary') }}
         with:
           images: ${{ env.REGISTRY }}/${{ env.REGISTRY_IMAGE }}
           tags: |
-            type=raw,value=master,enable=${{ env.PUMPKIN_TAG == 'nightly' }}
-            type=raw,value=nightly,enable=${{ env.PUMPKIN_TAG == 'nightly' }}
-            type=raw,value=${{ env.DOCKER_RELEASE_TAG }},enable=${{ env.PUMPKIN_TAG != 'nightly' }}
+            type=raw,value=main,enable=${{ env.FERRUM_TAG == 'nightly' }}
+            type=raw,value=nightly,enable=${{ env.FERRUM_TAG == 'nightly' }}
+            type=raw,value=${{ env.DOCKER_RELEASE_TAG }},enable=${{ env.FERRUM_TAG != 'nightly' }}
             type=raw,value=latest,enable=${{ env.IS_RELEASE == 'true' }}
             type=sha
             type=raw,value=mc${{ env.MC_VERSION }},enable=${{ env.IS_RELEASE == 'true' }}
-            type=raw,value=${{ env.PUMPKIN_VERSION }},enable=${{ env.IS_RELEASE == 'true' }}
-            type=raw,value=mc${{ env.MC_VERSION }}-${{ env.PUMPKIN_VERSION }},enable=${{ env.IS_RELEASE == 'true' }}
+            type=raw,value=${{ env.FERRUM_VERSION }},enable=${{ env.IS_RELEASE == 'true' }}
+            type=raw,value=mc${{ env.MC_VERSION }}-${{ env.FERRUM_VERSION }},enable=${{ env.IS_RELEASE == 'true' }}
 
       - name: Create manifest list and push
         working-directory: ${{ runner.temp }}/digests

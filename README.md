@@ -76,4 +76,4 @@ ferrum/
 
 ## License & Credits
 
-Ferrum is licensed under the [GNU General Public License v3.0](LICENSE). It is a fork and rebrand of [PumpkinMC](https://github.com/Pumpkin-MC/Pumpkin), which is also GPL-3.0. Full credit to the PumpkinMC team for the original implementation. Third-party assets and data licenses are documented in [assets/NOTICE.md](assets/NOTICE.md).
+Ferrum is licensed under the [GNU General Public License v3.0](LICENSE). It is a rebrand of [PumpkinMC](https://github.com/Pumpkin-MC/Pumpkin), which is also GPL-3.0. Full credit to the PumpkinMC team for the original implementation. Third-party assets and data licenses are documented in [assets/NOTICE.md](assets/NOTICE.md).

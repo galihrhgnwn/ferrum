@@ -143,7 +143,7 @@ interface server {
         used-memory: option<u64>,
         os-name: option<string>,
         os-version: option<string>,
-        pumpkin-version: string,
+        ferrum-version: string,
     }
 
     /// Snapshot of server tick timing and tick-rate state.
