@@ -276,7 +276,7 @@ mod test {
 
     #[test]
     fn apply_replacement_end() {
-        let suggestion = Suggestion::without_tooltip(StringRange::between(13, 23), "fruit.");
+        let suggestion = Suggestion::without_tooltip(StringRange::between(12, 22), "fruit.");
         assert_eq!(
             suggestion.apply("Ferrum is a vegetable."),
             "Ferrum is a fruit.".to_owned()
@@ -320,16 +320,16 @@ mod test {
     #[test]
     fn expand_both() {
         let suggestion = Suggestion::without_tooltip(
-            StringRange::at(30),
+            StringRange::at(29),
             "sheared to make a Carved Ferrum and can be ",
         );
         assert_eq!(
             suggestion.expand(
                 "A block called Ferrum can be crafted into its seeds which can be planted",
-                StringRange::between(0, 52)
+                StringRange::between(0, 51)
             ),
             Suggestion::without_tooltip(
-                StringRange::between(0, 52),
+                StringRange::between(0, 51),
                 "A block called Ferrum can be sheared to make a Carved Ferrum and can be crafted into its seeds"
             )
         );
