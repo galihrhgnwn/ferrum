@@ -2,7 +2,7 @@ FROM ubuntu:26.04
 
 ARG TARGETARCH
 ARG TARGETVARIANT
-ARG PUMPKIN_TAG=nightly
+ARG FERRUM_TAG=nightly
 ARG USE_X64_V3=auto
 
 RUN apt-get -o Acquire::Retries=3 update && \
@@ -20,26 +20,26 @@ RUN apt-get -o Acquire::Retries=3 update && \
         "arm64") BIN_ARCH="ARM64" ;; \
         *) echo "Unsupported architecture: ${TARGETARCH}" && exit 1 ;; \
     esac && \
-    if [ "${PUMPKIN_TAG}" = "latest" ]; then \
+    if [ "${FERRUM_TAG}" = "latest" ]; then \
         DOWNLOAD_URL="https://github.com/galihrhgnwn/ferrum/releases/latest/download/ferrum-${BIN_ARCH}-Linux"; \
     else \
-        DOWNLOAD_URL="https://github.com/galihrhgnwn/ferrum/releases/download/${PUMPKIN_TAG}/ferrum-${BIN_ARCH}-Linux"; \
+        DOWNLOAD_URL="https://github.com/galihrhgnwn/ferrum/releases/download/${FERRUM_TAG}/ferrum-${BIN_ARCH}-Linux"; \
     fi && \
     curl -fsSL --retry 3 "${DOWNLOAD_URL}" -o /usr/local/bin/ferrum && \
     chmod +x /usr/local/bin/ferrum && \
     apt-get purge -y --auto-remove curl && \
     rm -rf /var/lib/apt/lists/* && \
-    groupadd -g 2613 pumpkin && \
-    useradd -u 2613 -g pumpkin -m -d /ferrum pumpkin && \
-    chown -R pumpkin:pumpkin /ferrum
+    groupadd -g 2613 ferrum && \
+    useradd -u 2613 -g ferrum -m -d /ferrum ferrum && \
+    chown -R ferrum:ferrum /ferrum
 
 WORKDIR /ferrum
-USER pumpkin:pumpkin
+USER ferrum:ferrum
 
 ENV RUST_BACKTRACE=1
 EXPOSE 25565 19132 19132/udp
 
-ENTRYPOINT [ "pumpkin" ]
+ENTRYPOINT [ "ferrum" ]
 
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
     CMD nc -z 127.0.0.1 25565 || exit 1
