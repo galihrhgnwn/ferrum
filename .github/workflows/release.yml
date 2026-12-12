@@ -28,20 +28,27 @@ jobs:
         include:
           - os: ubuntu-latest
             arch: X64
+            asset: ferrum-X64-Linux
           - os: ubuntu-latest
             arch: X64-v3
             rustflags: -C target-cpu=x86-64-v3
+            asset: ferrum-X64-v3-Linux
           - os: ubuntu-26.04-arm
             arch: ARM64
+            asset: ferrum-ARM64-Linux
           - os: windows-latest
             arch: X64
+            asset: ferrum-X64-Windows.exe
           - os: windows-latest
             arch: X64-v3
             rustflags: -C target-cpu=x86-64-v3
+            asset: ferrum-X64-v3-Windows.exe
           - os: windows-11-arm
             arch: ARM64
+            asset: ferrum-ARM64-Windows.exe
           - os: macos-latest
             arch: ARM64
+            asset: ferrum-ARM64-macOS
     env:
       RUSTFLAGS: -Dwarnings ${{ matrix.rustflags }}
     steps:
@@ -64,7 +71,7 @@ jobs:
           mkdir -p dist
           EXT=""
           if [ "${{ runner.os }}" == "Windows" ]; then EXT=".exe"; fi
-          cp "target/release/ferrum$EXT" "dist/ferrum-${{ matrix.arch }}-${{ runner.os }}$EXT"
+          cp "target/release/ferrum$EXT" "dist/${{ matrix.asset }}"
 
       - name: Upload unsigned Windows executable
         if: runner.os == 'Windows'
