@@ -880,9 +880,7 @@ const fn map_named_color(
         ferrum::plugin::common::NamedColor::LightPurple => {
             ferrum_util::text::color::NamedColor::LightPurple
         }
-        ferrum::plugin::common::NamedColor::Yellow => {
-            ferrum_util::text::color::NamedColor::Yellow
-        }
+        ferrum::plugin::common::NamedColor::Yellow => ferrum_util::text::color::NamedColor::Yellow,
         ferrum::plugin::common::NamedColor::White => ferrum_util::text::color::NamedColor::White,
     }
 }
@@ -964,9 +962,7 @@ const fn map_named_color_rev(
         ferrum_util::text::color::NamedColor::LightPurple => {
             ferrum::plugin::common::NamedColor::LightPurple
         }
-        ferrum_util::text::color::NamedColor::Yellow => {
-            ferrum::plugin::common::NamedColor::Yellow
-        }
+        ferrum_util::text::color::NamedColor::Yellow => ferrum::plugin::common::NamedColor::Yellow,
         ferrum_util::text::color::NamedColor::White => ferrum::plugin::common::NamedColor::White,
     }
 }

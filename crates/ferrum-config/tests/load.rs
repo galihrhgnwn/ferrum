@@ -1,6 +1,6 @@
 use std::fs;
 
-use ferrum_config::{LoadConfiguration, FerrumConfig};
+use ferrum_config::{FerrumConfig, LoadConfiguration};
 use ferrum_util::GameMode;
 
 #[test]

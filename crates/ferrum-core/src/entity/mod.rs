@@ -16,9 +16,6 @@ use crate::{
 use arc_swap::ArcSwap;
 use bytes::BufMut;
 use crossbeam::atomic::AtomicCell;
-use living::LivingEntity;
-use player::Player;
-use projectile_deflection::ProjectileDeflection;
 use ferrum_data::BlockState;
 use ferrum_data::biome::Biome;
 use ferrum_data::block_properties::blocks_movement;
@@ -66,6 +63,9 @@ use ferrum_util::math::{
 use ferrum_util::text::TextComponent;
 use ferrum_util::text::hover::HoverEvent;
 use ferrum_util::version::JavaMinecraftVersion;
+use living::LivingEntity;
+use player::Player;
+use projectile_deflection::ProjectileDeflection;
 use std::collections::{BTreeMap, HashSet};
 use std::sync::{
     Arc, Weak,

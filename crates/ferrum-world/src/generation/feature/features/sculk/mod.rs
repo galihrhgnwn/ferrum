@@ -141,9 +141,8 @@ pub fn can_spread_from(level: &dyn SculkLevel, pos: BlockPos) -> bool {
 /// (with `can_summon` set when world-gen).
 #[must_use]
 pub fn shrieker_state(can_summon: bool) -> &'static BlockState {
-    let mut properties = ferrum_data::block_properties::SculkShriekerLikeProperties::default(
-        &Block::SCULK_SHRIEKER,
-    );
+    let mut properties =
+        ferrum_data::block_properties::SculkShriekerLikeProperties::default(&Block::SCULK_SHRIEKER);
     properties.r#can_summon = can_summon;
     BlockState::from_id(properties.to_state_id(&Block::SCULK_SHRIEKER))
 }

@@ -339,12 +339,8 @@ impl PaletteEntry {
             return self.clone();
         }
 
-        let properties = ferrum_data::transform_block_properties(
-            &self.name,
-            &self.properties,
-            rotation,
-            mirror,
-        );
+        let properties =
+            ferrum_data::transform_block_properties(&self.name, &self.properties, rotation, mirror);
 
         Self {
             name: self.name.clone(),

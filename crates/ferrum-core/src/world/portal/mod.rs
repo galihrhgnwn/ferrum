@@ -135,10 +135,12 @@ impl PortalType {
                         {
                             match player.client.as_ref() {
                                 crate::net::ClientPlatform::Java(client) => {
-                                    if let Ok(data) = client.serialize_packet(&ferrum_protocol::java::client::play::CGameEvent::new(
-                                        ferrum_protocol::java::client::play::GameEvent::WinGame,
-                                        1.0,
-                                    )) {
+                                    if let Ok(data) = client.serialize_packet(
+                                        &ferrum_protocol::java::client::play::CGameEvent::new(
+                                            ferrum_protocol::java::client::play::GameEvent::WinGame,
+                                            1.0,
+                                        ),
+                                    ) {
                                         client.try_enqueue_packet(data);
                                     }
                                 }
@@ -154,7 +156,7 @@ impl PortalType {
                                         client.try_enqueue_packet(data);
                                     }
                                 }
-                                crate::net::ClientPlatform::SimulatedPlayer(_) => {},
+                                crate::net::ClientPlatform::SimulatedPlayer(_) => {}
                             }
                         }
 

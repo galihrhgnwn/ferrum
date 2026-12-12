@@ -156,9 +156,7 @@ impl JavaClient {
 
         let rotation = match packet.data.rotation {
             ferrum_data::block_rotation::Rotation::None => TestInstanceRotation::None,
-            ferrum_data::block_rotation::Rotation::Clockwise90 => {
-                TestInstanceRotation::Clockwise90
-            }
+            ferrum_data::block_rotation::Rotation::Clockwise90 => TestInstanceRotation::Clockwise90,
             ferrum_data::block_rotation::Rotation::Rotate180 => TestInstanceRotation::Clockwise180,
             ferrum_data::block_rotation::Rotation::CounterClockwise90 => {
                 TestInstanceRotation::Counterclockwise90

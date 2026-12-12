@@ -960,10 +960,7 @@ impl<'a> Explosion<'a> {
             self.fire_block_explode_event(world, candidate_blocks)?
         };
 
-        world.emit_game_event(
-            ferrum_data::game_event::GameEvent::Explode.name(),
-            self.pos,
-        );
+        world.emit_game_event(ferrum_data::game_event::GameEvent::Explode.name(), self.pos);
         self.damage_entities(world, &chunks);
         drop(chunks);
 

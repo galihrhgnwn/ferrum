@@ -680,8 +680,7 @@ impl BiomePalette {
             Self::Homogeneous(registry_id) => BeNetworkSerialization {
                 bits_per_entry: 0,
                 palette: NetworkPalette::Single(
-                    ferrum_data::biome::Biome::from_id(*registry_id)
-                        .map_or(1, |b| b.be_network_id),
+                    ferrum_data::biome::Biome::from_id(*registry_id).map_or(1, |b| b.be_network_id),
                 ),
                 packed_data: Box::new([]),
             },

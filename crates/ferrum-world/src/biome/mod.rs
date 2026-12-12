@@ -10,12 +10,12 @@ pub mod end;
 pub mod multi_noise;
 pub mod position_finder;
 
+pub use ferrum_data::chunk::{
+    Parameter, ParameterPoint, ParameterRange, TargetPoint, quantize_coord, unquantize_coord,
+};
 pub use position_finder::{
     Climate, ClimateSampler, DistanceMetric, FittestPositionFinder, FittestPositionFinderResult,
     ParameterList, RTree, RTreeLeaf, RTreeNode, RTreeSubTree, SpawnFinder, SpawnFinderResult,
-};
-pub use ferrum_data::chunk::{
-    Parameter, ParameterPoint, ParameterRange, TargetPoint, quantize_coord, unquantize_coord,
 };
 
 #[repr(C, align(64))]

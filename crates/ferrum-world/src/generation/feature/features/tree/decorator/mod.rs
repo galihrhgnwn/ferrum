@@ -7,10 +7,10 @@ use attached_to_logs::AttachedToLogsTreeDecorator;
 use beehive::BeehiveTreeDecorator;
 use cocoa::CocoaTreeDecorator;
 use creaking_heart::CreakingHeartTreeDecorator;
+use ferrum_util::{math::position::BlockPos, random::RandomGenerator};
 use leave_vine::LeavesVineTreeDecorator;
 use pale_moss::PaleMossTreeDecorator;
 use place_on_ground::PlaceOnGroundTreeDecorator;
-use ferrum_util::{math::position::BlockPos, random::RandomGenerator};
 
 use trunk_vine::TrunkVineTreeDecorator;
 

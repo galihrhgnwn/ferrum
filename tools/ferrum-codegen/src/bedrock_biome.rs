@@ -3,8 +3,8 @@ use std::{
     io::{Cursor, Error, ErrorKind, Write},
 };
 
-use proc_macro2::{Literal, TokenStream};
 use ferrum_nbt::{NbtCompound, nbt_compress::read_gzip_compound_tag, tag::NbtTag};
+use proc_macro2::{Literal, TokenStream};
 use quote::quote;
 
 trait PacketWrite {

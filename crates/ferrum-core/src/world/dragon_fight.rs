@@ -146,7 +146,9 @@ impl DragonFight {
 
     #[must_use]
     pub fn get_spikes() -> [EndSpike; 10] {
-        ferrum_world::generation::feature::features::end_spike::EndSpikeFeature::get_spikes_for_seed(0)
+        ferrum_world::generation::feature::features::end_spike::EndSpikeFeature::get_spikes_for_seed(
+            0,
+        )
     }
 
     // ── Main tick ─────────────────────────────────────────────────────────────

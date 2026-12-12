@@ -1,6 +1,5 @@
 use crate::chunk::format::LightContainer;
 use crate::tick::scheduler::ChunkTickScheduler;
-use palette::{BiomePalette, BlockPalette, has_random_ticking_fluid};
 use ferrum_data::block_properties::{blocks_movement, has_random_ticks, is_air};
 use ferrum_data::chunk::ChunkStatus;
 use ferrum_data::fluid::Fluid;
@@ -8,6 +7,7 @@ use ferrum_data::tag::Block::MINECRAFT_LEAVES;
 use ferrum_data::{Block, BlockState, BlockStateId};
 use ferrum_nbt::compound::NbtCompound;
 use ferrum_util::math::position::BlockPos;
+use palette::{BiomePalette, BlockPalette, has_random_ticking_fluid};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 use std::sync::RwLock;

@@ -276,15 +276,13 @@ fn trigger_item_used_on_block_advancement(
     block: &Block,
     used_item: &ItemStack,
 ) {
-    let state = ferrum_data::block_properties::CopperBulbLikeProperties::handles_block_id(
-        block.id,
-    )
-    .then(|| {
-        let props = ferrum_data::block_properties::CopperBulbLikeProperties::from_state_id(
-            world.get_block_state(position).id,
-        );
-        ("lit".to_string(), props.r#lit.to_string())
-    });
+    let state = ferrum_data::block_properties::CopperBulbLikeProperties::handles_block_id(block.id)
+        .then(|| {
+            let props = ferrum_data::block_properties::CopperBulbLikeProperties::from_state_id(
+                world.get_block_state(position).id,
+            );
+            ("lit".to_string(), props.r#lit.to_string())
+        });
     let is_smokey = crate::block::blocks::campfire::CampfireBlock::is_smokey_pos(world, position);
     let biome = Some(world.get_biome(position).registry_id.to_string());
 

@@ -434,14 +434,14 @@ mod tests {
     #[test]
     fn validates_structure_data_version() {
         let bytes = include_bytes!(
-            "../../../../assets/tests/datapacks/pumpkin-unit-test/data/ferrum/structure/summon_cat.nbt"
+            "../../../../assets/tests/datapacks/pumpkin-unit-test/data/pumpkin/structure/summon_cat.nbt"
         );
         let mut structure = read_gzip_compound_tag(Cursor::new(bytes))
             .expect("test structure should contain valid NBT");
         assert!(GameTestStructureTemplate::from_nbt(&structure).is_ok());
 
         let creeper_bytes = include_bytes!(
-            "../../../../assets/tests/datapacks/pumpkin-unit-test/data/ferrum/structure/creeper_should_run_from_cat.nbt"
+            "../../../../assets/tests/datapacks/pumpkin-unit-test/data/pumpkin/structure/creeper_should_run_from_cat.nbt"
         );
         let creeper_structure = read_gzip_compound_tag(Cursor::new(creeper_bytes))
             .expect("creeper structure should contain valid NBT");

@@ -183,11 +183,7 @@ impl EndSpikeFeature {
         }
 
         chunk.set_block_state(
-            &ferrum_util::math::vector3::Vector3::new(
-                spike.center_x,
-                spike.height,
-                spike.center_z,
-            ),
+            &ferrum_util::math::vector3::Vector3::new(spike.center_x, spike.height, spike.center_z),
             Block::BEDROCK.default_state,
         );
         chunk.set_block_state(

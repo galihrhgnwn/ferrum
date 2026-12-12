@@ -232,15 +232,11 @@ impl EntityBase for AreaEffectCloudEntity {
             }
         };
 
-        self.entity.set_synced_data(
-            ferrum_data::tracked_data::area_effect_cloud::PARTICLE,
-            meta,
-        );
+        self.entity
+            .set_synced_data(ferrum_data::tracked_data::area_effect_cloud::PARTICLE, meta);
 
-        self.entity.set_synced_data(
-            ferrum_data::tracked_data::area_effect_cloud::RADIUS,
-            radius,
-        );
+        self.entity
+            .set_synced_data(ferrum_data::tracked_data::area_effect_cloud::RADIUS, radius);
 
         // Initial waiting flag
         let wait_time = *self
@@ -287,10 +283,8 @@ impl EntityBase for AreaEffectCloudEntity {
 
         // When the waiting period ends, notify clients so they render full particles
         if age == wait_time && wait_time > 0 {
-            self.entity.set_synced_data(
-                ferrum_data::tracked_data::area_effect_cloud::WAITING,
-                false,
-            );
+            self.entity
+                .set_synced_data(ferrum_data::tracked_data::area_effect_cloud::WAITING, false);
         }
 
         if age < wait_time {
@@ -410,8 +404,7 @@ impl EntityBase for AreaEffectCloudEntity {
             if let Some(living_ref) = cand_clone.get_living_entity() {
                 for (eff, _, _, _, _, _) in &effs_clone {
                     // Instant effects always apply
-                    let is_instant = eff.id
-                        == ferrum_data::effect::StatusEffect::INSTANT_DAMAGE.id
+                    let is_instant = eff.id == ferrum_data::effect::StatusEffect::INSTANT_DAMAGE.id
                         || eff.id == ferrum_data::effect::StatusEffect::INSTANT_HEALTH.id;
                     if is_instant {
                         will_apply = true;

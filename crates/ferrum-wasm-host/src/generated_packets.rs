@@ -285,9 +285,7 @@ pub fn serialize_java_packet(
         }
         ClientboundPacket::CDebugBlockValue(data) => {
             let p = ferrum_protocol::java::client::play::CDebugBlockValue {
-                pos: ferrum_util::math::position::BlockPos::new(
-                    data.pos.0, data.pos.1, data.pos.2,
-                ),
+                pos: ferrum_util::math::position::BlockPos::new(data.pos.0, data.pos.1, data.pos.2),
                 name: &data.name,
                 value: &data.value,
             };
@@ -407,9 +405,7 @@ pub fn serialize_java_packet(
         }
         ClientboundPacket::CGameTestHighlightPos(data) => {
             let p = ferrum_protocol::java::client::play::CGameTestHighlightPos {
-                pos: ferrum_util::math::position::BlockPos::new(
-                    data.pos.0, data.pos.1, data.pos.2,
-                ),
+                pos: ferrum_util::math::position::BlockPos::new(data.pos.0, data.pos.1, data.pos.2),
                 color: data.color.try_into().unwrap(),
                 label: &data.label,
                 duration_ms: data.duration_ms.try_into().unwrap(),
@@ -1270,9 +1266,7 @@ pub fn deserialize_java_serverbound_packet(
                     },
                 ))
             }
-            id if id
-                == ferrum_protocol::java::server::play::SCommandSuggestion::to_id(version) =>
-            {
+            id if id == ferrum_protocol::java::server::play::SCommandSuggestion::to_id(version) => {
                 use ferrum_protocol::ServerPacket;
                 let p = <ferrum_protocol::java::server::play::SCommandSuggestion as ferrum_protocol::ServerPacket>::read(&mut payload, &version).ok()?;
                 Some(ServerboundPacket::SCommandSuggestion(
@@ -1408,9 +1402,7 @@ pub fn deserialize_java_serverbound_packet(
                     },
                 ))
             }
-            id if id
-                == ferrum_protocol::java::server::play::SPickItemFromBlock::to_id(version) =>
-            {
+            id if id == ferrum_protocol::java::server::play::SPickItemFromBlock::to_id(version) => {
                 use ferrum_protocol::ServerPacket;
                 let p = <ferrum_protocol::java::server::play::SPickItemFromBlock as ferrum_protocol::ServerPacket>::read(&mut payload, &version).ok()?;
                 Some(ServerboundPacket::SPickItemFromBlock(
@@ -1492,9 +1484,7 @@ pub fn deserialize_java_serverbound_packet(
                 ))
             }
             id if id
-                == ferrum_protocol::java::server::play::SPlayerPositionRotation::to_id(
-                    version,
-                ) =>
+                == ferrum_protocol::java::server::play::SPlayerPositionRotation::to_id(version) =>
             {
                 use ferrum_protocol::ServerPacket;
                 let p = <ferrum_protocol::java::server::play::SPlayerPositionRotation as ferrum_protocol::ServerPacket>::read(&mut payload, &version).ok()?;
@@ -1668,9 +1658,7 @@ pub fn deserialize_java_serverbound_packet(
                     },
                 ))
             }
-            id if id
-                == ferrum_protocol::java::server::play::SSetStructureBlock::to_id(version) =>
-            {
+            id if id == ferrum_protocol::java::server::play::SSetStructureBlock::to_id(version) => {
                 use ferrum_protocol::ServerPacket;
                 let p = <ferrum_protocol::java::server::play::SSetStructureBlock as ferrum_protocol::ServerPacket>::read(&mut payload, &version).ok()?;
                 Some(ServerboundPacket::SSetStructureBlock(
@@ -1918,13 +1906,11 @@ impl ToWitClientboundJava for ferrum_protocol::java::client::play::CSetBlockDest
 
 impl ToWitClientboundJava for ferrum_protocol::java::client::play::CBlockEntityData {
     fn to_wit(&self) -> ClientboundPacket {
-        ClientboundPacket::CBlockEntityData(
-            crate::ferrum::plugin::java_packets::CBlockEntityData {
-                location: (self.location.0.x, self.location.0.y, self.location.0.z),
-                r_type: self.r#type.0.try_into().unwrap(),
-                nbt_data: self.nbt_data.to_vec(),
-            },
-        )
+        ClientboundPacket::CBlockEntityData(crate::ferrum::plugin::java_packets::CBlockEntityData {
+            location: (self.location.0.x, self.location.0.y, self.location.0.z),
+            r_type: self.r#type.0.try_into().unwrap(),
+            nbt_data: self.nbt_data.to_vec(),
+        })
     }
 }
 
@@ -2031,13 +2017,11 @@ impl ToWitClientboundJava for ferrum_protocol::java::client::play::CCustomPayloa
 
 impl ToWitClientboundJava for ferrum_protocol::java::client::play::CDebugBlockValue<'_> {
     fn to_wit(&self) -> ClientboundPacket {
-        ClientboundPacket::CDebugBlockValue(
-            crate::ferrum::plugin::java_packets::CDebugBlockValue {
-                pos: (self.pos.0.x, self.pos.0.y, self.pos.0.z),
-                name: self.name.to_string(),
-                value: self.value.to_string(),
-            },
-        )
+        ClientboundPacket::CDebugBlockValue(crate::ferrum::plugin::java_packets::CDebugBlockValue {
+            pos: (self.pos.0.x, self.pos.0.y, self.pos.0.z),
+            name: self.name.to_string(),
+            value: self.value.to_string(),
+        })
     }
 }
 
@@ -2092,12 +2076,10 @@ impl ToWitClientboundJava for ferrum_protocol::java::client::play::CDisplayObjec
 
 impl ToWitClientboundJava for ferrum_protocol::java::client::play::CEntityAnimation {
     fn to_wit(&self) -> ClientboundPacket {
-        ClientboundPacket::CEntityAnimation(
-            crate::ferrum::plugin::java_packets::CEntityAnimation {
-                entity_id: self.entity_id.0.try_into().unwrap(),
-                animation: self.animation.try_into().unwrap(),
-            },
-        )
+        ClientboundPacket::CEntityAnimation(crate::ferrum::plugin::java_packets::CEntityAnimation {
+            entity_id: self.entity_id.0.try_into().unwrap(),
+            animation: self.animation.try_into().unwrap(),
+        })
     }
 }
 
@@ -2242,13 +2224,11 @@ impl ToWitClientboundJava for ferrum_protocol::java::client::play::COpenBook {
 
 impl ToWitClientboundJava for ferrum_protocol::java::client::play::COpenMountScreen {
     fn to_wit(&self) -> ClientboundPacket {
-        ClientboundPacket::COpenMountScreen(
-            crate::ferrum::plugin::java_packets::COpenMountScreen {
-                window_id: self.window_id.try_into().unwrap(),
-                slot_count: self.slot_count.0.try_into().unwrap(),
-                entity_id: self.entity_id.try_into().unwrap(),
-            },
-        )
+        ClientboundPacket::COpenMountScreen(crate::ferrum::plugin::java_packets::COpenMountScreen {
+            window_id: self.window_id.try_into().unwrap(),
+            slot_count: self.slot_count.0.try_into().unwrap(),
+            entity_id: self.entity_id.try_into().unwrap(),
+        })
     }
 }
 
@@ -2319,13 +2299,11 @@ impl ToWitClientboundJava for ferrum_protocol::java::client::play::CPlaceGhostRe
 
 impl ToWitClientboundJava for ferrum_protocol::java::client::play::CPlayerAbilities {
     fn to_wit(&self) -> ClientboundPacket {
-        ClientboundPacket::CPlayerAbilities(
-            crate::ferrum::plugin::java_packets::CPlayerAbilities {
-                flags: self.flags,
-                flying_speed: self.flying_speed.try_into().unwrap(),
-                field_of_view: self.field_of_view.try_into().unwrap(),
-            },
-        )
+        ClientboundPacket::CPlayerAbilities(crate::ferrum::plugin::java_packets::CPlayerAbilities {
+            flags: self.flags,
+            flying_speed: self.flying_speed.try_into().unwrap(),
+            field_of_view: self.field_of_view.try_into().unwrap(),
+        })
     }
 }
 
@@ -2378,14 +2356,12 @@ impl ToWitClientboundJava for ferrum_protocol::java::client::play::CPostEffects<
 
 impl ToWitClientboundJava for ferrum_protocol::java::client::play::CProjectilePower {
     fn to_wit(&self) -> ClientboundPacket {
-        ClientboundPacket::CProjectilePower(
-            crate::ferrum::plugin::java_packets::CProjectilePower {
-                entity_id: self.entity_id.0.try_into().unwrap(),
-                x_power: self.x_power.try_into().unwrap(),
-                y_power: self.y_power.try_into().unwrap(),
-                z_power: self.z_power.try_into().unwrap(),
-            },
-        )
+        ClientboundPacket::CProjectilePower(crate::ferrum::plugin::java_packets::CProjectilePower {
+            entity_id: self.entity_id.0.try_into().unwrap(),
+            x_power: self.x_power.try_into().unwrap(),
+            y_power: self.y_power.try_into().unwrap(),
+            z_power: self.z_power.try_into().unwrap(),
+        })
     }
 }
 
@@ -2426,23 +2402,19 @@ impl ToWitClientboundJava for ferrum_protocol::java::client::play::CRemoveEntiti
 
 impl ToWitClientboundJava for ferrum_protocol::java::client::play::CRemoveMobEffect {
     fn to_wit(&self) -> ClientboundPacket {
-        ClientboundPacket::CRemoveMobEffect(
-            crate::ferrum::plugin::java_packets::CRemoveMobEffect {
-                entity_id: self.entity_id.0.try_into().unwrap(),
-                effect_id: self.effect_id.0.try_into().unwrap(),
-            },
-        )
+        ClientboundPacket::CRemoveMobEffect(crate::ferrum::plugin::java_packets::CRemoveMobEffect {
+            entity_id: self.entity_id.0.try_into().unwrap(),
+            effect_id: self.effect_id.0.try_into().unwrap(),
+        })
     }
 }
 
 impl ToWitClientboundJava for ferrum_protocol::java::client::play::CSetBorderCenter {
     fn to_wit(&self) -> ClientboundPacket {
-        ClientboundPacket::CSetBorderCenter(
-            crate::ferrum::plugin::java_packets::CSetBorderCenter {
-                x: self.x.try_into().unwrap(),
-                z: self.z.try_into().unwrap(),
-            },
-        )
+        ClientboundPacket::CSetBorderCenter(crate::ferrum::plugin::java_packets::CSetBorderCenter {
+            x: self.x.try_into().unwrap(),
+            z: self.z.try_into().unwrap(),
+        })
     }
 }
 
@@ -2686,13 +2658,11 @@ impl ToWitClientboundJava for ferrum_protocol::java::client::play::CUnloadChunk 
 
 impl ToWitClientboundJava for ferrum_protocol::java::client::play::CUpdateEntityPos {
     fn to_wit(&self) -> ClientboundPacket {
-        ClientboundPacket::CUpdateEntityPos(
-            crate::ferrum::plugin::java_packets::CUpdateEntityPos {
-                entity_id: self.entity_id.0.try_into().unwrap(),
-                delta: (self.delta.x as _, self.delta.y as _, self.delta.z as _),
-                on_ground: self.on_ground.try_into().unwrap(),
-            },
-        )
+        ClientboundPacket::CUpdateEntityPos(crate::ferrum::plugin::java_packets::CUpdateEntityPos {
+            entity_id: self.entity_id.0.try_into().unwrap(),
+            delta: (self.delta.x as _, self.delta.y as _, self.delta.z as _),
+            on_ground: self.on_ground.try_into().unwrap(),
+        })
     }
 }
 
@@ -2712,28 +2682,24 @@ impl ToWitClientboundJava for ferrum_protocol::java::client::play::CUpdateEntity
 
 impl ToWitClientboundJava for ferrum_protocol::java::client::play::CUpdateEntityRot {
     fn to_wit(&self) -> ClientboundPacket {
-        ClientboundPacket::CUpdateEntityRot(
-            crate::ferrum::plugin::java_packets::CUpdateEntityRot {
-                entity_id: self.entity_id.0.try_into().unwrap(),
-                yaw: self.yaw.try_into().unwrap(),
-                pitch: self.pitch.try_into().unwrap(),
-                on_ground: self.on_ground.try_into().unwrap(),
-            },
-        )
+        ClientboundPacket::CUpdateEntityRot(crate::ferrum::plugin::java_packets::CUpdateEntityRot {
+            entity_id: self.entity_id.0.try_into().unwrap(),
+            yaw: self.yaw.try_into().unwrap(),
+            pitch: self.pitch.try_into().unwrap(),
+            on_ground: self.on_ground.try_into().unwrap(),
+        })
     }
 }
 
 impl ToWitClientboundJava for ferrum_protocol::java::client::play::CUpdateMobEffect {
     fn to_wit(&self) -> ClientboundPacket {
-        ClientboundPacket::CUpdateMobEffect(
-            crate::ferrum::plugin::java_packets::CUpdateMobEffect {
-                entity_id: self.entity_id.0.try_into().unwrap(),
-                effect_id: self.effect_id.0.try_into().unwrap(),
-                amplifier: self.amplifier.0.try_into().unwrap(),
-                duration: self.duration.0.try_into().unwrap(),
-                flags: self.flags,
-            },
-        )
+        ClientboundPacket::CUpdateMobEffect(crate::ferrum::plugin::java_packets::CUpdateMobEffect {
+            entity_id: self.entity_id.0.try_into().unwrap(),
+            effect_id: self.effect_id.0.try_into().unwrap(),
+            amplifier: self.amplifier.0.try_into().unwrap(),
+            duration: self.duration.0.try_into().unwrap(),
+            flags: self.flags,
+        })
     }
 }
 
@@ -2794,8 +2760,7 @@ pub fn clientbound_java_any_to_wit(any: &dyn Any) -> Option<ClientboundPacket> {
     if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::config::CPluginMessage>() {
         return Some(p.to_wit());
     }
-    if let Some(p) =
-        any.downcast_ref::<ferrum_protocol::java::client::config::CConfigPostEffects>()
+    if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::config::CConfigPostEffects>()
     {
         return Some(p.to_wit());
     }
@@ -2805,8 +2770,7 @@ pub fn clientbound_java_any_to_wit(any: &dyn Any) -> Option<ClientboundPacket> {
     if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::login::CLoginDisconnect>() {
         return Some(p.to_wit());
     }
-    if let Some(p) =
-        any.downcast_ref::<ferrum_protocol::java::client::login::CLoginPluginRequest>()
+    if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::login::CLoginPluginRequest>()
     {
         return Some(p.to_wit());
     }
@@ -2885,8 +2849,7 @@ pub fn clientbound_java_any_to_wit(any: &dyn Any) -> Option<ClientboundPacket> {
     if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CEntityAnimation>() {
         return Some(p.to_wit());
     }
-    if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CSetEntityMetadata>()
-    {
+    if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CSetEntityMetadata>() {
         return Some(p.to_wit());
     }
     if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CEntityStatus>() {
@@ -2959,8 +2922,7 @@ pub fn clientbound_java_any_to_wit(any: &dyn Any) -> Option<ClientboundPacket> {
     if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CPlayerRotation>() {
         return Some(p.to_wit());
     }
-    if let Some(p) =
-        any.downcast_ref::<ferrum_protocol::java::client::play::CPlayerSpawnPosition>()
+    if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CPlayerSpawnPosition>()
     {
         return Some(p.to_wit());
     }
@@ -2986,8 +2948,7 @@ pub fn clientbound_java_any_to_wit(any: &dyn Any) -> Option<ClientboundPacket> {
     if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CSetBorderCenter>() {
         return Some(p.to_wit());
     }
-    if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CSetBorderLerpSize>()
-    {
+    if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CSetBorderLerpSize>() {
         return Some(p.to_wit());
     }
     if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CSetBorderSize>() {
@@ -3006,8 +2967,7 @@ pub fn clientbound_java_any_to_wit(any: &dyn Any) -> Option<ClientboundPacket> {
     if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CSetCamera>() {
         return Some(p.to_wit());
     }
-    if let Some(p) =
-        any.downcast_ref::<ferrum_protocol::java::client::play::CSetChunkCacheRadius>()
+    if let Some(p) = any.downcast_ref::<ferrum_protocol::java::client::play::CSetChunkCacheRadius>()
     {
         return Some(p.to_wit());
     }
@@ -3640,14 +3600,12 @@ impl ToWitClientboundBedrock for ferrum_protocol::bedrock::client::CChunkRadiusU
 
 impl ToWitClientboundBedrock for ferrum_protocol::bedrock::client::CContainerOpen {
     fn to_wit(&self) -> BClientboundPacket {
-        BClientboundPacket::CContainerOpen(
-            crate::ferrum::plugin::bedrock_packets::CContainerOpen {
-                container_id: self.container_id.try_into().unwrap(),
-                container_type: self.container_type.try_into().unwrap(),
-                position: (self.position.0.x, self.position.0.y, self.position.0.z),
-                target_entity_id: self.target_entity_id.0.try_into().unwrap(),
-            },
-        )
+        BClientboundPacket::CContainerOpen(crate::ferrum::plugin::bedrock_packets::CContainerOpen {
+            container_id: self.container_id.try_into().unwrap(),
+            container_type: self.container_type.try_into().unwrap(),
+            position: (self.position.0.x, self.position.0.y, self.position.0.z),
+            target_entity_id: self.target_entity_id.0.try_into().unwrap(),
+        })
     }
 }
 
@@ -3876,11 +3834,9 @@ impl ToWitClientboundBedrock for ferrum_protocol::bedrock::client::CSetActorMoti
 
 impl ToWitClientboundBedrock for ferrum_protocol::bedrock::client::CSetDifficulty {
     fn to_wit(&self) -> BClientboundPacket {
-        BClientboundPacket::CSetDifficulty(
-            crate::ferrum::plugin::bedrock_packets::CSetDifficulty {
-                difficulty: self.difficulty.0.try_into().unwrap(),
-            },
-        )
+        BClientboundPacket::CSetDifficulty(crate::ferrum::plugin::bedrock_packets::CSetDifficulty {
+            difficulty: self.difficulty.0.try_into().unwrap(),
+        })
     }
 }
 
@@ -3937,12 +3893,10 @@ impl ToWitClientboundBedrock for ferrum_protocol::bedrock::client::CStonecutterS
 
 impl ToWitClientboundBedrock for ferrum_protocol::bedrock::client::CTakeItemActor {
     fn to_wit(&self) -> BClientboundPacket {
-        BClientboundPacket::CTakeItemActor(
-            crate::ferrum::plugin::bedrock_packets::CTakeItemActor {
-                item_runtime_id: self.item_runtime_id.0.try_into().unwrap(),
-                actor_runtime_id: self.actor_runtime_id.0.try_into().unwrap(),
-            },
-        )
+        BClientboundPacket::CTakeItemActor(crate::ferrum::plugin::bedrock_packets::CTakeItemActor {
+            item_runtime_id: self.item_runtime_id.0.try_into().unwrap(),
+            actor_runtime_id: self.actor_runtime_id.0.try_into().unwrap(),
+        })
     }
 }
 
@@ -4045,8 +3999,7 @@ pub fn clientbound_bedrock_any_to_wit(any: &dyn Any) -> Option<BClientboundPacke
     if let Some(p) = any.downcast_ref::<ferrum_protocol::bedrock::client::CShowCredits>() {
         return Some(p.to_wit());
     }
-    if let Some(p) = any.downcast_ref::<ferrum_protocol::bedrock::client::CStonecutterSetRecipe>()
-    {
+    if let Some(p) = any.downcast_ref::<ferrum_protocol::bedrock::client::CStonecutterSetRecipe>() {
         return Some(p.to_wit());
     }
     if let Some(p) = any.downcast_ref::<ferrum_protocol::bedrock::client::CTakeItemActor>() {

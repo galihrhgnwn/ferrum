@@ -2,7 +2,7 @@ services:
   ferrum:
     # Make sure to change the tag to the ferrum version you want to use.
     # https://github.com/galihrhgnwn/ferrum/pkgs/container/ferrum/versions?filters%5Bversion_type%5D=tagged
-    #image: ghcr.io/ferrum-mc/ferrum:master
+    #image: ghcr.io/galihrhgnwn/ferrum:main
     build: .
     ports:
       - "25565:25565"

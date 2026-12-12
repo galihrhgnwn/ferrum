@@ -2,9 +2,9 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
+use ferrum_util::math::float_provider::FloatProvider;
 use heck::{ToPascalCase, ToShoutySnakeCase};
 use proc_macro2::TokenStream;
-use ferrum_util::math::float_provider::FloatProvider;
 use quote::{format_ident, quote};
 use serde::Deserialize;
 

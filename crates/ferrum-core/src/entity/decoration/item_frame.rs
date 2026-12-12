@@ -128,10 +128,8 @@ impl ItemFrameEntity {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner) = item_stack;
 
-        self.entity.set_synced_data(
-            ferrum_data::tracked_data::item_frame::ITEM,
-            item_serializer,
-        );
+        self.entity
+            .set_synced_data(ferrum_data::tracked_data::item_frame::ITEM, item_serializer);
 
         if play_sound {
             self.entity.play_sound(self.get_add_item_sound());
@@ -238,10 +236,8 @@ impl ItemFrameEntity {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner) = ItemStack::EMPTY.clone();
         let item_serializer = ItemStackSerializer::from(ItemStack::EMPTY.clone());
-        self.entity.set_synced_data(
-            ferrum_data::tracked_data::item_frame::ITEM,
-            item_serializer,
-        );
+        self.entity
+            .set_synced_data(ferrum_data::tracked_data::item_frame::ITEM, item_serializer);
 
         let is_creative_player = caused_by.is_some_and(|s| {
             s.cast_any()
@@ -333,10 +329,8 @@ impl EntityBase for ItemFrameEntity {
         );
         let rotation = self.get_rotation() as i32;
 
-        self.entity.set_synced_data(
-            ferrum_data::tracked_data::item_frame::ITEM,
-            item_serializer,
-        );
+        self.entity
+            .set_synced_data(ferrum_data::tracked_data::item_frame::ITEM, item_serializer);
         self.entity
             .set_synced_data(ferrum_data::tracked_data::item_frame::ROTATION, rotation);
     }
@@ -357,10 +351,7 @@ impl EntityBase for ItemFrameEntity {
         let rotation = self.get_rotation() as i32;
 
         let mut data = Vec::new();
-        let meta_item = Metadata::new(
-            ferrum_data::tracked_data::item_frame::ITEM,
-            item_serializer,
-        );
+        let meta_item = Metadata::new(ferrum_data::tracked_data::item_frame::ITEM, item_serializer);
         let meta_rot = Metadata::new(ferrum_data::tracked_data::item_frame::ROTATION, rotation);
 
         if meta_item.write(&mut data, &ver).is_ok() && meta_rot.write(&mut data, &ver).is_ok() {

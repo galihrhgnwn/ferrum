@@ -7,7 +7,6 @@ use wasmtime::component::{Accessor, HasSelf, Resource};
 
 use ferrum_util::math::vector3::Vector3;
 
-use crate::{plugin::WasmPlugin, state::PluginHostState};
 use crate::{
     ferrum::plugin::{
         common::Position,
@@ -25,6 +24,7 @@ use crate::{
     },
     uuid::UuidExt,
 };
+use crate::{plugin::WasmPlugin, state::PluginHostState};
 use ferrum_core::entity::ai::goal::Goal;
 use ferrum_core::entity::mob::Mob as InternalMob;
 use ferrum_core::entity::passive::tamable::TamableAnimal;
@@ -369,8 +369,7 @@ impl HostMob for PluginHostState {
                 crate::ferrum::plugin::world::BuiltinAiGoal::LookAround => {
                     mob_entity.add_goal(
                         priority,
-                        ferrum_core::entity::ai::goal::look_around::RandomLookAroundGoal::default(
-                        ),
+                        ferrum_core::entity::ai::goal::look_around::RandomLookAroundGoal::default(),
                     );
                 }
                 crate::ferrum::plugin::world::BuiltinAiGoal::EscapeDanger(speed) => {
@@ -776,9 +775,8 @@ impl HostMob for PluginHostState {
                         vdata.profession = ferrum_protocol::codec::var_int::VarInt(
                             from_wit_villager_profession(villager_data.profession) as i32,
                         );
-                        vdata.level = ferrum_protocol::codec::var_int::VarInt(i32::from(
-                            villager_data.level,
-                        ));
+                        vdata.level =
+                            ferrum_protocol::codec::var_int::VarInt(i32::from(villager_data.level));
                     };
                     villager.xp.store(
                         villager_data.experience as i32,

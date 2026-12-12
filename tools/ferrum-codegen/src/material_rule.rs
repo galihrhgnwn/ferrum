@@ -355,9 +355,9 @@ impl ToTokens for MaterialConditionStruct {
                     "ceiling" => quote!(
                         ferrum_util::math::vertical_surface_type::VerticalSurfaceType::Ceiling
                     ),
-                    "floor" => quote!(
-                        ferrum_util::math::vertical_surface_type::VerticalSurfaceType::Floor
-                    ),
+                    "floor" => {
+                        quote!(ferrum_util::math::vertical_surface_type::VerticalSurfaceType::Floor)
+                    }
                     _ => quote!(panic!("Unknown surface type")),
                 };
 

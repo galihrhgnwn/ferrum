@@ -804,10 +804,11 @@ impl ferrum::plugin::server::HostOpManager for PluginHostState {
         let server = self.require_server()?;
         let uuid = WitUuid::from_wit(&id);
         let ops = server.data.operator_config.read_ignore_poison();
-        Ok(ops.get_entry(&uuid).map_or(
-            ferrum::plugin::permission::PermissionLevel::Zero,
-            |entry| to_wit_permission_level(entry.level),
-        ))
+        Ok(ops
+            .get_entry(&uuid)
+            .map_or(ferrum::plugin::permission::PermissionLevel::Zero, |entry| {
+                to_wit_permission_level(entry.level)
+            }))
     }
 
     fn list_ops(&mut self, _res: Resource<WitOpManager>) -> wasmtime::Result<Vec<OpEntry>> {
@@ -1100,9 +1101,7 @@ impl ferrum::plugin::server::HostBanManager for PluginHostState {
     }
 }
 
-impl ferrum::plugin::server::HostBanManagerWithStore<PluginHostState>
-    for HasSelf<PluginHostState>
-{
+impl ferrum::plugin::server::HostBanManagerWithStore<PluginHostState> for HasSelf<PluginHostState> {
     async fn ban_player(
         accessor: &Accessor<PluginHostState, Self>,
         _res: Resource<WitBanManager>,

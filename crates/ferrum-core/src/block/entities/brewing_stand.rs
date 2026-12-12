@@ -832,7 +832,12 @@ impl crate::block::entities::BlockEntity for BrewingStandBlockEntity {
         if let Ok(items_guard) = self.items.try_read() {
             for (i, slot) in items_guard.iter().take(3).enumerate() {
                 // Consider a potion slot "present" when it has an item and a PotionContents component or is a glass bottle
-                current[i] = !slot.is_empty() && (slot.get_data_component::<ferrum_data::data_component_impl::PotionContentsImpl>().is_some() || slot.get_item().id == Item::GLASS_BOTTLE.id);
+                current[i] = !slot.is_empty()
+                    && (slot
+                        .get_data_component::<ferrum_data::data_component_impl::PotionContentsImpl>(
+                        )
+                        .is_some()
+                        || slot.get_item().id == Item::GLASS_BOTTLE.id);
             }
         }
 
@@ -852,9 +857,8 @@ impl crate::block::entities::BlockEntity for BrewingStandBlockEntity {
             // Update the block state properties for the brewing stand to reflect bottle presence
             let (block, state) = world.get_block_and_state(&self.position);
             // Use generated block properties helper to produce a new state id with the bits set
-            if ferrum_data::block_properties::BrewingStandLikeProperties::handles_block_id(
-                block.id,
-            ) {
+            if ferrum_data::block_properties::BrewingStandLikeProperties::handles_block_id(block.id)
+            {
                 let mut props =
                     ferrum_data::block_properties::BrewingStandLikeProperties::from_state_id(
                         state.id,

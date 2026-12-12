@@ -134,9 +134,7 @@ pub fn main() {
 
     let mc_data_dir = std::path::Path::new("../../assets/datapack/data/minecraft");
     if !mc_data_dir.is_dir() {
-        println!(
-            "Vanilla datapack missing. Triggering ferrum-data build script to download it..."
-        );
+        println!("Vanilla datapack missing. Triggering ferrum-data build script to download it...");
         let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".to_string());
         let status = Command::new(cargo)
             .args(["check", "-p", "ferrum-data"])

@@ -66,9 +66,7 @@ pub const fn from_wasm_status_effect_type(
         status_effect::StatusEffectType::Saturation => {
             ferrum_data::status_effect::EffectType::Saturation
         }
-        status_effect::StatusEffectType::Glowing => {
-            ferrum_data::status_effect::EffectType::Glowing
-        }
+        status_effect::StatusEffectType::Glowing => ferrum_data::status_effect::EffectType::Glowing,
         status_effect::StatusEffectType::Levitation => {
             ferrum_data::status_effect::EffectType::Levitation
         }
@@ -83,9 +81,7 @@ pub const fn from_wasm_status_effect_type(
         status_effect::StatusEffectType::DolphinsGrace => {
             ferrum_data::status_effect::EffectType::DolphinsGrace
         }
-        status_effect::StatusEffectType::BadOmen => {
-            ferrum_data::status_effect::EffectType::BadOmen
-        }
+        status_effect::StatusEffectType::BadOmen => ferrum_data::status_effect::EffectType::BadOmen,
         status_effect::StatusEffectType::HeroOfTheVillage => {
             ferrum_data::status_effect::EffectType::HeroOfTheVillage
         }
@@ -101,9 +97,7 @@ pub const fn from_wasm_status_effect_type(
         status_effect::StatusEffectType::WindCharged => {
             ferrum_data::status_effect::EffectType::WindCharged
         }
-        status_effect::StatusEffectType::Weaving => {
-            ferrum_data::status_effect::EffectType::Weaving
-        }
+        status_effect::StatusEffectType::Weaving => ferrum_data::status_effect::EffectType::Weaving,
         status_effect::StatusEffectType::Oozing => ferrum_data::status_effect::EffectType::Oozing,
         status_effect::StatusEffectType::Infested => {
             ferrum_data::status_effect::EffectType::Infested
@@ -174,9 +168,7 @@ pub const fn to_wasm_status_effect_type(
         ferrum_data::status_effect::EffectType::Saturation => {
             status_effect::StatusEffectType::Saturation
         }
-        ferrum_data::status_effect::EffectType::Glowing => {
-            status_effect::StatusEffectType::Glowing
-        }
+        ferrum_data::status_effect::EffectType::Glowing => status_effect::StatusEffectType::Glowing,
         ferrum_data::status_effect::EffectType::Levitation => {
             status_effect::StatusEffectType::Levitation
         }
@@ -191,9 +183,7 @@ pub const fn to_wasm_status_effect_type(
         ferrum_data::status_effect::EffectType::DolphinsGrace => {
             status_effect::StatusEffectType::DolphinsGrace
         }
-        ferrum_data::status_effect::EffectType::BadOmen => {
-            status_effect::StatusEffectType::BadOmen
-        }
+        ferrum_data::status_effect::EffectType::BadOmen => status_effect::StatusEffectType::BadOmen,
         ferrum_data::status_effect::EffectType::HeroOfTheVillage => {
             status_effect::StatusEffectType::HeroOfTheVillage
         }
@@ -209,9 +199,7 @@ pub const fn to_wasm_status_effect_type(
         ferrum_data::status_effect::EffectType::WindCharged => {
             status_effect::StatusEffectType::WindCharged
         }
-        ferrum_data::status_effect::EffectType::Weaving => {
-            status_effect::StatusEffectType::Weaving
-        }
+        ferrum_data::status_effect::EffectType::Weaving => status_effect::StatusEffectType::Weaving,
         ferrum_data::status_effect::EffectType::Oozing => status_effect::StatusEffectType::Oozing,
         ferrum_data::status_effect::EffectType::Infested => {
             status_effect::StatusEffectType::Infested

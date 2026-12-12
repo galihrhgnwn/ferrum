@@ -530,10 +530,7 @@ impl Mob for CatEntity {
             ferrum_data::tracked_data::cat::TAMEABLE_FLAGS,
             self.get_tame_flags(),
         );
-        entity.set_synced_data(
-            ferrum_data::tracked_data::cat::OWNER_UUID,
-            self.get_owner(),
-        );
+        entity.set_synced_data(ferrum_data::tracked_data::cat::OWNER_UUID, self.get_owner());
         entity.set_synced_data(
             ferrum_data::tracked_data::cat::CAT_VARIANT,
             VarInt(self.variant.load(Ordering::Relaxed) as i32),

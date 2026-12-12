@@ -1589,15 +1589,11 @@ pub(super) const fn to_wasm_position(position: Vector3<f64>) -> ferrum::plugin::
     (position.x, position.y, position.z)
 }
 
-pub(super) const fn from_wasm_position(
-    position: ferrum::plugin::common::Position,
-) -> Vector3<f64> {
+pub(super) const fn from_wasm_position(position: ferrum::plugin::common::Position) -> Vector3<f64> {
     Vector3::new(position.0, position.1, position.2)
 }
 
-pub(super) const fn to_wasm_block_position(
-    position: BlockPos,
-) -> ferrum::plugin::common::BlockPos {
+pub(super) const fn to_wasm_block_position(position: BlockPos) -> ferrum::plugin::common::BlockPos {
     ferrum::plugin::common::BlockPos {
         x: position.0.x,
         y: position.0.y,

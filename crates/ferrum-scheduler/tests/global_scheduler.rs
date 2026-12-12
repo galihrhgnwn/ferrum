@@ -9,11 +9,11 @@ use std::{
     time::Duration,
 };
 
-use futures::task::{ArcWake, waker};
 use ferrum_scheduler::{
     ExecutionDomain, ExecutorFuture, GlobalScheduler, SchedulerConfig, SchedulerError,
     SchedulerService, SchedulerState, TaskExecutor, TaskRequest,
 };
+use futures::task::{ArcWake, waker};
 use tokio::sync::{mpsc, oneshot};
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;

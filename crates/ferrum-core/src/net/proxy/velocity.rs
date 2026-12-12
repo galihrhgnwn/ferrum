@@ -1,11 +1,11 @@
 use arc_swap::ArcSwap;
 use bytes::{BufMut, BytesMut};
-use hmac::{Hmac, KeyInit, Mac};
 use ferrum_config::networking::proxy::VelocityConfig;
 use ferrum_protocol::{
     Property, java::client::login::CLoginPluginRequest, java::server::login::SLoginPluginResponse,
     ser::NetworkReadExt,
 };
+use hmac::{Hmac, KeyInit, Mac};
 use rand::RngExt;
 use sha2::Sha256;
 use std::sync::Arc;

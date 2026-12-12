@@ -3,13 +3,13 @@ use std::io::{Cursor, Read, Write};
 use std::path::{Path, PathBuf};
 use tracing::{info, warn};
 
-use flate2::Compression;
-use flate2::read::ZlibDecoder;
-use flate2::write::ZlibEncoder;
 use ferrum_data::poi_type::PoiType;
 use ferrum_data::tag::{PointOfInterestType, Taggable};
 use ferrum_util::math::position::BlockPos;
 use ferrum_util::math::vector3::Vector3;
+use flate2::Compression;
+use flate2::read::ZlibDecoder;
+use flate2::write::ZlibEncoder;
 use rand::seq::SliceRandom;
 use serde::{Deserialize, Serialize};
 
@@ -255,8 +255,7 @@ impl PoiRegion {
                 if let ferrum_nbt::tag::NbtTag::Compound(sec_comp) = tag {
                     let valid = sec_comp.get_byte("Valid").unwrap_or(1);
                     let mut records = Vec::new();
-                    if let Some(ferrum_nbt::tag::NbtTag::List(rec_list)) = sec_comp.get("Records")
-                    {
+                    if let Some(ferrum_nbt::tag::NbtTag::List(rec_list)) = sec_comp.get("Records") {
                         for rec_t in rec_list {
                             if let ferrum_nbt::tag::NbtTag::Compound(rc) = rec_t {
                                 records.push(PoiEntry {

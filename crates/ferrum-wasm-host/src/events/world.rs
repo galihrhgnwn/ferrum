@@ -398,9 +398,7 @@ impl ToFromWasmEvent for ferrum_core::plugin::api::events::world::chunk_unload::
     }
 }
 
-impl ToFromWasmEvent
-    for ferrum_core::plugin::api::events::world::entities_load::EntitiesLoadEvent
-{
+impl ToFromWasmEvent for ferrum_core::plugin::api::events::world::entities_load::EntitiesLoadEvent {
     type Wit = crate::ferrum::plugin::event::EntitiesLoadEvent;
 
     fn to_wasm_event(&self, _state: &mut PluginHostState) -> Self::Wit {
@@ -479,9 +477,7 @@ impl ToFromWasmEvent for ferrum_core::plugin::api::events::world::generic_game::
     }
 }
 
-impl ToFromWasmEvent
-    for ferrum_core::plugin::api::events::world::loot_generate::LootGenerateEvent
-{
+impl ToFromWasmEvent for ferrum_core::plugin::api::events::world::loot_generate::LootGenerateEvent {
     type Wit = crate::ferrum::plugin::event::LootGenerateEvent;
 
     fn to_wasm_event(&self, _state: &mut PluginHostState) -> Self::Wit {
@@ -504,9 +500,7 @@ impl ToFromWasmEvent
     }
 }
 
-impl ToFromWasmEvent
-    for ferrum_core::plugin::api::events::world::portal_create::PortalCreateEvent
-{
+impl ToFromWasmEvent for ferrum_core::plugin::api::events::world::portal_create::PortalCreateEvent {
     type Wit = crate::ferrum::plugin::event::PortalCreateEvent;
 
     fn to_wasm_event(&self, _state: &mut PluginHostState) -> Self::Wit {
@@ -556,19 +550,31 @@ impl ToFromWasmEvent
             block_pos: from_wasm_block_position(data.pos),
             species: match data.species.as_str() {
                 "Oak" => ferrum_core::plugin::api::events::world::structure_grow::TreeType::Oak,
-                "Spruce" => ferrum_core::plugin::api::events::world::structure_grow::TreeType::Spruce,
+                "Spruce" => {
+                    ferrum_core::plugin::api::events::world::structure_grow::TreeType::Spruce
+                }
                 "Birch" => ferrum_core::plugin::api::events::world::structure_grow::TreeType::Birch,
-                "Jungle" => ferrum_core::plugin::api::events::world::structure_grow::TreeType::Jungle,
-                "Acacia" => ferrum_core::plugin::api::events::world::structure_grow::TreeType::Acacia,
+                "Jungle" => {
+                    ferrum_core::plugin::api::events::world::structure_grow::TreeType::Jungle
+                }
+                "Acacia" => {
+                    ferrum_core::plugin::api::events::world::structure_grow::TreeType::Acacia
+                }
                 "DarkOak" => {
                     ferrum_core::plugin::api::events::world::structure_grow::TreeType::DarkOak
                 }
                 "Mangrove" => {
                     ferrum_core::plugin::api::events::world::structure_grow::TreeType::Mangrove
                 }
-                "Cherry" => ferrum_core::plugin::api::events::world::structure_grow::TreeType::Cherry,
-                "Poplar" => ferrum_core::plugin::api::events::world::structure_grow::TreeType::Poplar,
-                "Azalea" => ferrum_core::plugin::api::events::world::structure_grow::TreeType::Azalea,
+                "Cherry" => {
+                    ferrum_core::plugin::api::events::world::structure_grow::TreeType::Cherry
+                }
+                "Poplar" => {
+                    ferrum_core::plugin::api::events::world::structure_grow::TreeType::Poplar
+                }
+                "Azalea" => {
+                    ferrum_core::plugin::api::events::world::structure_grow::TreeType::Azalea
+                }
                 "BrownMushroom" => {
                     ferrum_core::plugin::api::events::world::structure_grow::TreeType::BrownMushroom
                 }

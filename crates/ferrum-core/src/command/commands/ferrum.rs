@@ -732,8 +732,7 @@ fn execute_link(context: &CommandContext, custom_name: Option<&str>) -> i32 {
     };
 
     context.source.send_message(
-        TextComponent::text("Generating Ferrum Account link code...")
-            .color_named(NamedColor::Gray),
+        TextComponent::text("Generating Ferrum Account link code...").color_named(NamedColor::Gray),
     );
 
     let source = context.source.clone();

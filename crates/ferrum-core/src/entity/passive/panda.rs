@@ -457,10 +457,8 @@ impl PandaEntity {
     /// Vanilla `setEatCounter`: also synched, the client counts item particles from it.
     fn set_eat_counter(&self, value: i32) {
         self.eat_counter.store(value, Ordering::Relaxed);
-        self.get_entity().set_synced_data(
-            ferrum_data::tracked_data::panda::EAT_COUNTER,
-            VarInt(value),
-        );
+        self.get_entity()
+            .set_synced_data(ferrum_data::tracked_data::panda::EAT_COUNTER, VarInt(value));
     }
 
     pub fn eat(&self, value: bool) {

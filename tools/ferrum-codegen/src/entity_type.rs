@@ -1,8 +1,8 @@
 use std::{collections::BTreeMap, fs};
 
+use ferrum_util::HeightMap;
 use heck::ToPascalCase;
 use proc_macro2::TokenStream;
-use ferrum_util::HeightMap;
 use quote::{ToTokens, format_ident, quote};
 use serde::Deserialize;
 use syn::LitInt;

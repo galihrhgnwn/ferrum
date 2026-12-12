@@ -5,9 +5,9 @@
 
 use fun::FunConfig;
 
-use logging::LoggingConfig;
 use ferrum_util::world_seed::Seed;
 use ferrum_util::{Difficulty, GameMode, PermissionLvl, random};
+use logging::LoggingConfig;
 use recipe::RecipeConfig;
 use serde::{Deserialize, Serialize};
 use toml_spanner::{Context, Failed, FromToml, Item};
@@ -532,7 +532,7 @@ fn configuration_error(path: &Path, source: &str, error: &toml_spanner::Error) -
 mod tests {
     use toml::from_str;
 
-    use super::{BasicConfiguration, LoadConfiguration, FerrumConfig, fs, parse_configuration};
+    use super::{BasicConfiguration, FerrumConfig, LoadConfiguration, fs, parse_configuration};
     use ferrum_util::GameMode;
 
     #[test]

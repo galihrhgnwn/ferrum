@@ -607,9 +607,9 @@ mod tests {
 
     #[test]
     fn block_pos_metadata_encodes_packed_for_1_9_plus_and_three_ints_for_legacy() {
-        let pos = ferrum_util::math::position::BlockPos(
-            ferrum_util::math::vector3::Vector3::new(10, 20, 30),
-        );
+        let pos = ferrum_util::math::position::BlockPos(ferrum_util::math::vector3::Vector3::new(
+            10, 20, 30,
+        ));
 
         let mut buf_modern = Vec::new();
         pos.write_metadata(&mut buf_modern, &JavaMinecraftVersion::V_1_21)

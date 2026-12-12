@@ -5,7 +5,7 @@ use std::{
 };
 
 use ferrum::DedicatedServerOptions;
-use ferrum_config::{LoadConfiguration, FerrumConfig};
+use ferrum_config::{FerrumConfig, LoadConfiguration};
 use ferrum_core::{
     FerrumServer, SERVER_EXIT_CODE, data::VanillaData, plugin::loader::PluginLoader,
 };

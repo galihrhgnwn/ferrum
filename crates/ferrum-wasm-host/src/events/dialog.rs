@@ -9,7 +9,6 @@ use tokio::sync::Mutex;
 use crate::state::PluginHostState;
 use crate::{
     events::{ToFromWasmEvent, consume_player},
-    player::text_component_from_resource,
     ferrum::plugin::{
         event::{
             DialogClearEvent as DialogClearEventData,
@@ -22,6 +21,7 @@ use crate::{
             DialogType, Link, LinkLabel, LinkType,
         },
     },
+    player::text_component_from_resource,
 };
 use ferrum_core::plugin::api::events::dialog::{
     DialogClearEvent, DialogClickActionEvent, DialogShowEvent,
@@ -303,9 +303,7 @@ pub(crate) fn protocol_dialog_to_wasm(
             let label = match &l.label {
                 ferrum_protocol::Label::BuiltIn(t) => LinkLabel::BuiltIn(match t {
                     ferrum_protocol::LinkType::BugReport => LinkType::BugReport,
-                    ferrum_protocol::LinkType::CommunityGuidelines => {
-                        LinkType::CommunityGuidelines
-                    }
+                    ferrum_protocol::LinkType::CommunityGuidelines => LinkType::CommunityGuidelines,
                     ferrum_protocol::LinkType::Support => LinkType::Support,
                     ferrum_protocol::LinkType::Status => LinkType::Status,
                     ferrum_protocol::LinkType::Feedback => LinkType::Feedback,

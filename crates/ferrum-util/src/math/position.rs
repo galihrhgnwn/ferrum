@@ -6,9 +6,9 @@ use std::fmt;
 use std::hash::Hash;
 
 use crate::math::vector2::Vector2;
-use num_traits::Euclid;
 use ferrum_codecs::codec::list::validate_fixed_size;
 use ferrum_codecs::{DataResult, FlatTryFrom, IntStream, comap_flat_map_codec_impl};
+use num_traits::Euclid;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 /// An iterator that yields all `BlockPos` positions within a cuboid region.

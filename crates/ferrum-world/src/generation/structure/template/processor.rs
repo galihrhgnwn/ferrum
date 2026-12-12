@@ -73,10 +73,9 @@ impl BlockTagFilter {
         }
         if !raw_tag.contains(':') {
             let with_namespace = format!("minecraft:{raw_tag}");
-            if let Some(ids) = ferrum_data::tag::get_tag_ids(
-                ferrum_data::tag::RegistryKey::Block,
-                &with_namespace,
-            ) {
+            if let Some(ids) =
+                ferrum_data::tag::get_tag_ids(ferrum_data::tag::RegistryKey::Block, &with_namespace)
+            {
                 return Self::Static(ids);
             }
         }

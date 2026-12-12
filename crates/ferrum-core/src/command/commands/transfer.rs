@@ -1,9 +1,9 @@
 use std::sync::Arc;
 
-use indexmap::IndexMap;
 use ferrum_util::PermissionLvl;
 use ferrum_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use ferrum_util::text::TextComponent;
+use indexmap::IndexMap;
 use tracing::info;
 
 use crate::command::argument_builder::{ArgumentBuilder, argument, command};

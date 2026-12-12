@@ -5,7 +5,7 @@ use crate::http::HttpError;
 #[cfg(feature = "license")]
 use crate::{
     http::HttpClient,
-    models::{CheckLicenseResponse, LicenseLease, LicenseStatus, FerrumMetadata},
+    models::{CheckLicenseResponse, FerrumMetadata, LicenseLease, LicenseStatus},
 };
 #[cfg(feature = "license")]
 use std::{

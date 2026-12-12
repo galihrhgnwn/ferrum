@@ -3290,10 +3290,10 @@ impl DataComponentCodec<Self> for InteractAnimationImpl {
 
     fn deserialize(seq: &mut impl NetworkReadExt) -> Result<Self, ReadingError> {
         let anim_id = seq.get_var_int()?.0;
-        let animation_type = ferrum_data::data_component_impl::SwingAnimationType::from_id(
-            anim_id,
-        )
-        .ok_or_else(|| ReadingError::Message(format!("Invalid SwingAnimationType id {anim_id}")))?;
+        let animation_type = ferrum_data::data_component_impl::SwingAnimationType::from_id(anim_id)
+            .ok_or_else(|| {
+                ReadingError::Message(format!("Invalid SwingAnimationType id {anim_id}"))
+            })?;
         let duration = seq.get_var_int()?.0;
         Ok(Self {
             animation_type,
@@ -3373,9 +3373,7 @@ impl DataComponentCodec<Self> for ProvidesPotteryPatternImpl {
         let id = seq.get_var_int()?.0;
         let pattern = usize::try_from(id)
             .ok()
-            .and_then(|idx| {
-                ferrum_data::decorated_pot_pattern::DecoratedPotPattern::all().get(idx)
-            })
+            .and_then(|idx| ferrum_data::decorated_pot_pattern::DecoratedPotPattern::all().get(idx))
             .map_or(Cow::Borrowed("minecraft:angler"), |p| {
                 Cow::Owned(format!("minecraft:{}", p.to_name()))
             });
@@ -3900,20 +3898,16 @@ mod tests {
         let shield = ferrum_data::item_stack::ItemStack::new(1, &ferrum_data::item::Item::SHIELD);
         roundtrip(shield.get_data_component::<BlocksAttacksImpl>().unwrap());
 
-        let totem = ferrum_data::item_stack::ItemStack::new(
-            1,
-            &ferrum_data::item::Item::TOTEM_OF_UNDYING,
-        );
+        let totem =
+            ferrum_data::item_stack::ItemStack::new(1, &ferrum_data::item::Item::TOTEM_OF_UNDYING);
         roundtrip(totem.get_data_component::<DeathProtectionImpl>().unwrap());
 
         let blaze =
             ferrum_data::item_stack::ItemStack::new(1, &ferrum_data::item::Item::BLAZE_POWDER);
         roundtrip(blaze.get_data_component::<BrewingFuelImpl>().unwrap());
 
-        let egg = ferrum_data::item_stack::ItemStack::new(
-            1,
-            &ferrum_data::item::Item::CHICKEN_SPAWN_EGG,
-        );
+        let egg =
+            ferrum_data::item_stack::ItemStack::new(1, &ferrum_data::item::Item::CHICKEN_SPAWN_EGG);
         roundtrip(egg.get_data_component::<EntityDataImpl>().unwrap());
 
         let sword =
@@ -3938,8 +3932,7 @@ mod tests {
             .unwrap();
         assert_eq!(intangible_bytes, [0x0A, 0x00]);
 
-        let mut arrow =
-            ferrum_data::item_stack::ItemStack::new(1, &ferrum_data::item::Item::ARROW);
+        let mut arrow = ferrum_data::item_stack::ItemStack::new(1, &ferrum_data::item::Item::ARROW);
         arrow.set_data_component(IntangibleProjectileImpl);
         roundtrip(&ChargedProjectilesImpl {
             projectiles: vec![arrow.to_nbt().unwrap()],

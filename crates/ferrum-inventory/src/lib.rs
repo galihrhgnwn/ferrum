@@ -66,11 +66,11 @@ pub mod window_property;
 use rustc_hash::FxHashMap;
 
 pub use error::InventoryError;
+use ferrum_data::data_component_impl::EquipmentSlot;
 pub use inventory::{
     Clearable, ComparableInventory, Inventory, SimpleInventory, split_stack_slice,
     sync_read_items_from_nbt, sync_write_items_to_nbt, update_locked_stack,
 };
-use ferrum_data::data_component_impl::EquipmentSlot;
 pub use viewer::ViewerCountTracker;
 pub use window_property::{ExperienceContainer, PropertyDelegate};
 

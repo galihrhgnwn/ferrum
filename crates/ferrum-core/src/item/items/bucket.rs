@@ -488,9 +488,8 @@ fn try_place_liquid(
             props.waterlogged = true;
             props.to_state_id(target_block)
         } else if target_block.has_tag(&tag::Block::MINECRAFT_CANDLES) {
-            let mut props = ferrum_data::block_properties::CandleLikeProperties::from_state_id(
-                target_state.id,
-            );
+            let mut props =
+                ferrum_data::block_properties::CandleLikeProperties::from_state_id(target_state.id);
             if props.lit {
                 world.play_sound(
                     Sound::BlockCandleExtinguish,

@@ -11,8 +11,8 @@ Block based tests use redstone and test blocks inside a saved structure. [This v
 
 1. Join a Ferrum server as an operator in Creative mode. Run `/test create ferrum:redstone_example 5 4 5` to make a test area and a test instance block. Build the behavior you want to check inside the area.
 2. Get test blocks with `/give @s minecraft:test_block`. Place exactly one in **START** mode. It emits a one-tick redstone pulse when the test begins. Wire the expected outcome to a test block in **ACCEPT** mode and any incorrect outcome to one in **FAIL** mode. A **LOG** block can record a message when powered. Set each block's mode and optional message in its in-game screen. Include at least one ACCEPT block; the test times out if none receives power.
-3. Use the test instance block's **Save** action. It writes `ferrum:redstone_example` to `<world>/generated/ferrum/structure/redstone_example.nbt`. Copy that file to `assets/tests/datapacks/ferrum-unit-test/data/ferrum/structure/redstone_example.nbt`.
-4. Create `assets/tests/datapacks/ferrum-unit-test/data/ferrum/test_instance/redstone_example.json`:
+3. Use the test instance block's **Save** action. It writes `ferrum:redstone_example` to `<world>/generated/ferrum/structure/redstone_example.nbt`. Copy that file to `assets/tests/datapacks/pumpkin-unit-test/data/pumpkin/structure/redstone_example.nbt`.
+4. Create `assets/tests/datapacks/pumpkin-unit-test/data/pumpkin/test_instance/redstone_example.json`:
 
    ```json
    {
@@ -65,7 +65,7 @@ The resource ID must match the `function` value in the JSON file.
 
 ### 3. Add the test instance
 
-Create `assets/tests/datapacks/ferrum-unit-test/data/ferrum/test_instance/stone_example.json`:
+Create `assets/tests/datapacks/pumpkin-unit-test/data/pumpkin/test_instance/stone_example.json`:
 
 ```json
 {

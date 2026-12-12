@@ -519,10 +519,7 @@ impl HostEntity for PluginHostState {
 
     fn is_frozen(&mut self, entity: Resource<Entity>) -> wasmtime::Result<bool> {
         let entity = self.get(&entity)?;
-        Ok(
-            entity.get_entity().get_frozen_ticks()
-                >= ferrum_core::entity::Entity::MAX_FROZEN_TICKS,
-        )
+        Ok(entity.get_entity().get_frozen_ticks() >= ferrum_core::entity::Entity::MAX_FROZEN_TICKS)
     }
 
     fn add_scoreboard_tag(

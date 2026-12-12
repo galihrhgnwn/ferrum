@@ -320,8 +320,7 @@ pub fn verify_ferrum_wasm(wasm_bytes: &[u8], public_key_hex: &str) -> Verificati
                             let payload_data = &section_data[name_end..];
                             if name == PUMPKIN_METADATA_SECTION {
                                 metadata_raw = Some(payload_data.to_vec());
-                            } else if name == WASM_SIGNATURE_SECTION || name == "ferrum.signature"
-                            {
+                            } else if name == WASM_SIGNATURE_SECTION || name == "ferrum.signature" {
                                 signature_raw = Some(payload_data.to_vec());
                             }
                         }

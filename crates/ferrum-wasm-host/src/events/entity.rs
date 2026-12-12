@@ -7,7 +7,6 @@ use crate::{
         CleanupEvent, ToFromWasmEvent, consume_player, consume_text_component, consume_world,
         from_wasm_block_position, from_wasm_position, to_wasm_block_position, to_wasm_position,
     },
-    living_entity::{from_wit_damage_type, to_wit_damage_type},
     ferrum::plugin::event::{
         AreaEffectCloudApplyEvent as AreaEffectCloudApplyEventData,
         ArrowBodyCountChangeEvent as ArrowBodyCountChangeEventData,
@@ -74,6 +73,7 @@ use crate::{
         VillagerReputationChangeEvent as VillagerReputationChangeEventData,
         WardenAngerChangeEvent as WardenAngerChangeEventData,
     },
+    living_entity::{from_wit_damage_type, to_wit_damage_type},
 };
 use ferrum_core::plugin::entity::{
     area_effect_cloud_apply::AreaEffectCloudApplyEvent,
@@ -885,9 +885,10 @@ impl ToFromWasmEvent for EntityDamageByEntityEvent {
             target_world,
             entity_id: self.entity_id,
             damager_id: self.damager_id,
-            shooter_uuid: self.shooter_uuid.as_ref().map(
-                <crate::bindings::ferrum::plugin::uuid::Uuid as crate::uuid::UuidExt>::to_wit,
-            ),
+            shooter_uuid: self
+                .shooter_uuid
+                .as_ref()
+                .map(<crate::bindings::ferrum::plugin::uuid::Uuid as crate::uuid::UuidExt>::to_wit),
             damage: self.damage,
             cause: self.cause.clone(),
             cancelled: self.cancelled,

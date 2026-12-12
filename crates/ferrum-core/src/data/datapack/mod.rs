@@ -1444,8 +1444,7 @@ impl DatapackManager {
 
     #[must_use]
     pub fn is_embedded_pack(name: &str) -> bool {
-        ferrum_world::generation::structure::template::all_embedded_datapack_names()
-            .contains(&name)
+        ferrum_world::generation::structure::template::all_embedded_datapack_names().contains(&name)
     }
 
     pub fn get_all_known_packs(server: &Server) -> Vec<String> {

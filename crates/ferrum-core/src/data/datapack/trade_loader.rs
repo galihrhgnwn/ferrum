@@ -3,9 +3,7 @@ use std::fs;
 use std::path::Path;
 
 use ferrum_data::item::Item;
-use ferrum_data::villager::{
-    VillagerTrade, VillagerTradeModifier, VillagerTradeSet, VillagerType,
-};
+use ferrum_data::villager::{VillagerTrade, VillagerTradeModifier, VillagerTradeSet, VillagerType};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use tracing::warn;

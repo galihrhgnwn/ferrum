@@ -1,9 +1,9 @@
-use heck::ToShoutySnakeCase;
-use proc_macro2::TokenStream;
 use ferrum_util::identifier::Identifier;
 use ferrum_util::resource_location::ResourceLocation;
 use ferrum_util::text::TextComponent;
 use ferrum_util::text::TextContent::Translate;
+use heck::ToShoutySnakeCase;
+use proc_macro2::TokenStream;
 use quote::{ToTokens, format_ident, quote};
 use serde::{Deserialize, Deserializer, Serialize};
 use std::cmp::PartialEq;

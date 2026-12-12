@@ -340,14 +340,11 @@ impl EntityBase for FallingEntity {
     fn entity_bedrock_spawn_metadata(
         &self,
     ) -> Option<ferrum_protocol::bedrock::client::set_actor_data::SyncedActorDataList> {
-        let mut meta =
-            ferrum_protocol::bedrock::client::set_actor_data::SyncedActorDataList::new();
+        let mut meta = ferrum_protocol::bedrock::client::set_actor_data::SyncedActorDataList::new();
         let runtime_id = BlockState::to_be_network_id(self.block_state_id.load());
         meta.set(
             ferrum_protocol::bedrock::client::set_actor_data::entity_data_key::VARIANT,
-            ferrum_protocol::bedrock::client::set_actor_data::MetadataValue::Int(
-                runtime_id as i32,
-            ),
+            ferrum_protocol::bedrock::client::set_actor_data::MetadataValue::Int(runtime_id as i32),
         );
         Some(meta)
     }

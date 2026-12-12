@@ -27,10 +27,7 @@ impl FurnaceMinecart {
     }
 
     fn set_has_fuel(entity: &Entity, fueled: bool) {
-        entity.set_synced_data(
-            ferrum_data::tracked_data::furnace_minecart::ID_FUEL,
-            fueled,
-        );
+        entity.set_synced_data(ferrum_data::tracked_data::furnace_minecart::ID_FUEL, fueled);
     }
 
     /// Vanilla `MinecartFurnace.tick` after `super.tick()`. Smoke is client side.

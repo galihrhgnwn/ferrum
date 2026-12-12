@@ -313,10 +313,7 @@ impl Bucketable for AxolotlEntity {
     fn set_from_bucket(&self, from_bucket: bool) {
         self.from_bucket.store(from_bucket, Ordering::Relaxed);
         let entity = self.get_entity();
-        entity.set_synced_data(
-            ferrum_data::tracked_data::axolotl::FROM_BUCKET,
-            from_bucket,
-        );
+        entity.set_synced_data(ferrum_data::tracked_data::axolotl::FROM_BUCKET, from_bucket);
     }
 
     fn bucket_item(&self) -> &'static Item {

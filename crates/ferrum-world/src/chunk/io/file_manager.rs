@@ -7,8 +7,8 @@ use std::{
     time::{Duration, Instant},
 };
 
-use futures::future::join_all;
 use ferrum_util::math::vector2::Vector2;
+use futures::future::join_all;
 use rayon::prelude::*;
 use rustc_hash::FxHashMap;
 use tokio::sync::{OnceCell, mpsc};

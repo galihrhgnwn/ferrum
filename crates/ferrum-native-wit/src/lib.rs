@@ -11,8 +11,8 @@ use std::future::Future;
 use std::marker::PhantomData;
 use std::sync::{Arc, Mutex, OnceLock, Weak};
 
-pub use libloading;
 pub use ferrum_native_wit_macro::bindgen;
+pub use libloading;
 pub use wasmtime;
 
 pub mod concurrent;

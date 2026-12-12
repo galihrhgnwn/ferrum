@@ -216,10 +216,7 @@ impl BedrockClient {
     }
 }
 
-fn sneaking_from_auth(
-    player: &Player,
-    flags: &ferrum_protocol::codec::bitset::Bitset<66>,
-) -> bool {
+fn sneaking_from_auth(player: &Player, flags: &ferrum_protocol::codec::bitset::Bitset<66>) -> bool {
     if player.is_flying() {
         return flags.get(InputData::Descend as usize) || flags.get(InputData::SneakDown as usize);
     }

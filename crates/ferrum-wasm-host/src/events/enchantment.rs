@@ -6,12 +6,12 @@ use wasmtime::component::Resource;
 use crate::state::PluginHostState;
 use crate::{
     events::{ToFromWasmEvent, consume_player},
-    item_stack::{from_wit_enchantment, to_wit_enchantment},
     ferrum::plugin::event::{
         EnchantItemEvent as EnchantItemEventData, EnchantmentOffer,
         EnchantmentValue as WitEnchantmentValue,
         PrepareItemEnchantEvent as PrepareItemEnchantEventData,
     },
+    item_stack::{from_wit_enchantment, to_wit_enchantment},
 };
 use ferrum_core::plugin::enchantment::{
     enchant_item::EnchantItemEvent, prepare_item_enchant::PrepareItemEnchantEvent,

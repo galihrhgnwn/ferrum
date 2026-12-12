@@ -3,8 +3,6 @@ use std::{
     io::{Cursor, Read},
 };
 
-use flate2::read::GzDecoder;
-use proc_macro2::{Literal, TokenStream};
 use ferrum_nbt::{
     BYTE_ARRAY_ID, BYTE_ID, COMPOUND_ID, DOUBLE_ID, END_ID, FLOAT_ID, INT_ARRAY_ID, INT_ID,
     LIST_ID, LONG_ARRAY_ID, LONG_ID, Nbt, SHORT_ID, STRING_ID,
@@ -12,6 +10,8 @@ use ferrum_nbt::{
     nbt_compress::read_gzip_compound_tag,
     serializer::{NbtWriteHelper, NbtWriteHelperBedrock},
 };
+use flate2::read::GzDecoder;
+use proc_macro2::{Literal, TokenStream};
 use quote::quote;
 
 fn transcode_payload<'a, R: NbtReadHelper<'a>, W: NbtWriteHelper>(

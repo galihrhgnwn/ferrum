@@ -1,10 +1,10 @@
 use decorator::TreeDecorator;
-use foliage::FoliagePlacer;
 use ferrum_data::BlockState;
 use ferrum_data::block_properties::{BlockProperties, OakLeavesLikeProperties};
 use ferrum_data::tag::Taggable;
 use ferrum_data::{BlockId, tag};
 use ferrum_util::{math::position::BlockPos, random::RandomGenerator};
+use foliage::FoliagePlacer;
 use root::RootPlacer;
 
 use trunk::TrunkPlacer;

@@ -82,8 +82,8 @@ pub use license::LicenseChecker;
 pub use license::LicenseError;
 pub use models::{
     CheckLicenseResponse, CheckUpdateResponse, CrashBacktraceFrame, CrashReportPayload,
-    CrashReportResponse, DEFAULT_MARKETPLACE_URL, DEFAULT_TELEMETRY_URL, LicenseLease,
-    LicenseStatus, FerrumMetadata, RuntimeEnvironment,
+    CrashReportResponse, DEFAULT_MARKETPLACE_URL, DEFAULT_TELEMETRY_URL, FerrumMetadata,
+    LicenseLease, LicenseStatus, RuntimeEnvironment,
 };
 #[cfg(feature = "updater")]
 pub use updater::{UpdateChecker, UpdateError};
@@ -128,9 +128,7 @@ pub fn get_runtime_environment() -> RuntimeEnvironment {
 /// # Errors
 ///
 /// Returns `LicenseError::UnsignedPlugin` if the plugin is not signed or marketplace metadata is missing.
-pub fn init(
-    context: &ferrum_plugin_api::Context,
-) -> Result<&'static FerrumMetadata, LicenseError> {
+pub fn init(context: &ferrum_plugin_api::Context) -> Result<&'static FerrumMetadata, LicenseError> {
     let data_folder = PathBuf::from(context.get_data_folder());
 
     #[cfg(target_arch = "wasm32")]

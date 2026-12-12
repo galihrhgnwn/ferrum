@@ -1146,8 +1146,7 @@ impl LivingEntity {
                 .fetch_and(!mask, Ordering::Relaxed);
         }
 
-        let mut meta =
-            ferrum_protocol::bedrock::client::set_actor_data::SyncedActorDataList::new();
+        let mut meta = ferrum_protocol::bedrock::client::set_actor_data::SyncedActorDataList::new();
         meta.set(
             ferrum_protocol::bedrock::client::set_actor_data::entity_data_key::FLAGS_TWO,
             ferrum_protocol::bedrock::client::set_actor_data::MetadataValue::Int64(
@@ -5145,8 +5144,8 @@ impl LivingEntity {
             });
         }
 
-        if let Some(stew) = item
-            .get_data_component::<ferrum_data::data_component_impl::SuspiciousStewEffectsImpl>()
+        if let Some(stew) =
+            item.get_data_component::<ferrum_data::data_component_impl::SuspiciousStewEffectsImpl>()
         {
             for entry in stew.effects.iter() {
                 if let Some(effect_type) = StatusEffect::from_minecraft_name(&entry.effect) {

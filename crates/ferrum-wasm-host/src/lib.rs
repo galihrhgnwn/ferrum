@@ -1162,8 +1162,8 @@ pub async fn init_plugin(
 #[cfg(test)]
 mod tests {
     use super::WasmPluginLoader;
-    use crate::generated_packets::{clientbound_java_any_to_wit, serialize_java_packet};
     use crate::ferrum::plugin::java_packets::{CSetBlockDestroyStage, ClientboundPacket};
+    use crate::generated_packets::{clientbound_java_any_to_wit, serialize_java_packet};
     use ferrum_core::plugin::loader::PluginLoader;
     use ferrum_protocol::VarInt;
     use ferrum_protocol::java::client::play::CSetBlockDestroyStage as ProtocolCSetBlockDestroyStage;

@@ -22,7 +22,6 @@ use crate::{
 };
 use arc_swap::ArcSwap;
 use connection_cache::{CachedBranding, CachedStatus};
-use key_store::KeyStore;
 use ferrum_config::{AdvancedConfiguration, BasicConfiguration, TelemetryConfig};
 use ferrum_data::dimension::Dimension;
 use ferrum_util::permission::PermissionManager;
@@ -30,6 +29,7 @@ use ferrum_util::text::color::NamedColor;
 use ferrum_world::generation::generator::GeneratorInit;
 use ferrum_world::level::Level;
 use ferrum_world::world::WorldPortalExt;
+use key_store::KeyStore;
 use tracing::{debug, error, info, warn};
 
 use ferrum_protocol::java::client::login::CEncryptionRequest;

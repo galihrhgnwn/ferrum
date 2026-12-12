@@ -1,10 +1,10 @@
 use std::{collections::BTreeMap, fs};
 
 use crate::loot_table::Generator as LootConditionGenerator;
-use heck::{ToPascalCase, ToShoutySnakeCase};
-use proc_macro2::TokenStream;
 use ferrum_util::text::TextComponent;
 use ferrum_util::text::TextContent::Translate;
+use heck::{ToPascalCase, ToShoutySnakeCase};
+use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
 use serde::Deserialize;
 

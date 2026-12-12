@@ -1,11 +1,11 @@
 use crate::block::{Block, BlockAssets};
 use crate::enchantments::AttributeModifierSlot;
-use heck::{ToPascalCase, ToShoutySnakeCase};
-use proc_macro2::{Span, TokenStream};
 use ferrum_nbt::{Nbt, compound::NbtCompound};
 use ferrum_util::registry::TagType;
 use ferrum_util::text::TextContent;
 use ferrum_util::{registry::RegistryEntryList, text::TextComponent};
+use heck::{ToPascalCase, ToShoutySnakeCase};
+use proc_macro2::{Span, TokenStream};
 use quote::{ToTokens, format_ident, quote};
 use serde::Deserialize;
 use serde_repr::Deserialize_repr;

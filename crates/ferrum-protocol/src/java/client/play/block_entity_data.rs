@@ -1,9 +1,9 @@
 use std::io::{Read, Write};
 
-use flate2::{Compression, read::GzDecoder, write::GzEncoder};
 use ferrum_data::packet::clientbound::play::BLOCK_ENTITY_DATA;
 use ferrum_macros::java_packet;
 use ferrum_util::{math::position::BlockPos, version::JavaMinecraftVersion};
+use flate2::{Compression, read::GzDecoder, write::GzEncoder};
 
 use crate::{
     ClientPacket, ServerPacket, VarInt,

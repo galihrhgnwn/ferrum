@@ -147,10 +147,7 @@ impl BlockEntity for ShulkerBoxBlockEntity {
         Some(nbt)
     }
 
-    fn bedrock_block_actor_data(
-        &self,
-        state_id: ferrum_data::BlockStateId,
-    ) -> Option<NbtCompound> {
+    fn bedrock_block_actor_data(&self, state_id: ferrum_data::BlockStateId) -> Option<NbtCompound> {
         let facing =
             match ferrum_data::block_properties::ShulkerBoxProperties::from_state_id(state_id)
                 .facing

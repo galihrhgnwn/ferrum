@@ -1,8 +1,8 @@
-use crate::player::to_wit_permission_level;
 use crate::ferrum::{
     self,
     plugin::permission::{Permission, PermissionChild, PermissionDefault},
 };
+use crate::player::to_wit_permission_level;
 use crate::state::PluginHostState;
 
 impl ferrum::plugin::permission::Host for PluginHostState {}

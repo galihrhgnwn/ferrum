@@ -712,11 +712,7 @@ impl Goal for BeeGrowCropGoal {
         for depth in 1..=2 {
             let pos = entity.block_pos.load().down_height(depth);
             if let Some(grown) = grow_crop(&world, &pos) {
-                world.sync_world_event(
-                    ferrum_data::world::WorldEvent::ParticlesBeeGrowth,
-                    pos,
-                    15,
-                );
+                world.sync_world_event(ferrum_data::world::WorldEvent::ParticlesBeeGrowth, pos, 15);
                 world.set_block_state(&pos, grown, BlockFlags::NOTIFY_ALL);
                 bee.crops_grown_since_pollination.fetch_add(1, Relaxed);
             }

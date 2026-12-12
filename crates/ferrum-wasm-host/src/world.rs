@@ -604,8 +604,8 @@ impl ferrum::plugin::world::Host for PluginHostState {
 
     fn get_block_ids_in_tag(&mut self, tag: String) -> wasmtime::Result<Vec<u16>> {
         let tag = tag.strip_prefix('#').unwrap_or(&tag);
-        let ids = ferrum_data::tag::get_tag_ids(ferrum_data::tag::RegistryKey::Block, tag)
-            .or_else(|| {
+        let ids = ferrum_data::tag::get_tag_ids(ferrum_data::tag::RegistryKey::Block, tag).or_else(
+            || {
                 if !tag.contains(':') {
                     let full = format!("minecraft:{tag}");
                     ferrum_data::tag::get_tag_ids(ferrum_data::tag::RegistryKey::Block, &full)
@@ -614,7 +614,8 @@ impl ferrum::plugin::world::Host for PluginHostState {
                 } else {
                     None
                 }
-            });
+            },
+        );
         Ok(ids.map(<[u16]>::to_vec).unwrap_or_default())
     }
 
@@ -2399,8 +2400,8 @@ impl ferrum::plugin::world::HostChunk for PluginHostState {
             .section
             .get_rough_biome_absolute_y(pos.x as usize, pos.y, pos.z as usize)
             .unwrap_or(0);
-        let biome = ferrum_data::biome::Biome::from_id(id)
-            .unwrap_or(&ferrum_data::biome::Biome::THE_VOID);
+        let biome =
+            ferrum_data::biome::Biome::from_id(id).unwrap_or(&ferrum_data::biome::Biome::THE_VOID);
 
         Self::get_wit_biome(biome)
     }
@@ -2822,8 +2823,7 @@ impl ferrum::plugin::world::HostChunkBuffer for PluginHostState {
                 ferrum_world::generation::positions::chunk_pos::start_block_z(res.z) + z as i32;
             let mut proto = res.proto_chunk.lock_ignore_poison();
             let block_state = ferrum_data::BlockState::from_id(
-                ferrum_data::BlockStateId::new(state_id)
-                    .unwrap_or(ferrum_data::BlockStateId::AIR),
+                ferrum_data::BlockStateId::new(state_id).unwrap_or(ferrum_data::BlockStateId::AIR),
             );
             proto.set_block_state(world_x, y, world_z, block_state);
         }
@@ -2890,8 +2890,7 @@ impl ferrum::plugin::world::HostChunkBuffer for PluginHostState {
             let world_z =
                 ferrum_world::generation::positions::chunk_pos::start_block_z(res.z) + z as i32;
             let block_state = ferrum_data::BlockState::from_id(
-                ferrum_data::BlockStateId::new(state_id)
-                    .unwrap_or(ferrum_data::BlockStateId::AIR),
+                ferrum_data::BlockStateId::new(state_id).unwrap_or(ferrum_data::BlockStateId::AIR),
             );
             let mut proto = res.proto_chunk.lock_ignore_poison();
             for y in min_y..=max_y {
@@ -3124,9 +3123,7 @@ pub const fn from_wit_sound_category(
     category: ferrum::plugin::sounds::SoundCategory,
 ) -> ferrum_data::sound::SoundCategory {
     match category {
-        ferrum::plugin::sounds::SoundCategory::Master => {
-            ferrum_data::sound::SoundCategory::Master
-        }
+        ferrum::plugin::sounds::SoundCategory::Master => ferrum_data::sound::SoundCategory::Master,
         ferrum::plugin::sounds::SoundCategory::Music => ferrum_data::sound::SoundCategory::Music,
         ferrum::plugin::sounds::SoundCategory::Records => {
             ferrum_data::sound::SoundCategory::Records
@@ -3134,9 +3131,7 @@ pub const fn from_wit_sound_category(
         ferrum::plugin::sounds::SoundCategory::Weather => {
             ferrum_data::sound::SoundCategory::Weather
         }
-        ferrum::plugin::sounds::SoundCategory::Blocks => {
-            ferrum_data::sound::SoundCategory::Blocks
-        }
+        ferrum::plugin::sounds::SoundCategory::Blocks => ferrum_data::sound::SoundCategory::Blocks,
         ferrum::plugin::sounds::SoundCategory::Hostile => {
             ferrum_data::sound::SoundCategory::Hostile
         }

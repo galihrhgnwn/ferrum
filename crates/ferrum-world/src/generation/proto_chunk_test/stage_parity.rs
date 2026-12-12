@@ -150,8 +150,7 @@ impl crate::world::WorldPortalExt for TestBlockRegistry {
             return block_below.has_tag(&ferrum_data::tag::Block::MINECRAFT_SUPPORTS_BAMBOO);
         }
         if block == &Block::WARPED_FUNGUS {
-            return block_below
-                .has_tag(&ferrum_data::tag::Block::MINECRAFT_SUPPORTS_WARPED_FUNGUS);
+            return block_below.has_tag(&ferrum_data::tag::Block::MINECRAFT_SUPPORTS_WARPED_FUNGUS);
         }
         if block == &Block::CRIMSON_FUNGUS {
             return block_below
@@ -161,8 +160,7 @@ impl crate::world::WorldPortalExt for TestBlockRegistry {
             return block_below.has_tag(&ferrum_data::tag::Block::MINECRAFT_SUPPORTS_WARPED_ROOTS);
         }
         if block == &Block::CRIMSON_ROOTS {
-            return block_below
-                .has_tag(&ferrum_data::tag::Block::MINECRAFT_SUPPORTS_CRIMSON_ROOTS);
+            return block_below.has_tag(&ferrum_data::tag::Block::MINECRAFT_SUPPORTS_CRIMSON_ROOTS);
         }
         if block == &Block::NETHER_SPROUTS {
             return block_below
@@ -173,9 +171,9 @@ impl crate::world::WorldPortalExt for TestBlockRegistry {
         }
         if block == &Block::BROWN_MUSHROOM || block == &Block::RED_MUSHROOM {
             let below_state = block_accessor.get_block_state(&block_pos.down());
-            return block_below.has_tag(
-                &ferrum_data::tag::Block::MINECRAFT_OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT,
-            ) || below_state.is_solid_render();
+            return block_below
+                .has_tag(&ferrum_data::tag::Block::MINECRAFT_OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT)
+                || below_state.is_solid_render();
         }
         if block == &Block::SMALL_DRIPLEAF {
             if block_below.has_tag(&ferrum_data::tag::Block::MINECRAFT_SUPPORTS_SMALL_DRIPLEAF) {
@@ -246,8 +244,7 @@ impl crate::world::WorldPortalExt for TestBlockRegistry {
                     .has_tag(&ferrum_data::tag::Block::MINECRAFT_CANNOT_SUPPORT_SEAGRASS);
         }
         if block == &Block::COCOA {
-            let props =
-                ferrum_data::block_properties::CocoaLikeProperties::from_state_id(state.id);
+            let props = ferrum_data::block_properties::CocoaLikeProperties::from_state_id(state.id);
             let support_pos = block_pos.offset(props.facing.to_offset());
             let support_block = block_accessor.get_block(&support_pos);
             return support_block.has_tag(&ferrum_data::tag::Block::MINECRAFT_SUPPORTS_COCOA);

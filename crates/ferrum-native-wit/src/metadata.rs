@@ -553,17 +553,13 @@ mod tests {
     #[test]
     fn parses_encoded_ferrum_world_version_symbol() {
         assert_eq!(
-            parse_ferrum_world_version(
-                "__wit_bindgen_world_ferrumX3ApluginX400X2E1X2E0X2Fplugin"
-            )
-            .as_deref(),
+            parse_ferrum_world_version("__wit_bindgen_world_ferrumX3ApluginX400X2E1X2E0X2Fplugin")
+                .as_deref(),
             Some("0.1.0")
         );
         assert_eq!(
-            parse_ferrum_world_version(
-                "__wit_bindgen_world_ferrumX3ApluginX400X2E2X2E0X2Fplugin"
-            )
-            .as_deref(),
+            parse_ferrum_world_version("__wit_bindgen_world_ferrumX3ApluginX400X2E2X2E0X2Fplugin")
+                .as_deref(),
             Some("0.2.0")
         );
         assert_eq!(parse_ferrum_world_version("PUMPKIN_API_VERSION"), None);

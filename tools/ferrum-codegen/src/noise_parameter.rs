@@ -1,7 +1,7 @@
 use std::{collections::BTreeMap, fs};
 
-use proc_macro2::TokenStream;
 use ferrum_util::DoublePerlinNoiseParametersCodec;
+use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
 use serde::Deserialize;
 

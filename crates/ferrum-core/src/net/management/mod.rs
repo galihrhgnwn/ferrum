@@ -22,9 +22,9 @@ use axum::{
     response::{IntoResponse, Response},
     routing::get,
 };
-use futures::{SinkExt, StreamExt};
 use ferrum_config::networking::management::ManagementServerConfig;
 use ferrum_data::packet::CURRENT_MC_VERSION;
+use futures::{SinkExt, StreamExt};
 use serde_json::Value;
 use tokio::net::TcpListener;
 use tracing::{debug, error, info, warn};

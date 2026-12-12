@@ -52,10 +52,7 @@ impl super::Phase for SitBreathingPhase {
                 Entity::new(world.clone(), cloud_pos, &EntityType::AREA_EFFECT_CLOUD);
             let cloud = AreaEffectCloudEntity::create(
                 cloud_entity,
-                ferrum_data::item_stack::ItemStack::new(
-                    0,
-                    &ferrum_data::item::Item::DRAGON_BREATH,
-                ),
+                ferrum_data::item_stack::ItemStack::new(0, &ferrum_data::item::Item::DRAGON_BREATH),
                 vec![(
                     &ferrum_data::effect::StatusEffect::INSTANT_DAMAGE,
                     1,

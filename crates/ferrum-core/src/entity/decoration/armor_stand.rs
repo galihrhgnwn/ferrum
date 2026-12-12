@@ -14,9 +14,7 @@ use ferrum_data::{
 };
 use ferrum_nbt::{compound::NbtCompound, tag::NbtTag};
 use ferrum_protocol::bedrock::server::actor_event::ActorEventID;
-use ferrum_util::math::{
-    boundingbox::EntityDimensions, euler_angle::EulerAngle, vector3::Vector3,
-};
+use ferrum_util::math::{boundingbox::EntityDimensions, euler_angle::EulerAngle, vector3::Vector3};
 
 #[derive(Debug, Clone, Copy)]
 pub struct PackedRotation {

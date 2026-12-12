@@ -1,7 +1,6 @@
 use crate::state::PluginHostState;
 use crate::{
     events::{CleanupEvent, ToFromWasmEvent, consume_text_component},
-    generated_packets,
     ferrum::plugin::event::{
         BedrockConnectionPacketReceivedEvent as BedrockConnectionPacketReceivedEventData,
         BedrockConnectionPacketSentEvent as BedrockConnectionPacketSentEventData,
@@ -20,6 +19,7 @@ use crate::{
         ServiceUnregisterEvent as ServiceUnregisterEventData,
         TabCompleteEvent as TabCompleteEventData,
     },
+    generated_packets,
 };
 use ferrum_core::net::ClientPlatform;
 use ferrum_core::plugin::server::{

@@ -9,9 +9,7 @@
 use std::sync::{Arc, atomic::AtomicU8};
 
 use crate::{inventory::Inventory, window_property::ExperienceContainer};
-use ferrum_data::{
-    data_component_impl::CookingFuelImpl, item::Item, statistic::StatisticCategory,
-};
+use ferrum_data::{data_component_impl::CookingFuelImpl, item::Item, statistic::StatisticCategory};
 
 use tracing::debug;
 

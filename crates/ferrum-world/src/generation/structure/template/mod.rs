@@ -43,11 +43,11 @@ pub use cache::{
     TemplateCache, all_embedded_datapack_names, all_pool_names, all_structure_names,
     all_template_names, get_template, global_cache,
 };
+pub use ferrum_data::{BlockState, Mirror as BlockMirror, Rotation as BlockRotation};
 pub use processor::{
     StructureProcessor, clear_dynamic_processors, load_processor_list,
     register_dynamic_processor_list,
 };
-pub use ferrum_data::{BlockState, Mirror as BlockMirror, Rotation as BlockRotation};
 pub use structure_template::{
     JigsawBlockInfo, Palette, PaletteEntry, SimplePalette, StructureBlockInfo, StructureEntityInfo,
     StructurePlaceSettings, StructureTemplate, TemplateBlock, TemplateEntity,

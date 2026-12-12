@@ -97,7 +97,7 @@ Read [Mob AI in CONTRIBUTING.md](CONTRIBUTING.md#mob-ai) before changing goals, 
 This section covers changes to the plugin API inside this repo. How to write a plugin is documented in `ferrum-plugin-api`, not here.
 
 - **Mind the licenses.** The server is GPL-3.0, but `ferrum-plugin-api`, `ferrum-plugin-wit` and `ferrum-plugin-utils` are MIT OR Apache-2.0. Don't move or copy server code into those crates. Plugin authors depend on them under the permissive license.
-- **The WIT is public.** `crates/ferrum-plugin-wit` is mirrored to its own repository on every push to `master`, and bindings for other languages are generated from it. A breaking change there breaks SDKs outside this repo too. Prefer additive changes, and call out anything breaking in the PR.
+- **The WIT is public.** `crates/ferrum-plugin-wit` is mirrored to its own repository on every push to `main`, and bindings for other languages are generated from it. A breaking change there breaks SDKs outside this repo too. Prefer additive changes, and call out anything breaking in the PR.
 - **Change the layers together.** A WIT change also needs the host implementation for that API version (`crates/ferrum-wasm-host/`, which generates its own bindings), the SDK (`ferrum-plugin-api`) and sometimes the runtime (`ferrum-plugin-runtime`). Run `cargo run --locked -p ferrum-codegen -- wit` afterwards, because WIT data and packet mappings are generated. Breaking changes to the native plugin API bump `PLUGIN_API_VERSION` in `plugin/mod.rs`.
 - **Keep events working.** When you port gameplay that a plugin could want to observe or cancel, check whether an event for it already exists in `plugin/api/events/`. If it does, keep its contract: fire it at the same point existing callers do, fill in the same payload, and if it's cancellable, skip the effect when `cancelled()` returns true. Look at how the event is fired elsewhere before wiring it up. A port that skips an existing event silently breaks every plugin that relied on it.
 
@@ -143,12 +143,12 @@ Maintainers and CodeRabbit read every diff line by line, and they read ports nex
 Read the diff the way a maintainer would. Check three things:
 
 1. Added lines: each one is checked against vanilla, and there is no duplicated logic, no bare magic numbers and no clunky hand-rolled code.
-2. Removed lines, from `git diff master -- <paths> | grep '^-'`: for each one, can you say where that behaviour went? It should be kept elsewhere, dropped on purpose, or flagged as lost.
+2. Removed lines, from `git diff main -- <paths> | grep '^-'`: for each one, can you say where that behaviour went? It should be kept elsewhere, dropped on purpose, or flagged as lost.
 3. Callers: for every shared function, field or trait method you changed, list the other callers and say what changes for each of them.
 
 ## Scope
 
-Change what the task needs and nothing else. If the task is ambiguous, pick the reading the code and the request support best, say which one you picked, and keep going. If you're blocked on something only the person you work for can decide, stop and ask. If you notice a separate bug, slow code or a missing feature along the way, mention it in the PR description instead of fixing it in the same diff. That keeps reviews short and reverts clean. Don't reformat code you didn't touch, and don't commit unrelated lockfile or generated-file changes. Base your branch on current `master`; a stale base can show bugs that are already fixed.
+Change what the task needs and nothing else. If the task is ambiguous, pick the reading the code and the request support best, say which one you picked, and keep going. If you're blocked on something only the person you work for can decide, stop and ask. If you notice a separate bug, slow code or a missing feature along the way, mention it in the PR description instead of fixing it in the same diff. That keeps reviews short and reverts clean. Don't reformat code you didn't touch, and don't commit unrelated lockfile or generated-file changes. Base your branch on current `main`; a stale base can show bugs that are already fixed.
 
 ## Checking your work
 
@@ -167,7 +167,7 @@ Passing clippy and tests doesn't show that a gameplay change works. Run the serv
 
 - **Boot test.** Start the server in a scratch directory (`cargo run --manifest-path <repo>/Cargo.toml -p ferrum` from that directory, because the server writes config and world files into the working directory). Wait for the "done" line in the log. Send console commands over stdin to reach the feature. Stop it with `stop`. Then read the log for panics, errors and warnings your change added. Use debug builds: the release profile uses fat LTO and takes many times longer to build.
 - **Bots.** Log a headless client in for anything that needs a player: movement, chunk loading, combat, inventories, packets. [Mineflayer](https://github.com/PrismarineJS/mineflayer) is scriptable and good for "walk here, use this item, check the block". [rust-mc-bot](https://github.com/Eoghanmc22/rust-mc-bot) is good for load tests with many players. Bot libraries often lag behind the newest protocol, so check which version the bot supports first. If no bot supports it, don't turn that into a side project: do the checks you can and list the rest for the human to test in-game.
-- **Load and memory.** For performance or memory changes, run the same bot scenario (same seed, bot count, view distance and duration) on `master` and on your branch. Record MSPT or peak memory for both. One run each isn't enough when the numbers are close.
+- **Load and memory.** For performance or memory changes, run the same bot scenario (same seed, bot count, view distance and duration) on `main` and on your branch. Record MSPT or peak memory for both. One run each isn't enough when the numbers are close.
 - **Counters over guesses.** When you're chasing a bug, add temporary counters or `tracing` output to prove the cause before changing code. Take the instrumentation out before committing.
 - **Keep investigation tools out of the repo.** Bot scripts, one-off benchmark scripts and debug patches you used while working live outside the repository and don't go into the PR. A benchmark or test worth keeping goes into the existing benches or test suite instead, sized like its neighbours.
 
@@ -181,7 +181,7 @@ Write a test when:
 
 - The code turns bytes into values or back: codecs, packet reading and writing, NBT, parsers. Round trips and malformed input are worth covering there. A round trip passes even when the encoder and decoder share the same mistake, so compare against known bytes from vanilla where you can.
 - The logic is easy to break quietly and hard to see in-game: scheduling, caching, ordering, off-by-one boundaries.
-- You're fixing a bug that a small test can reproduce. Check that the test fails without your fix. A regression test that passes on `master` proves nothing.
+- You're fixing a bug that a small test can reproduce. Check that the test fails without your fix. A regression test that passes on `main` proves nothing.
 - You can compare against real vanilla output, like extracted data or chunk dumps.
 
 Don't write tests that:
@@ -213,7 +213,7 @@ Your job ends at a ready branch (pushed, if the person you work for asked for th
 
 What to hand over:
 
-- The branch, based on current `master`, with commits in conventional commit format with a scope, like `fix(entity): ...` or `feat(block): ...`.
+- The branch, based on current `main`, with commits in conventional commit format with a scope, like `fix(entity): ...` or `feat(block): ...`.
 - A description draft that follows `.github/PULL_REQUEST_TEMPLATE.md`. Under Description, say what changed and why. Under Testing, say what you ran, what you checked against vanilla, and what you didn't verify. Keep it short and only about this change.
 - A disclosure as the first line under the `## Description` heading, before anything else in that section. Never put it at the end of the description, where it's easy to cut:
 

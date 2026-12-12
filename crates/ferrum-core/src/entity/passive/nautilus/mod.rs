@@ -729,10 +729,8 @@ impl Mob for NautilusEntity {
     }
 
     fn mob_init_data_tracker(&self) {
-        self.get_entity().set_synced_data(
-            ferrum_data::tracked_data::nautilus::DASH,
-            self.is_dashing(),
-        );
+        self.get_entity()
+            .set_synced_data(ferrum_data::tracked_data::nautilus::DASH, self.is_dashing());
     }
 
     fn mob_read_nbt(&self, nbt: &NbtCompound) {

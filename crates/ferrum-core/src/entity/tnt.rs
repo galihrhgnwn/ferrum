@@ -138,10 +138,7 @@ impl EntityBase for TNTEntity {
         // Vanilla `setFuse` every tick; the tracker picks it up through `is_dirty`.
         let fuse = self.fuse.load(Relaxed).saturating_sub(1);
         self.fuse.store(fuse, Relaxed);
-        entity.set_synced_data(
-            ferrum_data::tracked_data::tnt::FUSE_ID,
-            VarInt(fuse as i32),
-        );
+        entity.set_synced_data(ferrum_data::tracked_data::tnt::FUSE_ID, VarInt(fuse as i32));
 
         if fuse == 0 {
             entity.remove();
@@ -188,8 +185,7 @@ impl EntityBase for TNTEntity {
     fn entity_bedrock_spawn_metadata(
         &self,
     ) -> Option<ferrum_protocol::bedrock::client::set_actor_data::SyncedActorDataList> {
-        let mut meta =
-            ferrum_protocol::bedrock::client::set_actor_data::SyncedActorDataList::new();
+        let mut meta = ferrum_protocol::bedrock::client::set_actor_data::SyncedActorDataList::new();
         let fuse = self.fuse.load(Ordering::Relaxed) as i32;
         meta.set(
             ferrum_protocol::bedrock::client::set_actor_data::entity_data_key::FUSE_TIME,

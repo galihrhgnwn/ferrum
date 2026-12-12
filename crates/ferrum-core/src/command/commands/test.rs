@@ -771,13 +771,11 @@ fn run_selected_tests(context: &CommandContext, selected: Vec<String>) -> Comman
         return Err(TEST_GRID_OUT_OF_RANGE.create_without_context());
     }
 
-    context
-        .source
-        .send_message(ferrum_macros::translate_cross!(
-            java::COMMANDS_TEST_RUN_RUNNING,
-            java::COMMANDS_TEST_RUN_RUNNING,
-            TextComponent::text(selected.len().to_string()),
-        ));
+    context.source.send_message(ferrum_macros::translate_cross!(
+        java::COMMANDS_TEST_RUN_RUNNING,
+        java::COMMANDS_TEST_RUN_RUNNING,
+        TextComponent::text(selected.len().to_string()),
+    ));
 
     let reporter: Arc<dyn GameTestReporter> = Arc::new(CommandTestReporter {
         sender: context.source.output.clone(),

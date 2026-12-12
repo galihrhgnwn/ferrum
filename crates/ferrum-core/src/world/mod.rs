@@ -500,12 +500,11 @@ impl World {
             let _ = level.rt_handle.set(server_arc.runtime.clone());
         }
 
-        let forced_chunks: FxHashSet<_> =
-            ferrum_world::world_info::data_files::read_forced_chunks(
-                &level.level_folder.dim_folder,
-            )
-            .into_iter()
-            .collect();
+        let forced_chunks: FxHashSet<_> = ferrum_world::world_info::data_files::read_forced_chunks(
+            &level.level_folder.dim_folder,
+        )
+        .into_iter()
+        .collect();
         let raids = raid::Raids::from_save_data(ferrum_world::world_info::data_files::read_raids(
             &level.level_folder.dim_folder,
         ));
@@ -2717,8 +2716,7 @@ impl World {
                         };
 
                     if let Some(block) = block
-                        && let Some(ferrum_block) =
-                            world.block_registry.get_ferrum_block(block.id)
+                        && let Some(ferrum_block) = world.block_registry.get_ferrum_block(block.id)
                     {
                         ferrum_block.random_tick(RandomTickArgs {
                             world: &world,
@@ -2728,8 +2726,7 @@ impl World {
                     }
 
                     if let Some(fluid) = fluid
-                        && let Some(ferrum_fluid) =
-                            world.block_registry.get_ferrum_fluid(fluid.id)
+                        && let Some(ferrum_fluid) = world.block_registry.get_ferrum_fluid(fluid.id)
                     {
                         ferrum_fluid.random_tick(fluid, &world, &pos);
                     }
@@ -6595,9 +6592,8 @@ impl World {
         // block changes leave every light property alone and never reach the engine.
         let old_state = replaced_block_state_id.to_state();
         let new_state = block_state_id.to_state();
-        if ferrum_world::lighting::LightEngine::has_different_light_properties(
-            old_state, new_state,
-        ) {
+        if ferrum_world::lighting::LightEngine::has_different_light_properties(old_state, new_state)
+        {
             self.level.light_engine.update_lighting_at(*position);
         }
 

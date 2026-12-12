@@ -769,8 +769,8 @@ impl ChunkData {
                 .palette
                 .iter()
                 .map(|&val| {
-                    let name = ferrum_data::biome::Biome::from_id(val)
-                        .map_or("plains", |b| b.registry_id);
+                    let name =
+                        ferrum_data::biome::Biome::from_id(val).map_or("plains", |b| b.registry_id);
                     let full_name = if name.starts_with("minecraft:") {
                         name.to_string()
                     } else {
@@ -1028,8 +1028,7 @@ impl ChunkData {
         }
 
         if has_preserved {
-            let bytes =
-                ferrum_nbt::Nbt::new(String::new(), preserved_tags.clone()).write_unnamed();
+            let bytes = ferrum_nbt::Nbt::new(String::new(), preserved_tags.clone()).write_unnamed();
             out.put_u32(bytes.len() as u32);
             out.extend_from_slice(&bytes);
         }
@@ -1892,9 +1891,7 @@ mod tests {
         );
         assert_eq!(
             result[1],
-            ferrum_data::biome::Biome::from_name("the_void")
-                .unwrap()
-                .id
+            ferrum_data::biome::Biome::from_name("the_void").unwrap().id
         );
     }
 

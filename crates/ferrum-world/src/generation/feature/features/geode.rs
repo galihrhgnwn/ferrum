@@ -340,8 +340,7 @@ impl GeodeFeature {
                         }
 
                         // Handle waterlogging dynamically based on the block we are replacing
-                        if Self::has_property(&final_codec, ferrum_data::PropertyKey::Waterlogged)
-                        {
+                        if Self::has_property(&final_codec, ferrum_data::PropertyKey::Waterlogged) {
                             final_codec
                                 .properties
                                 .get_or_insert_with(HashMap::new)

@@ -6,12 +6,12 @@ use std::{
 };
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use flate2::read::GzDecoder;
-use proc_macro2::{Literal, TokenStream};
 use ferrum_nbt::{
     Nbt,
     deserializer::{NbtDataSource, NbtReadHelper},
 };
+use flate2::read::GzDecoder;
+use proc_macro2::{Literal, TokenStream};
 use quote::quote;
 use serde::Deserialize;
 use uuid::Uuid;

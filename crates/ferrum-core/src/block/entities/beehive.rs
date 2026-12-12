@@ -163,8 +163,7 @@ impl BlockEntity for BeehiveBlockEntity {
     }
 
     fn apply_item_components(&self, stack: &ferrum_data::item_stack::ItemStack) {
-        if let Some(bees) =
-            stack.get_data_component::<ferrum_data::data_component_impl::BeesImpl>()
+        if let Some(bees) = stack.get_data_component::<ferrum_data::data_component_impl::BeesImpl>()
             && !bees.bees.is_empty()
         {
             *self

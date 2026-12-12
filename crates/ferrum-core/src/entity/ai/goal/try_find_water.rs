@@ -33,9 +33,7 @@ impl TryFindWaterGoal {
     }
 
     #[must_use]
-    pub fn find_water_range(
-        pos: ferrum_util::math::vector3::Vector3<f64>,
-    ) -> (BlockPos, BlockPos) {
+    pub fn find_water_range(pos: ferrum_util::math::vector3::Vector3<f64>) -> (BlockPos, BlockPos) {
         let min_x = (pos.x - 2.0).floor() as i32;
         let min_y = (pos.y - 2.0).floor() as i32;
         let min_z = (pos.z - 2.0).floor() as i32;

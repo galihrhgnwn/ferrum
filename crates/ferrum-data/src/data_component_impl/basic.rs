@@ -222,9 +222,7 @@ impl DataComponentImpl for LoreImpl {
             self.lines
                 .iter()
                 .map(|line| {
-                    line.to_nbt_tag_for_version(
-                        &ferrum_util::version::JavaMinecraftVersion::V_26_2,
-                    )
+                    line.to_nbt_tag_for_version(&ferrum_util::version::JavaMinecraftVersion::V_26_2)
                 })
                 .collect(),
         )

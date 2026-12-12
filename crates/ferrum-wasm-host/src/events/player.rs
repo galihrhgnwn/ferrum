@@ -11,7 +11,6 @@ use crate::{
         to_wasm_entity_interaction_action, to_wasm_entity_type, to_wasm_game_mode, to_wasm_hand,
         to_wasm_position,
     },
-    gui::{from_wit_screen, to_wit_screen},
     ferrum::plugin::{
         event::{
             AsyncPlayerChatEvent as AsyncPlayerChatEventData,
@@ -92,6 +91,7 @@ use crate::{
         },
         uuid::Uuid as WitUuid,
     },
+    gui::{from_wit_screen, to_wit_screen},
     uuid::UuidExt,
 };
 use bytes::Bytes;
@@ -1063,9 +1063,7 @@ impl ToFromWasmEvent
     }
 }
 
-impl ToFromWasmEvent
-    for ferrum_core::plugin::api::events::player::player_bed::PlayerBedEnterEvent
-{
+impl ToFromWasmEvent for ferrum_core::plugin::api::events::player::player_bed::PlayerBedEnterEvent {
     type Wit = PlayerBedEnterEventData;
 
     fn to_wasm_event(&self, state: &mut PluginHostState) -> Self::Wit {
@@ -1089,9 +1087,7 @@ impl ToFromWasmEvent
     }
 }
 
-impl ToFromWasmEvent
-    for ferrum_core::plugin::api::events::player::player_bed::PlayerBedLeaveEvent
-{
+impl ToFromWasmEvent for ferrum_core::plugin::api::events::player::player_bed::PlayerBedLeaveEvent {
     type Wit = PlayerBedLeaveEventData;
 
     fn to_wasm_event(&self, state: &mut PluginHostState) -> Self::Wit {

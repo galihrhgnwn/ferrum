@@ -5,7 +5,6 @@ mod visibility_evaluator;
 use crate::data::advancement_data::AdvancementManager;
 use crate::entity::EntityBase;
 use crate::entity::player::Player;
-use indexmap::IndexMap;
 use ferrum_data::advancement_data::{
     AdvancementNode, AdvancementProgressData, AdvancementRequirement, AdvancementReward, Criteria,
 };
@@ -16,6 +15,7 @@ use ferrum_protocol::java::client::play::{
 };
 use ferrum_util::identifier::Identifier;
 use ferrum_util::text::TextComponent;
+use indexmap::IndexMap;
 use serde::ser::SerializeMap;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::to_string_pretty;

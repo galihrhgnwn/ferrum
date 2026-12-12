@@ -6943,12 +6943,10 @@ impl Player {
 
     pub fn remove_effect(&self, effect_type: &'static StatusEffect) -> bool {
         let effect_id = VarInt(i32::from(effect_type.id));
-        self.try_send_client_packet(
-            &ferrum_protocol::java::client::play::CRemoveMobEffect::new(
-                self.entity_id().into(),
-                effect_id,
-            ),
-        );
+        self.try_send_client_packet(&ferrum_protocol::java::client::play::CRemoveMobEffect::new(
+            self.entity_id().into(),
+            effect_id,
+        ));
 
         self.living_entity.remove_effect(effect_type)
 

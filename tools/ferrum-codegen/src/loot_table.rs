@@ -1,12 +1,12 @@
 use std::{fs, path::Path};
 
-use heck::ToShoutySnakeCase;
-use proc_macro2::TokenStream;
 use ferrum_util::loot_table::{
     DynamicLootCondition, DynamicLootEntry, DynamicLootEntryKind, DynamicLootFunction,
     DynamicLootPool, DynamicLootTable, LootBonusFormula, LootEntityTarget, LootFunctionKind,
     LootNumberProvider, parser::parse_loot_table_with_predicates,
 };
+use heck::ToShoutySnakeCase;
+use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
 use serde::Deserialize;
 use serde_json::Value;

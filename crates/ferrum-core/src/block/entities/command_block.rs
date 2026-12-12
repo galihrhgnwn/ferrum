@@ -115,10 +115,7 @@ impl BlockEntity for CommandBlockEntity {
         Some(nbt)
     }
 
-    fn bedrock_block_actor_data(
-        &self,
-        state_id: ferrum_data::BlockStateId,
-    ) -> Option<NbtCompound> {
+    fn bedrock_block_actor_data(&self, state_id: ferrum_data::BlockStateId) -> Option<NbtCompound> {
         let conditional =
             ferrum_data::block_properties::CommandBlockProperties::from_state_id(state_id)
                 .conditional;

@@ -13,7 +13,6 @@ use crate::ferrum::plugin::java_dialogs::Dialog;
 use crate::state::PluginHostState;
 use crate::{
     events::{from_wasm_game_mode, from_wasm_position, to_wasm_game_mode, to_wasm_position},
-    living_entity::from_wit_damage_type,
     ferrum::{
         self,
         plugin::{
@@ -26,6 +25,7 @@ use crate::{
             world::World,
         },
     },
+    living_entity::from_wit_damage_type,
     uuid::UuidExt,
 };
 use ferrum_core::plugin::api::gui::PluginScreenHandler;
@@ -251,9 +251,7 @@ const fn to_wasm_chat_mode(
     mode: &ferrum_core::entity::player::ChatMode,
 ) -> ferrum::plugin::player::ChatMode {
     match mode {
-        ferrum_core::entity::player::ChatMode::Enabled => {
-            ferrum::plugin::player::ChatMode::Enabled
-        }
+        ferrum_core::entity::player::ChatMode::Enabled => ferrum::plugin::player::ChatMode::Enabled,
         ferrum_core::entity::player::ChatMode::CommandsOnly => {
             ferrum::plugin::player::ChatMode::CommandsOnly
         }
@@ -566,9 +564,7 @@ const fn from_wasm_bedrock_status_flag(flag: ferrum::plugin::player::BedrockStat
         ferrum::plugin::player::BedrockStatusFlag::CelebratingSpecial => {
             entity_data_flag::CELEBRATING_SPECIAL
         }
-        ferrum::plugin::player::BedrockStatusFlag::OutOfControl => {
-            entity_data_flag::OUT_OF_CONTROL
-        }
+        ferrum::plugin::player::BedrockStatusFlag::OutOfControl => entity_data_flag::OUT_OF_CONTROL,
         ferrum::plugin::player::BedrockStatusFlag::RamAttack => entity_data_flag::RAM_ATTACK,
         ferrum::plugin::player::BedrockStatusFlag::PlayingDead => entity_data_flag::PLAYING_DEAD,
         ferrum::plugin::player::BedrockStatusFlag::InAscendingBlock => {
@@ -3103,8 +3099,7 @@ impl ferrum::plugin::player::HostPlayer for PluginHostState {
             0 => {
                 let bar = Bossbar {
                     uuid: bossbar_uuid,
-                    title: title_comp
-                        .unwrap_or_else(|| ferrum_util::text::TextComponent::text("")),
+                    title: title_comp.unwrap_or_else(|| ferrum_util::text::TextComponent::text("")),
                     health: health.clamp(0.0, 1.0),
                     color,
                     division,
@@ -4163,9 +4158,7 @@ impl ferrum::plugin::player::HostJavaPlayer for PluginHostState {
     }
 }
 
-impl ferrum::plugin::player::HostJavaPlayerWithStore<PluginHostState>
-    for HasSelf<PluginHostState>
-{
+impl ferrum::plugin::player::HostJavaPlayerWithStore<PluginHostState> for HasSelf<PluginHostState> {
     async fn send_packet(
         accessor: &Accessor<PluginHostState, Self>,
         player: Resource<ferrum::plugin::player::JavaPlayer>,
@@ -4218,15 +4211,13 @@ impl ferrum::plugin::player::HostJavaPlayerWithStore<PluginHostState>
             .transpose()?;
 
         if let ferrum_core::net::ClientPlatform::Java(client) = player.client.as_ref() {
-            client.try_send_packet(
-                &ferrum_protocol::java::client::play::CAddResourcePack::new(
-                    &uuid,
-                    &pack.url,
-                    &pack.hash,
-                    pack.forced,
-                    prompt_message,
-                ),
-            );
+            client.try_send_packet(&ferrum_protocol::java::client::play::CAddResourcePack::new(
+                &uuid,
+                &pack.url,
+                &pack.hash,
+                pack.forced,
+                prompt_message,
+            ));
         }
         Ok(())
     }

@@ -10,7 +10,7 @@ extern crate ferrum_macros;
 use crate::crash::CrashReport;
 use crate::data::VanillaData;
 use crate::logging::{
-    ConsoleWriter, GzipRollingLogger, FerrumCommandCompleter, ReadlineLogWrapper,
+    ConsoleWriter, FerrumCommandCompleter, GzipRollingLogger, ReadlineLogWrapper,
 };
 use crate::net::bedrock::{
     BedrockClient,
@@ -23,11 +23,11 @@ use crate::net::{lan_broadcast::LANBroadcast, management::ManagementServer, quer
 use crate::plugin::loader::PluginLoader;
 use crate::plugin::server::server_command::ServerCommandEvent;
 use crate::server::{Server, ticker::Ticker};
-use plugin::server::server_load::{LoadType, ServerLoadEvent};
 use ferrum_config::{AdvancedConfiguration, BasicConfiguration, TelemetryConfig};
 use ferrum_util::text::TextComponent;
 use ferrum_util::text::color::{Color, NamedColor};
 use ferrum_world::world_info::WorldInfoError;
+use plugin::server::server_load::{LoadType, ServerLoadEvent};
 use rustyline::Editor;
 use rustyline::history::FileHistory;
 use rustyline::{Config, error::ReadlineError};

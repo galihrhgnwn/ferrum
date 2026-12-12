@@ -131,10 +131,7 @@ impl BlockEntity for SkullBlockEntity {
         }
     }
 
-    fn bedrock_block_actor_data(
-        &self,
-        state_id: ferrum_data::BlockStateId,
-    ) -> Option<NbtCompound> {
+    fn bedrock_block_actor_data(&self, state_id: ferrum_data::BlockStateId) -> Option<NbtCompound> {
         use ferrum_data::{
             Block, BlockState,
             block_properties::{SkeletonSkullLikeProperties, SkeletonWallSkullLikeProperties},

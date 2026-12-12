@@ -1,5 +1,5 @@
-use mangrove::MangroveRootPlacer;
 use ferrum_util::{math::position::BlockPos, random::RandomGenerator};
+use mangrove::MangroveRootPlacer;
 
 use crate::{generation::proto_chunk::GenerationCache, world::WorldPortalExt};
 

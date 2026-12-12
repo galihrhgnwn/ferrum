@@ -1,9 +1,9 @@
-use piston::PistonBlock;
 use ferrum_data::Block;
 use ferrum_data::BlockDirection;
 use ferrum_data::BlockState;
 use ferrum_data::block_state::PistonBehavior;
 use ferrum_util::math::position::BlockPos;
+use piston::PistonBlock;
 
 use crate::world::World;
 

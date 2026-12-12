@@ -18,12 +18,12 @@ pub mod rule;
 pub mod structure;
 mod surface;
 
-use generator::VanillaGenerator;
 use ferrum_data::dimension::Dimension;
 use ferrum_util::{
     random::xoroshiro128::{Xoroshiro, XoroshiroSplitter},
     world_seed::Seed,
 };
+use generator::VanillaGenerator;
 
 #[must_use]
 pub fn get_world_gen(

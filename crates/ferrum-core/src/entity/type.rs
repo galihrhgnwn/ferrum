@@ -791,8 +791,7 @@ pub fn check_spawn_rules(
             return true;
         }
         let biome = world.get_biome(pos);
-        if biome.has_tag(&ferrum_data::tag::WorldgenBiome::MINECRAFT_MORE_FREQUENT_DROWNED_SPAWNS)
-        {
+        if biome.has_tag(&ferrum_data::tag::WorldgenBiome::MINECRAFT_MORE_FREQUENT_DROWNED_SPAWNS) {
             return rand::random_range(0..15) == 0 && can_monster_spawn;
         }
         return rand::random_range(0..40) == 0

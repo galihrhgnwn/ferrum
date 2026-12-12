@@ -272,8 +272,7 @@ impl EntityBase for FishingBobberEntity {
     fn entity_bedrock_spawn_metadata(
         &self,
     ) -> Option<ferrum_protocol::bedrock::client::set_actor_data::SyncedActorDataList> {
-        let mut meta =
-            ferrum_protocol::bedrock::client::set_actor_data::SyncedActorDataList::new();
+        let mut meta = ferrum_protocol::bedrock::client::set_actor_data::SyncedActorDataList::new();
         meta.set(
             ferrum_protocol::bedrock::client::set_actor_data::entity_data_key::OWNER,
             ferrum_protocol::bedrock::client::set_actor_data::MetadataValue::Int64(i64::from(

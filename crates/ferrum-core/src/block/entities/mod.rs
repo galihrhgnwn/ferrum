@@ -65,8 +65,8 @@ pub mod test_instance_block;
 pub mod trial_spawner;
 pub mod vault;
 
-pub use furnace_like_block_entity::ExperienceContainer;
 pub use ferrum_inventory::PropertyDelegate;
+pub use furnace_like_block_entity::ExperienceContainer;
 
 pub trait BlockEntity: Any + Send + Sync {
     fn write_nbt(&self, nbt: &mut NbtCompound);
@@ -288,8 +288,7 @@ impl ContainerMetadata {
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(name.name.clone());
         }
-        if let Some(lock) =
-            stack.get_data_component::<ferrum_data::data_component_impl::LockImpl>()
+        if let Some(lock) = stack.get_data_component::<ferrum_data::data_component_impl::LockImpl>()
         {
             *self
                 .lock

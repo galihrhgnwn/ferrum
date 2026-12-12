@@ -1,7 +1,7 @@
 use aes::cipher::KeyIvInit;
 use bytes::Bytes;
-use flate2::{Compress, Compression, FlushCompress, Status};
 use ferrum_util::version::JavaMinecraftVersion;
+use flate2::{Compress, Compression, FlushCompress, Status};
 use thiserror::Error;
 use tokio::io::{AsyncWrite, AsyncWriteExt};
 
@@ -315,10 +315,10 @@ mod tests {
     use crate::{ClientPacket, ReadingError};
     use aes::Aes128;
     use cfb8::Decryptor as Cfb8Decryptor;
-    use flate2::read::ZlibDecoder;
     use ferrum_data::packet::clientbound::status::STATUS_RESPONSE;
     use ferrum_macros::java_packet;
     use ferrum_util::version::JavaMinecraftVersion;
+    use flate2::read::ZlibDecoder;
 
     /// Define a custom packet for testing maximum packet size
     #[java_packet(STATUS_RESPONSE)]

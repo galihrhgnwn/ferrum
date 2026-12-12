@@ -60,10 +60,7 @@ impl BlockEntity for BannerBlockEntity {
         Some(nbt)
     }
 
-    fn bedrock_block_actor_data(
-        &self,
-        state_id: ferrum_data::BlockStateId,
-    ) -> Option<NbtCompound> {
+    fn bedrock_block_actor_data(&self, state_id: ferrum_data::BlockStateId) -> Option<NbtCompound> {
         let (block, _) = ferrum_data::BlockState::from_id_with_block(state_id);
         let base_color = banner_base_color_from_block_name(block.name)
             .unwrap_or(ferrum_data::dye_color::DyeColor::White);

@@ -1030,10 +1030,7 @@ impl JavaClient {
             id if id == ferrum_protocol::java::server::play::SKeepAlive::to_id(version) => {
                 self.handle_keep_alive(
                     player,
-                    &ferrum_protocol::java::server::play::SKeepAlive::read(
-                        &mut payload,
-                        &version,
-                    )?,
+                    &ferrum_protocol::java::server::play::SKeepAlive::read(&mut payload, &version)?,
                 );
             }
             id if id == SClientTickEnd::to_id(version) => {
@@ -1290,9 +1287,7 @@ impl JavaClient {
                 let packet = SPlaceRecipe::read(&mut payload, &version)?;
                 self.handle_place_recipe(server, player, &packet);
             }
-            id if id
-                == ferrum_protocol::java::server::play::SCustomClickAction::to_id(version) =>
-            {
+            id if id == ferrum_protocol::java::server::play::SCustomClickAction::to_id(version) => {
                 let packet = ferrum_protocol::java::server::play::SCustomClickAction::read(
                     &mut payload,
                     &version,

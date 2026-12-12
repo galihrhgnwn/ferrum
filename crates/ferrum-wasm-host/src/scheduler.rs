@@ -1,8 +1,8 @@
 use std::cmp::Ordering;
 use std::sync::{Arc, Mutex, Weak, atomic::Ordering as AtomicOrdering};
 
-use crate::plugin::WasmPlugin;
 use crate::ferrum::plugin::scheduler;
+use crate::plugin::WasmPlugin;
 use crate::state::PluginHostState;
 use ferrum_core::server::Server;
 use std::collections::{BinaryHeap, HashSet};

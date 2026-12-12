@@ -7,7 +7,7 @@
 
 use ferrum_plugin_utils::{
     CheckLicenseResponse, CheckUpdateResponse, CrashReportPayload, CrashReporter, CrashlyticsError,
-    LicenseChecker, LicenseLease, LicenseStatus, FerrumMetadata, get_crash_context, get_metadata,
+    FerrumMetadata, LicenseChecker, LicenseLease, LicenseStatus, get_crash_context, get_metadata,
     init_with_metadata, metadata, scrub_crash_pii, sign_telemetry_payload, with_crash_context,
 };
 use std::time::{SystemTime, UNIX_EPOCH};
