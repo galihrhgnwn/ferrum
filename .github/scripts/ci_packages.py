@@ -250,7 +250,7 @@ def plan(args: argparse.Namespace) -> None:
         run_full = True
         should_check_wit = True
         reason = {
-            "push": "Pushed to master",
+            "push": "Pushed to main",
             "workflow_dispatch": "Started manually",
         }.get(args.event, f"Triggered by {args.event.replace('_', ' ')}")
 

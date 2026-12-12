@@ -1,5 +1,5 @@
 # Code owners are requested for review automatically.
-# Teams are managed in https://github.com/Pumpkin-MC/team (team.toml).
+# Review ownership is maintained by the repository owner.
 # The last matching pattern takes precedence, so general rules come first and
 # more specific rules (including Redstone and Bedrock) must stay below the rules they refine.
 # A path-specific rule replaces the owners of earlier rules, it does not add to them.

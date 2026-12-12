@@ -75,7 +75,6 @@ jobs:
           retention-days: 14
 
       - name: Export executable
-        if: runner.os != 'Windows'
         uses: actions/upload-artifact@v7
         with:
           name: ferrum-${{ matrix.arch }}-${{ runner.os }}
@@ -87,6 +86,7 @@ jobs:
     permissions:
       actions: read
     needs: build_release
+    if: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -99,6 +99,7 @@ jobs:
             arch: ARM64
     steps:
       - name: Find unsigned artifact
+        if: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
         id: artifact
         shell: bash
         env:
@@ -112,6 +113,7 @@ jobs:
           echo "id=$ARTIFACT_ID" >> "$GITHUB_OUTPUT"
 
       - name: Submit SignPath signing request
+        if: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
         uses: signpath/github-action-submit-signing-request@v3
         with:
           api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
@@ -123,11 +125,13 @@ jobs:
           output-artifact-directory: dist/
 
       - name: Export signed executable
+        if: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
         uses: actions/upload-artifact@v7
         with:
           name: ferrum-${{ matrix.arch }}-${{ runner.os }}
           compression-level: 9
           path: dist/ferrum-*
+
 
   build_android_release:
     name: Build project in release for Android (AArch64)

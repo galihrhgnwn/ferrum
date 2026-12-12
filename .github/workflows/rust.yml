@@ -408,7 +408,7 @@ jobs:
       contents: write
     needs: [build_release, build_android_release]
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v7
       - name: Download prebuilt binary artifacts
@@ -423,7 +423,7 @@ jobs:
           echo "From commit: $(git rev-parse --short HEAD)" > dist/RELEASE.md
           echo "Generated on: $(date -u +"%Y-%m-%d %H:%M") UTC" >> dist/RELEASE.md
           echo "" >> dist/RELEASE.md
-          echo "Canary build of master for testing, built without LTO. The fully optimized daily build is the Nightly Build release." >> dist/RELEASE.md
+          echo "Canary build of main for testing, built without LTO. The fully optimized daily build is the Nightly Build release." >> dist/RELEASE.md
           cat dist/RELEASE.md
       - name: Update the canary tag
         run: |

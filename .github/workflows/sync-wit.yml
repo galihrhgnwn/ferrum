@@ -15,7 +15,9 @@ concurrency:
 
 jobs:
   sync-wit:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
+    # Needs a GitHub App with push access to the mirror repo. Skipped until configured.
+    if: ${{ secrets.BOT_APP_PRIVATE_KEY != '' && vars.BOT_APP_CLIENT_ID != '' }}
     steps:
       - name: Checkout main repo
         uses: actions/checkout@v7
@@ -38,4 +40,4 @@ jobs:
           git subtree push \
             --prefix=crates/ferrum-plugin-wit \
             https://x-access-token:${{ steps.app-token.outputs.token }}@github.com/galihrhgnwn/ferrum-plugin-wit.git \
-            master
+            main
