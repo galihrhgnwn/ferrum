@@ -462,7 +462,7 @@ mod tests {
 
     #[test]
     fn embedded_structure_uses_current_data_version() {
-        let template = get_template("ferrum:summon_cat").expect("embedded structure should exist");
+        let template = get_template("pumpkin:summon_cat").expect("embedded structure should exist");
         let structure = template.save();
         assert_eq!(
             structure.get_int("DataVersion"),
