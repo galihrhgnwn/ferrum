@@ -16,8 +16,8 @@ concurrency:
 jobs:
   sync-wit:
     runs-on: ubuntu-latest
-    # Needs a GitHub App with push access to the mirror repo. Skipped until configured.
-    if: ${{ secrets.BOT_APP_PRIVATE_KEY != '' && vars.BOT_APP_CLIENT_ID != '' }}
+    env:
+      WIT_SYNC_ENABLED: ${{ secrets.BOT_APP_PRIVATE_KEY != '' && vars.BOT_APP_CLIENT_ID != '' }}
     steps:
       - name: Checkout main repo
         uses: actions/checkout@v7
@@ -27,6 +27,7 @@ jobs:
           persist-credentials: false
 
       - name: Create bot app token
+        if: env.WIT_SYNC_ENABLED == 'true'
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
@@ -36,6 +37,7 @@ jobs:
           repositories: ferrum-plugin-wit
 
       - name: Push changes to mirror
+        if: env.WIT_SYNC_ENABLED == 'true'
         run: |
           git subtree push \
             --prefix=crates/ferrum-plugin-wit \
