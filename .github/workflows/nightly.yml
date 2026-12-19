@@ -48,6 +48,8 @@ jobs:
             rustflags: -C target-cpu=x86-64-v3
           - os: ubuntu-26.04-arm
             asset: ferrum-ARM64-Linux
+            release_lto: off
+            release_codegen_units: "16"
           - os: windows-latest
             asset: ferrum-X64-Windows.exe
           - os: windows-latest
@@ -59,6 +61,12 @@ jobs:
             asset: ferrum-ARM64-macOS
     env:
       RUSTFLAGS: -Dwarnings ${{ matrix.rustflags }}
+      # Fat LTO with a single codegen unit exceeds the memory budget of the
+      # shared ARM runners and gets the job terminated mid-build. Relax the
+      # profile for the ARM64 Linux asset; the other assets keep the
+      # optimized release profile.
+      CARGO_PROFILE_RELEASE_LTO: ${{ matrix.release_lto || 'true' }}
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: ${{ matrix.release_codegen_units || '1' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -105,6 +113,10 @@ jobs:
       - name: Build release with cargo ndk
         env:
           CARGO_NDK_PLATFORM: 24
+          # Cross-compiling the Android release hits the same fat-LTO memory
+          # ceiling as the ARM64 Linux build; relax the profile here too.
+          CARGO_PROFILE_RELEASE_LTO: off
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
         run: cargo ndk -t arm64-v8a build --release --locked
       - name: Prepare artifact
         run: |
