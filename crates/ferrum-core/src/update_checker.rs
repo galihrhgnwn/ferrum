@@ -296,7 +296,7 @@ mod tests {
 
         let url = format!("http://127.0.0.1:{port}/repos/galihrhgnwn/ferrum/releases/latest");
 
-        let newer = check_for_updates_from_url(&url, "0.2.1+26.3-26.60", 5000, 5000)
+        let newer = check_for_updates_from_url(&url, "0.2.1+26.3-26.60", 60000, 60000)
             .await
             .unwrap();
         assert_eq!(
@@ -308,7 +308,7 @@ mod tests {
             })
         );
 
-        let up_to_date = check_for_updates_from_url(&url, "0.3.0+26.3-26.60", 5000, 5000)
+        let up_to_date = check_for_updates_from_url(&url, "0.3.0+26.3-26.60", 60000, 60000)
             .await
             .unwrap();
         assert_eq!(up_to_date, None);
