@@ -104,7 +104,6 @@ flowchart LR
     CO --> SC
     WO --> NB
     WO --> DA
-    CM --> PI
     PR --> NB
     CO --> UT
 ```
