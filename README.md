@@ -74,6 +74,41 @@ ferrum/
 └── Cargo.toml             # Workspace manifest
 ```
 
+## Architecture
+
+The workspace is split into crates that mirror the server's layers. The
+binary crate wires them together; each core crate depends only on the layers
+below it.
+
+```mermaid
+flowchart LR
+    FR[ferrum: binary entry point]
+    CO[ferrum-core: server core, ticking, world loop]
+    PR[ferrum-protocol: Java/Bedrock protocol]
+    WO[ferrum-world: world, chunks, generation]
+    DA[ferrum-data: static game data]
+    CF[ferrum-config: TOML configuration]
+    AU[ferrum-auth: authentication / HTTP client]
+    NB[ferrum-nbt: NBT serialization]
+    CM[ferrum-command: command framework]
+    PI[ferrum-plugin-api: plugin API]
+    SC[ferrum-scheduler: tick scheduler]
+    UT[ferrum-util: shared utilities]
+
+    FR --> CO
+    FR --> CF
+    CO --> PR
+    CO --> WO
+    CO --> AU
+    CO --> CM
+    CO --> SC
+    WO --> NB
+    WO --> DA
+    CM --> PI
+    PR --> NB
+    CO --> UT
+```
+
 ## License & Credits
 
 Ferrum is licensed under the [GNU General Public License v3.0](LICENSE). It is a rebrand of [PumpkinMC](https://github.com/Pumpkin-MC/Pumpkin), which is also GPL-3.0. Full credit to the PumpkinMC team for the original implementation. Third-party assets and data licenses are documented in [assets/NOTICE.md](assets/NOTICE.md).
